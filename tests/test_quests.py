@@ -27,7 +27,7 @@ class QuestsCatalogTests(unittest.TestCase):
         data = json.loads(quests_path.read_text(encoding='utf-8'))
         errors = tool.validate_quests_data(data)
         self.assertEqual(errors, [], f'Unexpected quest validation errors: {errors}')
-        self.assertTrue(6 <= len(data['quests']) <= 12)
+        self.assertTrue(6 <= len(data['quests']) <= 200)
 
     def test_validator_rejects_missing_fields_duplicates_and_bad_paths(self) -> None:
         tool = _load_validator()
@@ -81,6 +81,43 @@ class QuestsCatalogTests(unittest.TestCase):
         dup_issue = copy.deepcopy(base)
         dup_issue['quests'][1]['github_issue'] = dup_issue['quests'][0]['github_issue']
         self.assertTrue(tool.validate_quests_data(dup_issue))
+
+
+
+class QuestPlanningFieldTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tool = _load_validator()
+        self.base = json.loads((ROOT / 'tanduna' / 'quests.json').read_text(encoding='utf-8'))
+
+    def _with(self, **fields):
+        data = copy.deepcopy(self.base)
+        data['quests'][-1].update(fields)
+        return self.tool.validate_quests_data(data)
+
+    def test_depends_on_must_name_other_known_quests(self) -> None:
+        last = self.base['quests'][-1]['id']
+        self.assertTrue(self._with(depends_on=['Q-999']))
+        self.assertTrue(self._with(depends_on=[last]))
+        self.assertTrue(self._with(depends_on='Q-002'))
+
+    def test_dependency_cycles_are_rejected(self) -> None:
+        data = copy.deepcopy(self.base)
+        first, second = data['quests'][0], data['quests'][1]
+        first['depends_on'] = [second['id']]
+        second['depends_on'] = [first['id']]
+        self.assertTrue(self.tool.validate_quests_data(data))
+
+    def test_size_and_work_steps_are_checked_when_present(self) -> None:
+        self.assertTrue(self._with(size='XL'))
+        self.assertTrue(self._with(work_steps=[]))
+        self.assertTrue(self._with(work_steps=['ok', '']))
+        self.assertTrue(self._with(wave=''))
+
+    def test_quest_count_upper_bound(self) -> None:
+        data = copy.deepcopy(self.base)
+        data['quests'] = data['quests'] * 10
+        errors = self.tool.validate_quests_data(data)
+        self.assertTrue(any('quest count' in e for e in errors))
 
 
 if __name__ == '__main__':

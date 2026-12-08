@@ -57,7 +57,8 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/5",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
     },
     {
       "id": "Q-003",
@@ -85,7 +86,8 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/6",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
     },
     {
       "id": "Q-004",
@@ -111,7 +113,8 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/7",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
     },
     {
       "id": "Q-005",
@@ -138,7 +141,8 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/8",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
     },
     {
       "id": "Q-006",
@@ -191,7 +195,8 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/10",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
     },
     {
       "id": "Q-008",
@@ -215,7 +220,8 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/11",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
     },
     {
       "id": "Q-009",
@@ -241,7 +247,8 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/12",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
     },
     {
       "id": "Q-010",
@@ -268,7 +275,8 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/13",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
     },
     {
       "id": "Q-011",
@@ -293,7 +301,8 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/15",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
     },
     {
       "id": "Q-012",
@@ -319,7 +328,1082 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/16",
-      "status": "OPEN"
+      "status": "OPEN",
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+    },
+    {
+      "id": "Q-013",
+      "title": "Check every documentation link automatically",
+      "objective": "New contributors give up when a guide points to a file that no longer exists. A small checker that runs in CI keeps every relative link in the Markdown docs working, so the guides a stranger follows never lead to dead ends.",
+      "work_steps": [
+        "Add `tools/check_doc_links.py`: scan every tracked `*.md` file outside `plan/lineage/`, extract relative Markdown links and image paths (ignore `http(s)://`, `mailto:` and pure `#anchor` links), and fail if the target file does not exist.",
+        "Print one line per broken link as `file:line -> target` and exit 1 when any is found; exit 0 with a one-line PASS summary otherwise.",
+        "Add `tests/test_check_doc_links.py` with temporary-directory fixtures for a good link, a broken link, an external link and an anchor-only link.",
+        "Add a `python3 tools/check_doc_links.py` step to the `verify` job in `.github/workflows/ci.yml` and fix any links it finds broken today."
+      ],
+      "acceptance_criteria": [
+        "`python3 tools/check_doc_links.py` exits 0 on main after the change and exits 1 with `file:line -> target` lines when a relative link is broken.",
+        "External URLs and pure anchors are never reported, and files under `plan/lineage/` are skipped.",
+        "The CI `verify` job runs the checker.",
+        "Unit tests cover good, broken, external and anchor-only links."
+      ],
+      "scope_paths": [
+        "tools/check_doc_links.py",
+        "tests/test_check_doc_links.py",
+        ".github/workflows/ci.yml",
+        "*.md",
+        "docs/**/*.md"
+      ],
+      "test_command": "python3 tools/check_doc_links.py && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_check_doc_links.py -v",
+      "expected_deliverable": "Pull request adding the link checker, its tests, the CI step and fixes for any links broken today.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/22",
+      "status": "OPEN",
+      "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-014",
+      "title": "Write a plain-language glossary of the lab's words",
+      "objective": "Words like recipe, falsifier, paired arm, admission or evidence bundle mean something precise here, and a newcomer cannot guess them. A glossary in plain English lets someone read the README and guides on day one without opening the code.",
+      "work_steps": [
+        "Create `docs/GLOSSARY.md` with at least 25 terms used in README.md, CONTRIBUTING.md, docs/RUNBOOK-V1.md and the CLI help, each as a `###` heading followed by one to three plain sentences and, where useful, a link to the guide that uses it.",
+        "Cover at least: recipe, workload, proposal, freeze, falsifier, paired arms, admission, evidence bundle, workbench, study, ledger, UNAVAILABLE, NOT_IMPLEMENTED, quality gate, full-cost accounting, seed, held-out split, baseline, candidate, reproduction, pre-registration, negative result, catalog, technique family, BackendAdapter.",
+        "Link the glossary from README.md and CONTRIBUTING.md.",
+        "Add `tests/test_glossary.py` asserting that every required term above has a heading in `docs/GLOSSARY.md`."
+      ],
+      "acceptance_criteria": [
+        "`docs/GLOSSARY.md` defines at least 25 terms, including every term listed in the work instructions, in plain sentences without code identifiers in the definitions except the term itself.",
+        "README.md and CONTRIBUTING.md link to the glossary, and the documentation link checker passes.",
+        "`tests/test_glossary.py` fails if a required term heading is removed."
+      ],
+      "scope_paths": [
+        "docs/GLOSSARY.md",
+        "README.md",
+        "CONTRIBUTING.md",
+        "tests/test_glossary.py"
+      ],
+      "test_command": "python3 tools/check_doc_links.py && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_glossary.py -v",
+      "expected_deliverable": "Pull request adding docs/GLOSSARY.md, links to it and its test.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/23",
+      "status": "OPEN",
+      "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
+      "depends_on": [
+        "Q-013"
+      ],
+      "size": "S"
+    },
+    {
+      "id": "Q-015",
+      "title": "Make the doctor command say how to fix each problem",
+      "objective": "Today `doctor` tells a newcomer what is wrong but not what to do next. Adding an exact remedy to every failed check turns a confusing red line into a one-step fix.",
+      "work_steps": [
+        "In `src/lean_model_lab/doctor.py`, give every check a `remedy` string: an exact command or a one-sentence action (for example the Python version to install or the directory to run from).",
+        "Show the remedy under each failed or UNAVAILABLE check in the human output, and include a `remedy` field for every check in `--json` output (empty string when the check passed).",
+        "Keep exit codes and existing JSON fields unchanged.",
+        "Extend `tests/test_doctor.py` to assert that every failing check in the existing failure fixtures carries a non-empty remedy and that passing checks carry an empty one."
+      ],
+      "acceptance_criteria": [
+        "Every failed or UNAVAILABLE doctor check prints a concrete remedy in human output.",
+        "`doctor --json` gains a `remedy` field per check; existing fields and exit codes are unchanged.",
+        "Tests prove non-empty remedies for failures and empty remedies for passes."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/doctor.py",
+        "tests/test_doctor.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_doctor.py -v",
+      "expected_deliverable": "Pull request adding remedies to doctor output with tests.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/24",
+      "status": "OPEN",
+      "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-016",
+      "title": "Add a tested \"first ten minutes\" tutorial",
+      "objective": "A newcomer needs one guided path from clone to a first meaningful result without a model download. Because the tutorial's commands are run by a test, it can never silently go stale.",
+      "work_steps": [
+        "Write `docs/tutorials/first-ten-minutes.md`: clone, run `doctor`, browse the catalog, create and validate a proposal, validate the synthetic workload, create and run a tiny `train` recipe, and read the result. Explain what each step shows in plain words.",
+        "Put every command in fenced `sh` blocks that start with `$ `; avoid anything that needs a model, network or more than a few seconds.",
+        "Add `tests/test_tutorial_first_ten_minutes.py` that extracts the `$ ` commands in order, runs them in a temporary copy of the needed files with `PYTHONPATH=src`, and fails on any non-zero exit.",
+        "Link the tutorial from the README quick start."
+      ],
+      "acceptance_criteria": [
+        "The tutorial covers doctor, catalog, proposal validation, workload validation and a tiny training run, with plain explanations of each step.",
+        "The tutorial test runs every `$ ` command in order and passes in CI in under 60 seconds.",
+        "Breaking any command in the tutorial makes the test fail.",
+        "README links to the tutorial."
+      ],
+      "scope_paths": [
+        "docs/tutorials/first-ten-minutes.md",
+        "tests/test_tutorial_first_ten_minutes.py",
+        "README.md"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_tutorial_first_ten_minutes.py -v",
+      "expected_deliverable": "Pull request adding the tutorial, its executable test and the README link.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/25",
+      "status": "OPEN",
+      "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
+      "depends_on": [],
+      "size": "M"
+    },
+    {
+      "id": "Q-017",
+      "title": "Turn CLI errors into friendly messages with a next step",
+      "objective": "When a command refuses bad input, a newcomer currently sees a terse contract message. A consistent error line plus a hint and a documentation pointer tells them what went wrong and where to read more.",
+      "work_steps": [
+        "In `src/lean_model_lab/cli.py`, route every `ContractError` reaching the top level through one formatter that prints `error: <message>` and then `hint: <next step>` to stderr.",
+        "Add a small mapping from known error prefixes (missing file, invalid JSON, schema version, unknown key) to hints; unknown errors get a generic hint pointing to `docs/COMPATIBILITY-AND-TROUBLESHOOTING.md`.",
+        "Keep exit code 2 for contract errors and never print a Python traceback for them.",
+        "Add `tests/test_cli_errors.py` covering a missing file, invalid JSON and an unknown key."
+      ],
+      "acceptance_criteria": [
+        "Contract errors print `error:` and `hint:` lines on stderr and exit 2 without a traceback.",
+        "Unknown errors point to the troubleshooting guide.",
+        "Existing CLI tests still pass, and new tests cover three error kinds."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/cli.py",
+        "tests/test_cli_errors.py"
+      ],
+      "test_command": "PYTHONPATH=src:tests TMPDIR=.cache/tmp python3 -m unittest tests/test_cli_errors.py tests/test_cli.py -v",
+      "expected_deliverable": "Pull request adding the error formatter, hints and tests.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/26",
+      "status": "OPEN",
+      "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-018",
+      "title": "Add a ready-made development container",
+      "objective": "Some contributors do not have Python 3.12 or want an isolated setup. A development container gives them a working environment in one click in any editor that supports it, with no extra runtime dependencies for the project.",
+      "work_steps": [
+        "Add `.devcontainer/devcontainer.json` based on an official Python 3.12 image, with a `postCreateCommand` that runs `python3 -m lean_model_lab doctor` with `PYTHONPATH=src`.",
+        "Add a short section to CONTRIBUTING.md explaining when to use it.",
+        "Add `tests/test_devcontainer.py` that parses the JSON (comments stripped if any) and asserts a Python 3.12 image and the doctor post-create command."
+      ],
+      "acceptance_criteria": [
+        "`.devcontainer/devcontainer.json` uses a Python 3.12 image and runs doctor after creation.",
+        "CONTRIBUTING.md explains the option.",
+        "The test validates the file's structure."
+      ],
+      "scope_paths": [
+        ".devcontainer/devcontainer.json",
+        "CONTRIBUTING.md",
+        "tests/test_devcontainer.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_devcontainer.py -v",
+      "expected_deliverable": "Pull request adding the development container, its documentation and test.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/27",
+      "status": "OPEN",
+      "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-019",
+      "title": "Add issue and pull request templates for quests",
+      "objective": "Contributors should know exactly what a good quest pull request or bug report contains. Templates with a short checklist save reviewers and newcomers a round of back-and-forth.",
+      "work_steps": [
+        "Add `.github/PULL_REQUEST_TEMPLATE.md` with: quest ID and issue link, what changed, test command output, checklist (failing test first, allowed paths only, no network, AGENTS.md invariants).",
+        "Add `.github/ISSUE_TEMPLATE/bug-report.md` and `.github/ISSUE_TEMPLATE/quest-question.md` with front matter (name, about, labels).",
+        "Add `tests/test_github_templates.py` asserting each file exists, has the required headings and valid front matter keys."
+      ],
+      "acceptance_criteria": [
+        "A pull request template and two issue templates exist with the listed sections.",
+        "Issue templates have `name`, `about` and `labels` front matter.",
+        "Tests check presence, headings and front matter."
+      ],
+      "scope_paths": [
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".github/ISSUE_TEMPLATE/bug-report.md",
+        ".github/ISSUE_TEMPLATE/quest-question.md",
+        "tests/test_github_templates.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_github_templates.py -v",
+      "expected_deliverable": "Pull request adding the templates and their test.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/28",
+      "status": "OPEN",
+      "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-020",
+      "title": "Ship a tiny synthetic demo study for testing and teaching",
+      "objective": "Reproduction tools need a small, honest study to practise on that does not require downloading a model. A deterministic synthetic study, clearly labelled as synthetic, gives tests, tutorials and newcomers a safe example.",
+      "work_steps": [
+        "Add `tools/make_demo_study.py` that deterministically writes a small study export (manifest, per-arm records, summary tables and SHA-256 file manifest) to a given directory, using the same export layout as real studies.",
+        "Mark it as synthetic in every manifest (`\"synthetic\": true` and a `notice` saying it is not a measured LLM result).",
+        "Commit the generated output under `tests/fixtures/demo-study/` and add `tests/test_demo_study.py` checking that regeneration is byte-identical and that the synthetic notice is present."
+      ],
+      "acceptance_criteria": [
+        "Running the generator twice produces byte-identical output.",
+        "Every manifest in the demo study says it is synthetic and not a measured LLM result.",
+        "The committed fixture matches the generator output, enforced by the test."
+      ],
+      "scope_paths": [
+        "tools/make_demo_study.py",
+        "tests/fixtures/demo-study/**",
+        "tests/test_demo_study.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_demo_study.py -v",
+      "expected_deliverable": "Pull request adding the generator, the committed demo study and its test.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/29",
+      "status": "OPEN",
+      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "depends_on": [],
+      "size": "M"
+    },
+    {
+      "id": "Q-021",
+      "title": "Capture a machine fingerprint for every report",
+      "objective": "When two people get different numbers, the first question is what machine each used. A standard, privacy-safe environment fingerprint makes reports comparable and differences explainable.",
+      "work_steps": [
+        "Add `src/lean_model_lab/envinfo.py` with `collect()` returning OS, kernel, CPU model and core count, total RAM, Python version and implementation, and whether `llama.cpp`, `torch` and `mlx` are importable or on PATH, using only the standard library.",
+        "Use `UNAVAILABLE` for anything that cannot be read; never include user names, host names, IP addresses or paths under the home directory.",
+        "Add `tests/test_envinfo.py` covering field presence, UNAVAILABLE fallbacks (by patching readers) and the absence of host name and user name."
+      ],
+      "acceptance_criteria": [
+        "`envinfo.collect()` returns the listed fields with `UNAVAILABLE` where unreadable.",
+        "The output never contains the host name, user name or home directory path, proven by a test.",
+        "Standard library only."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/envinfo.py",
+        "tests/test_envinfo.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_envinfo.py -v",
+      "expected_deliverable": "Pull request adding envinfo.py and its tests.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/30",
+      "status": "OPEN",
+      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-022",
+      "title": "Add a `reproduce` command that re-checks a study offline",
+      "objective": "A skeptic should be able to confirm that a published study is intact and that its tables follow from its raw records, without trusting the authors. This command makes that check one line.",
+      "work_steps": [
+        "Add `src/lean_model_lab/reproduce.py` and a `reproduce <study-dir>` CLI subcommand.",
+        "Verify every file against the study's SHA-256 manifest, recompute the summary tables from the per-arm records, and compare them with the shipped tables.",
+        "Print a verdict (`INTACT_AND_CONSISTENT`, `TAMPERED` or `INCONSISTENT`) with the first differences, support `--json`, and exit 0 only for `INTACT_AND_CONSISTENT`.",
+        "Add `tests/test_reproduce.py` using `tests/fixtures/demo-study/`: the intact copy passes, a modified byte is `TAMPERED`, and an edited summary with a matching manifest is `INCONSISTENT`."
+      ],
+      "acceptance_criteria": [
+        "`reproduce` returns INTACT_AND_CONSISTENT on the demo study and exits 0.",
+        "A changed file is reported as TAMPERED and an internally inconsistent summary as INCONSISTENT, both with exit 1.",
+        "`--json` output carries the verdict and differences.",
+        "No network or model access."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/reproduce.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_reproduce.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_reproduce.py -v",
+      "expected_deliverable": "Pull request adding reproduce.py, the CLI subcommand and tests.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/31",
+      "status": "OPEN",
+      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "depends_on": [
+        "Q-020"
+      ],
+      "size": "M"
+    },
+    {
+      "id": "Q-023",
+      "title": "Write a reproduction report people can post",
+      "objective": "A reproduction only helps others when its result is written down in a standard way. A generated report with the verdict, both machines' fingerprints and every difference makes reproductions easy to share and compare.",
+      "work_steps": [
+        "Add `reproduce --report <file.md>` that writes a Markdown report: verdict, study identity and hashes, the reproducer's machine fingerprint from `envinfo.collect()`, the original machine fingerprint when the study has one, and every difference found.",
+        "State plainly that analysis reproduction is not the same as re-running the model.",
+        "Extend `tests/test_reproduce.py` to check the report sections for an intact and a tampered study."
+      ],
+      "acceptance_criteria": [
+        "`reproduce --report` writes a Markdown file with verdict, identity, both fingerprints (or UNAVAILABLE) and differences.",
+        "The report says that recomputing tables is not a model re-run.",
+        "Tests check report content for intact and tampered studies."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/reproduce.py",
+        "tests/test_reproduce.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_reproduce.py -v",
+      "expected_deliverable": "Pull request adding the report option and tests.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/32",
+      "status": "OPEN",
+      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "depends_on": [
+        "Q-021",
+        "Q-022"
+      ],
+      "size": "S"
+    },
+    {
+      "id": "Q-024",
+      "title": "Re-check the demo study in CI on every pull request",
+      "objective": "If a change breaks the ability to verify studies, contributors should find out on their own pull request, not months later. Running `reproduce` on the demo study in CI makes reproducibility a guarded property.",
+      "work_steps": [
+        "Add a step to the `verify` job in `.github/workflows/ci.yml` that runs `PYTHONPATH=src python3 -m lean_model_lab reproduce tests/fixtures/demo-study --json` and fails the job unless the verdict is INTACT_AND_CONSISTENT.",
+        "Add `tests/test_ci_workflow.py` asserting the step exists in the workflow file."
+      ],
+      "acceptance_criteria": [
+        "CI runs `reproduce` on the demo study and fails on any other verdict.",
+        "A test checks that the step is present."
+      ],
+      "scope_paths": [
+        ".github/workflows/ci.yml",
+        "tests/test_ci_workflow.py"
+      ],
+      "test_command": "PYTHONPATH=src python3 -m lean_model_lab reproduce tests/fixtures/demo-study --json && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_ci_workflow.py -v",
+      "expected_deliverable": "Pull request adding the CI step and its test.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/33",
+      "status": "OPEN",
+      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "depends_on": [
+        "Q-020",
+        "Q-022"
+      ],
+      "size": "S"
+    },
+    {
+      "id": "Q-025",
+      "title": "Write the \"reproduce a study\" guide and report template",
+      "objective": "Outside reproducers are the people who make results trustworthy. A short guide and a GitHub issue template tell them exactly how to check a study and how to report what they found, including disagreements.",
+      "work_steps": [
+        "Write `docs/REPRODUCE.md`: what reproduction means here (analysis check versus model re-run), the `reproduce` command with the demo study as a worked example, how to read each verdict, and how to report a discrepancy.",
+        "Add `.github/ISSUE_TEMPLATE/reproduction-report.md` asking for verdict, report file, machine fingerprint and differences.",
+        "Link the guide from README and docs/FIRST-RUN-V1.md."
+      ],
+      "acceptance_criteria": [
+        "docs/REPRODUCE.md explains both kinds of reproduction and walks through the demo study.",
+        "The issue template asks for verdict, report, fingerprint and differences.",
+        "The documentation link checker passes."
+      ],
+      "scope_paths": [
+        "docs/REPRODUCE.md",
+        ".github/ISSUE_TEMPLATE/reproduction-report.md",
+        "README.md",
+        "docs/FIRST-RUN-V1.md"
+      ],
+      "test_command": "python3 tools/check_doc_links.py",
+      "expected_deliverable": "Pull request adding the guide, the issue template and links.",
+      "difficulty": "easy",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/34",
+      "status": "OPEN",
+      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "depends_on": [
+        "Q-013",
+        "Q-022"
+      ],
+      "size": "S"
+    },
+    {
+      "id": "Q-026",
+      "title": "Add learning-rate schedules to the trainer",
+      "objective": "Almost every real training result depends on how the learning rate changes over time. Supporting constant, linear-warmup and cosine schedules lets researchers test ideas under realistic conditions on a laptop.",
+      "work_steps": [
+        "Extend the training recipe in `src/lean_model_lab/training.py` with an optional `schedule` object: `{\"kind\": \"constant\"}`, `{\"kind\": \"linear_warmup\", \"warmup_steps\": N}` or `{\"kind\": \"cosine\", \"warmup_steps\": N, \"min_ratio\": r}`; validate keys and ranges strictly.",
+        "Apply the schedule each step and record the effective learning rate in the step ledger.",
+        "Recipes without `schedule` behave exactly as today (same ledger digest).",
+        "Add `tests/test_training_schedules.py` checking schedule values at chosen steps, validation errors and unchanged behaviour without a schedule."
+      ],
+      "acceptance_criteria": [
+        "Three schedule kinds are supported and strictly validated.",
+        "The step ledger records the effective learning rate.",
+        "Existing recipes produce identical ledgers.",
+        "Tests cover values, validation and backward compatibility."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "tests/test_training_schedules.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_schedules.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding schedules to training.py with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/35",
+      "status": "OPEN",
+      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "depends_on": [],
+      "size": "M"
+    },
+    {
+      "id": "Q-027",
+      "title": "Let the trainer compare normalization choices",
+      "objective": "Normalization layers are among the most debated small design choices in language models. Letting the reference model use none, LayerNorm or RMSNorm makes it possible to test such claims cheaply and exactly.",
+      "work_steps": [
+        "Add an optional `model.norm` field (`none`, `layernorm`, `rmsnorm`; default `none`) applied to the hidden layer of `char-mlp-v1` in `src/lean_model_lab/training.py`, with hand-written forward and backward passes.",
+        "Default recipes keep identical ledgers.",
+        "Add `tests/test_training_norms.py` with a finite-difference gradient check for each norm and a short run showing loss decreases for each choice."
+      ],
+      "acceptance_criteria": [
+        "Three normalization choices are supported, validated and recorded in the run ledger.",
+        "Finite-difference gradient checks pass for each choice.",
+        "Default recipes produce identical ledgers."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "tests/test_training_norms.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_norms.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding normalization options with gradient-checked tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/36",
+      "status": "OPEN",
+      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "depends_on": [],
+      "size": "M"
+    },
+    {
+      "id": "Q-028",
+      "title": "Report training failures loudly instead of hiding them",
+      "objective": "A run that silently recovers from exploding numbers produces results nobody should trust. Gradient clipping as an explicit option, and a clear failure record when values become NaN or infinite, keep every failure visible.",
+      "work_steps": [
+        "Add an optional `optimizer.clip_norm` (positive float) that clips the global gradient norm and records the pre-clip norm per step.",
+        "When loss or any gradient becomes NaN or infinite, stop and finish with status `FAILED` and a `failure` object giving the step, the quantity and the value; never skip the step or continue.",
+        "Add `tests/test_training_failures.py` with a recipe forced to diverge (huge learning rate) that ends FAILED with a precise reason, and a clipping test."
+      ],
+      "acceptance_criteria": [
+        "Gradient clipping is optional, validated and logged.",
+        "NaN or infinite values end the run with FAILED and a precise failure record; no step is skipped.",
+        "Tests cover divergence and clipping."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "tests/test_training_failures.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_failures.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding clipping and explicit failure records with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/37",
+      "status": "OPEN",
+      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-029",
+      "title": "Resume an interrupted training run exactly",
+      "objective": "Long runs on personal machines get interrupted. Checkpoints that resume to a bit-identical result let people train for hours on a laptop without losing work or changing the outcome.",
+      "work_steps": [
+        "Add `train run --checkpoint-every N --checkpoint-dir DIR` and `train resume DIR` writing atomic JSON checkpoints with parameters, optimizer state, schedule position, random state and ledger so far.",
+        "Record each interruption and resume in the ledger; resumed runs count all elapsed time.",
+        "Add `tests/test_training_resume.py` proving that a run interrupted at a checkpoint and resumed produces the same final parameters digest and step records as an uninterrupted run."
+      ],
+      "acceptance_criteria": [
+        "Checkpoints are written atomically and contain everything needed to resume.",
+        "A resumed run matches an uninterrupted run's parameter digest and step records exactly.",
+        "Interruptions are recorded in the ledger and time is not hidden."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_resume.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_resume.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding checkpoint and resume with an exactness test.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/38",
+      "status": "OPEN",
+      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "depends_on": [
+        "Q-026"
+      ],
+      "size": "M"
+    },
+    {
+      "id": "Q-030",
+      "title": "Turn a training run into a readable offline report",
+      "objective": "A JSON ledger is complete but hard to read. A single self-contained HTML page with loss curves and the run's settings lets anyone understand a run at a glance, without a server or internet.",
+      "work_steps": [
+        "Add `src/lean_model_lab/training_report.py` and `train report <run.json> --output report.html`.",
+        "Render recipe settings, final status, train and held-out loss curves as inline SVG, timing totals, and any failure record; include no external scripts, fonts or network references.",
+        "Add `tests/test_training_report.py` checking that the HTML is produced for a short run, contains the SVG curves and the status, and has no `http://` or `https://` references."
+      ],
+      "acceptance_criteria": [
+        "`train report` writes one self-contained HTML file with settings, status, inline SVG loss curves and timings.",
+        "The page makes no network requests.",
+        "Tests check the content and the absence of external references."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_report.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_report.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_report.py -v",
+      "expected_deliverable": "Pull request adding training_report.py, the CLI option and tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/39",
+      "status": "OPEN",
+      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "depends_on": [],
+      "size": "M"
+    },
+    {
+      "id": "Q-031",
+      "title": "Add practice datasets with known answers",
+      "objective": "Ideas are easiest to judge on tasks where the right behaviour is known. Small generated datasets such as copying, counting and bracket matching let researchers see whether a change actually helps a model learn structure.",
+      "work_steps": [
+        "Add `src/lean_model_lab/training_data.py` with deterministic generators `copy`, `arithmetic` (small additions) and `brackets` (balanced or not), each taking a seed and a size.",
+        "Allow `data.generator` in the training recipe as an alternative to the built-in corpus, with strict validation and the generator settings recorded in the ledger.",
+        "Add `tests/test_training_data.py` for determinism, size limits, held-out separation and a short training run on each generator."
+      ],
+      "acceptance_criteria": [
+        "Three generators exist, are deterministic per seed and respect size limits.",
+        "Recipes can select a generator; the ledger records it.",
+        "Held-out data never overlaps training data, proven by tests."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_data.py",
+        "src/lean_model_lab/training.py",
+        "tests/test_training_data.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_data.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding training_data.py, recipe support and tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/40",
+      "status": "OPEN",
+      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "depends_on": [],
+      "size": "M"
+    },
+    {
+      "id": "Q-032",
+      "title": "Run one recipe across many seeds and keep every outcome",
+      "objective": "A single lucky seed can make any idea look good. Running a recipe across a declared list of seeds, and keeping failures alongside successes, shows how reliable a result really is.",
+      "work_steps": [
+        "Add `src/lean_model_lab/training_sweep.py` and `train sweep <recipe.json> --seeds 1,2,3 --output DIR`.",
+        "Run the recipe once per seed and write each run ledger, then a summary with median, interquartile range, best and worst held-out loss and the count of each status.",
+        "Never drop failed or nonconvergent seeds from the summary.",
+        "Add `tests/test_training_sweep.py` including a sweep where one seed is forced to fail and still appears in the summary."
+      ],
+      "acceptance_criteria": [
+        "`train sweep` runs every declared seed and writes per-seed ledgers and a summary.",
+        "Failed seeds appear in the summary with their status.",
+        "Summary statistics are tested on fixed inputs."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_sweep.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_sweep.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_sweep.py -v",
+      "expected_deliverable": "Pull request adding seed sweeps with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/41",
+      "status": "OPEN",
+      "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
+      "depends_on": [],
+      "size": "M"
+    },
+    {
+      "id": "Q-033",
+      "title": "Pre-register a training comparison before running it",
+      "objective": "Deciding what counts as success after seeing the results is the easiest way to fool yourself. A sealed pre-registration card fixes the question, the metric, the seeds and the decision rule before any run starts.",
+      "work_steps": [
+        "Add `src/lean_model_lab/preregistration.py` with `create_card(...)` and `verify_card(path)`: hypothesis text, baseline and candidate recipe digests, metric, seed list, decision rule and a creation time, sealed by a SHA-256 of the canonical JSON.",
+        "Add `train preregister` and `train verify-card` CLI subcommands.",
+        "Add `tests/test_preregistration.py` covering creation, a valid verification, and detection of any edited field."
+      ],
+      "acceptance_criteria": [
+        "A card holds hypothesis, recipe digests, metric, seeds and decision rule, sealed by a hash.",
+        "Any edit to a sealed card is detected.",
+        "CLI subcommands create and verify cards."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/preregistration.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_preregistration.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_preregistration.py -v",
+      "expected_deliverable": "Pull request adding pre-registration cards with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/42",
+      "status": "OPEN",
+      "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-034",
+      "title": "Export a training run as a sealed evidence bundle",
+      "objective": "Results travel as files, and files get edited. A sealed bundle with the recipe, ledger, report, machine fingerprint and a hash manifest lets anyone confirm they are looking at exactly what was run.",
+      "work_steps": [
+        "Add `train export <run.json> --output bundle.zip` producing a ZIP with the recipe, ledger, the HTML report from `training_report.py`, an environment fingerprint (use `envinfo.collect()` when available, otherwise a `{\"status\": \"UNAVAILABLE\"}` record) and a `MANIFEST.json` of SHA-256 hashes.",
+        "Make the ZIP deterministic (sorted entries, fixed timestamps).",
+        "Add `tests/test_training_export.py` checking contents, determinism and manifest verification."
+      ],
+      "acceptance_criteria": [
+        "The bundle holds recipe, ledger, report, fingerprint and a hash manifest.",
+        "Two exports of the same run are byte-identical.",
+        "Tests verify the manifest against the files."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_export.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_export.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_export.py -v",
+      "expected_deliverable": "Pull request adding training export with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/43",
+      "status": "OPEN",
+      "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
+      "depends_on": [
+        "Q-030"
+      ],
+      "size": "M"
+    },
+    {
+      "id": "Q-035",
+      "title": "Catch cherry-picked seeds in training claims",
+      "objective": "Reporting only the seeds that worked is a common way results get inflated. A checker that compares a claim with its pre-registration card and sweep summary rejects any claim built on a subset of seeds.",
+      "work_steps": [
+        "Add `src/lean_model_lab/training_claims.py` with `check_claim(claim, card, sweep_summary)` that rejects a claim whose seeds are not exactly the card's seeds, whose metric differs from the card, or whose reported numbers do not match the sweep summary.",
+        "Return a structured verdict with every reason; never pass a claim with zero seeds.",
+        "Add `tests/test_training_claims.py` with fixtures for an honest claim, a subset of seeds, a swapped metric and edited numbers."
+      ],
+      "acceptance_criteria": [
+        "Claims using a subset of seeds, a different metric or edited numbers are rejected with explicit reasons.",
+        "A claim with zero seeds never passes.",
+        "An honest claim passes; tests cover all cases."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_claims.py",
+        "tests/test_training_claims.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_claims.py -v",
+      "expected_deliverable": "Pull request adding the claim checker with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/44",
+      "status": "OPEN",
+      "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
+      "depends_on": [
+        "Q-032",
+        "Q-033"
+      ],
+      "size": "S"
+    },
+    {
+      "id": "Q-036",
+      "title": "Give refuted and negative results a permanent home",
+      "objective": "Knowing what does not work saves everyone time, but negative results usually disappear. A standard folder and format, checked in CI, keeps refuted ideas as visible as successful ones.",
+      "work_steps": [
+        "Create `docs/results/README.md` explaining the format: one folder per result with `RESULT.json` (title, hypothesis, outcome `supported`, `refuted`, `inconclusive` or `infrastructure_failed`, evidence paths, date) and a short `SUMMARY.md`.",
+        "Add `tools/validate_results.py` that checks every folder under `docs/results/` with a `RESULT.json` for required fields and existing evidence paths.",
+        "Add the validator to the CI `verify` job and `tests/test_validate_results.py` with good and bad fixtures."
+      ],
+      "acceptance_criteria": [
+        "The results format distinguishes supported, refuted, inconclusive and infrastructure-failed outcomes.",
+        "The validator rejects missing fields and missing evidence files, and runs in CI.",
+        "Tests cover valid and invalid result folders."
+      ],
+      "scope_paths": [
+        "docs/results/README.md",
+        "tools/validate_results.py",
+        "tests/test_validate_results.py",
+        ".github/workflows/ci.yml"
+      ],
+      "test_command": "python3 tools/validate_results.py && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_validate_results.py -v",
+      "expected_deliverable": "Pull request adding the results format, validator, CI step and tests.",
+      "difficulty": "easy",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/45",
+      "status": "OPEN",
+      "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-037",
+      "title": "Mirror the reference model in PyTorch, when it is installed",
+      "objective": "Ideas proven on the tiny pure-Python trainer must carry over to real tooling. A PyTorch version of the same small model, checked against the reference numbers, is the first step from laptop toy to GPU-scale experiments.",
+      "work_steps": [
+        "Add `src/lean_model_lab/torch_training.py` that, only when `torch` is importable, builds the `char-mlp-v1` forward pass and loss from the same parameter values as the reference trainer.",
+        "Import `torch` lazily inside functions; importing the module without torch must work and report `NOT_INSTALLED`.",
+        "Add `tests/test_torch_training_parity.py` that compares loss and gradients with the pure-Python trainer within 1e-6 on a fixed small recipe, skipped cleanly with a clear reason when torch is absent."
+      ],
+      "acceptance_criteria": [
+        "Without torch, the module imports and reports NOT_INSTALLED; no core test needs torch.",
+        "With torch, loss and gradients match the reference within 1e-6.",
+        "The parity test skips with a clear reason when torch is absent."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/torch_training.py",
+        "tests/test_torch_training_parity.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_torch_training_parity.py -v",
+      "expected_deliverable": "Pull request adding the optional PyTorch model mirror and parity test.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/46",
+      "status": "OPEN",
+      "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
+      "depends_on": [],
+      "size": "M"
+    },
+    {
+      "id": "Q-038",
+      "title": "Train the same recipe on PyTorch and compare runs",
+      "objective": "Parity of a single step is not enough; whole runs must agree too. Training the same recipe end to end on PyTorch and comparing the ledgers shows that results do not depend on which engine produced them.",
+      "work_steps": [
+        "Add `train run --engine torch` (default `python`) that trains with `torch_training.py` and writes the same ledger format, recording the engine and torch version.",
+        "Add `tests/test_torch_training_run.py` that runs a short recipe on both engines and checks held-out loss agrees within a stated tolerance, skipped cleanly without torch.",
+        "Without torch, `--engine torch` fails with a clear NOT_INSTALLED message and exit 2."
+      ],
+      "acceptance_criteria": [
+        "`--engine torch` produces a ledger in the standard format with engine and version recorded.",
+        "Short runs on both engines agree within the documented tolerance.",
+        "Without torch the option fails clearly; core tests remain torch-free."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/torch_training.py",
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_torch_training_run.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_torch_training_run.py -v",
+      "expected_deliverable": "Pull request adding the torch engine option and cross-engine test.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/47",
+      "status": "OPEN",
+      "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
+      "depends_on": [
+        "Q-037"
+      ],
+      "size": "M"
+    },
+    {
+      "id": "Q-039",
+      "title": "Run the PyTorch parity checks in an optional CI job",
+      "objective": "Optional engines still need automatic checking, or they quietly break. A separate CI job that installs CPU-only PyTorch and runs the parity tests keeps the bridge honest at no cost.",
+      "work_steps": [
+        "Add `.github/workflows/torch-optional.yml` on `workflow_dispatch` and `pull_request` for paths under `src/lean_model_lab/torch_*.py` and `tests/test_torch_*.py`, running on `ubuntu-latest`, installing CPU-only torch from the official index and running the torch tests.",
+        "Keep the main `verify` job torch-free.",
+        "Add `tests/test_ci_workflow_torch.py` asserting the triggers, the runner and that the main workflow does not install torch."
+      ],
+      "acceptance_criteria": [
+        "The optional job runs on `ubuntu-latest` for torch-related changes and on manual dispatch.",
+        "The main CI job does not install torch.",
+        "A test checks both workflow files."
+      ],
+      "scope_paths": [
+        ".github/workflows/torch-optional.yml",
+        "tests/test_ci_workflow_torch.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_ci_workflow_torch.py -v",
+      "expected_deliverable": "Pull request adding the optional workflow and its test.",
+      "difficulty": "easy",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/48",
+      "status": "OPEN",
+      "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
+      "depends_on": [
+        "Q-037"
+      ],
+      "size": "S"
+    },
+    {
+      "id": "Q-040",
+      "title": "Show which engines this machine can use",
+      "objective": "Before starting, a researcher needs to know what their machine can run. A clear engine section in `doctor` lists llama.cpp, PyTorch and MLX availability without loading any of them.",
+      "work_steps": [
+        "Add an `engines` section to `doctor` output that reports `llama.cpp` (binary on PATH), `torch` and `mlx` (via `importlib.util.find_spec`, without importing) as `AVAILABLE` or `NOT_INSTALLED`, with versions only when readable without importing heavy modules.",
+        "Add the section to `--json` output.",
+        "Extend `tests/test_doctor.py` with patched finders for available and missing engines."
+      ],
+      "acceptance_criteria": [
+        "Doctor lists llama.cpp, torch and mlx as AVAILABLE or NOT_INSTALLED without importing torch or mlx.",
+        "The JSON output includes the engines section.",
+        "Tests cover both states for each engine."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/doctor.py",
+        "tests/test_doctor.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_doctor.py -v",
+      "expected_deliverable": "Pull request adding the engines section to doctor with tests.",
+      "difficulty": "easy",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/49",
+      "status": "OPEN",
+      "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-041",
+      "title": "Add a guided template for new catalog entries",
+      "objective": "The technique catalog grows only if adding to it is easy and safe. A template, a short guide and a command that checks one draft entry let contributors propose techniques without learning the whole catalog code.",
+      "work_steps": [
+        "Write `docs/CATALOG-CONTRIBUTING.md` explaining each field of a technique entry and source record, with one complete example.",
+        "Add `research catalog --check-entry <file.json>` that validates a single draft technique (and its sources) with the same rules as the built-in catalog and prints every problem.",
+        "Add `tests/test_catalog_entry.py` with a valid draft and drafts missing a source, using a non-HTTPS source and claiming execution support."
+      ],
+      "acceptance_criteria": [
+        "The guide explains every field with a full example.",
+        "`research catalog --check-entry` reports all problems in a draft and exits non-zero when any exist.",
+        "Tests cover a valid draft and three invalid ones."
+      ],
+      "scope_paths": [
+        "docs/CATALOG-CONTRIBUTING.md",
+        "src/lean_model_lab/research.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_catalog_entry.py"
+      ],
+      "test_command": "PYTHONPATH=src:tests TMPDIR=.cache/tmp python3 -m unittest tests/test_catalog_entry.py -v",
+      "expected_deliverable": "Pull request adding the guide, the check command and tests.",
+      "difficulty": "easy",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/50",
+      "status": "OPEN",
+      "wave": "First community study (2027-03-02 to 2027-03-07)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-042",
+      "title": "Check catalog sources for broken or weak links",
+      "objective": "A catalog is only as trustworthy as its sources. An offline format check in CI and an optional online check that people run by hand catch broken, non-HTTPS or duplicated source links.",
+      "work_steps": [
+        "Add `tools/check_catalog_sources.py`: by default (offline) check every source URL is HTTPS, has no credentials, query string or fragment, and is not duplicated; with `--online`, also issue HEAD requests with a timeout and report failures (never used in CI).",
+        "Add the offline check to the CI `verify` job.",
+        "Add `tests/test_check_catalog_sources.py` for the offline rules using fixtures."
+      ],
+      "acceptance_criteria": [
+        "The offline check enforces HTTPS, no credentials, query or fragment, and no duplicates, and runs in CI.",
+        "The online mode exists, is opt-in, and is never run in CI or tests.",
+        "Tests cover each offline rule."
+      ],
+      "scope_paths": [
+        "tools/check_catalog_sources.py",
+        "tests/test_check_catalog_sources.py",
+        ".github/workflows/ci.yml"
+      ],
+      "test_command": "python3 tools/check_catalog_sources.py && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_check_catalog_sources.py -v",
+      "expected_deliverable": "Pull request adding the source checker, CI step and tests.",
+      "difficulty": "easy",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/51",
+      "status": "OPEN",
+      "wave": "First community study (2027-03-02 to 2027-03-07)",
+      "depends_on": [],
+      "size": "S"
+    },
+    {
+      "id": "Q-043",
+      "title": "Publish the first community study: SGD versus AdamW on the tiny trainer",
+      "objective": "The lab exists to produce trustworthy results, so the quarter ends with one. A small, pre-registered comparison of two optimizers across ten seeds, published with its full evidence whatever the outcome, shows the whole workflow working end to end.",
+      "work_steps": [
+        "Pre-register the comparison with `train preregister`: baseline SGD and candidate AdamW on one practice dataset, held-out loss after a fixed step budget, seeds 1 to 10 and a stated decision rule.",
+        "Run both arms with `train sweep`, export each run with `train export`, and check the claim against the card and summaries.",
+        "Publish under `docs/results/sgd-vs-adamw-tiny/` in the results format (`RESULT.json`, `SUMMARY.md`, card, summaries and bundles) with the outcome `supported`, `refuted` or `inconclusive` exactly as the decision rule says.",
+        "State the scope plainly: a tiny CPU model on synthetic data, not a claim about large models."
+      ],
+      "acceptance_criteria": [
+        "The card was created before the runs (its timestamp precedes every run ledger).",
+        "All ten seeds of both arms are in the evidence, including any failures.",
+        "The published outcome follows the pre-registered decision rule, and `tools/validate_results.py` passes.",
+        "The summary states the scope limits plainly."
+      ],
+      "scope_paths": [
+        "docs/results/sgd-vs-adamw-tiny/**"
+      ],
+      "test_command": "python3 tools/validate_results.py",
+      "expected_deliverable": "Pull request adding the published study folder with full evidence.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/52",
+      "status": "OPEN",
+      "wave": "First community study (2027-03-02 to 2027-03-07)",
+      "depends_on": [
+        "Q-031",
+        "Q-032",
+        "Q-033",
+        "Q-034",
+        "Q-035",
+        "Q-036"
+      ],
+      "size": "M"
     }
   ],
   "vision_summary": "Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10x frontier leap in LLM training or inference—and shipping an auditable discovery bundle any skeptic can reproduce in one command."
