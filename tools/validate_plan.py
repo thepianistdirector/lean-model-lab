@@ -14,7 +14,7 @@ import shutil
 import tempfile
 from collections import Counter
 from pathlib import Path
-from generate_plan import render
+from generate_plan import render, with_long_term
 
 ROOT=Path(__file__).resolve().parents[1]
 PREFIX='lean-model-lab:'
@@ -199,6 +199,9 @@ def validate_repository(root: Path) -> list[str]:
     errors.extend(validate_plan(plan,original))
     if isinstance(plan,dict):
         if plan.get('lineage',{}).get('files')!=LINEAGE_HASHES:errors.append('canonical lineage digest registry changed')
+        try:
+            plan=with_long_term(plan,root)
+        except (OSError,ValueError) as e:errors.append('cannot parse tanduna/roadmap.json: '+str(e))
         try:
             projections=render(plan)
         except (KeyError,TypeError,ValueError,AttributeError):projections={}

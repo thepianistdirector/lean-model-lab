@@ -9,6 +9,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def render_long_term(long_term: dict | None) -> list[str]:
+    """Render tanduna/roadmap.json (vision, horizons, quarters) as ROADMAP.md prose."""
+    if not isinstance(long_term, dict):
+        return []
+    out = ['## Long-term roadmap\n', 'Generated from [tanduna/roadmap.json](tanduna/roadmap.json), '
+           'the same long-term roadmap shown on the Tanduna project page.\n\n', long_term['vision'] + '\n\n']
+    for part in long_term['horizons']:
+        out += [f"### In {part['label']}\n", part['summary'] + '\n\n']
+        out += [f"- {goal}\n" for goal in part['goals']] + ['\n']
+    out.append('### Quarter by quarter\n')
+    for part in long_term['quarters']:
+        out += [f"#### {part['label']} ({part['status']}): {part['theme']}\n", part['summary'] + '\n\n']
+        out += [f"- {goal}\n" for goal in part['goals']] + ['\n']
+    return out
+
+
+def with_long_term(plan: dict, root: Path) -> dict:
+    """Attach tanduna/roadmap.json, when present, so render() can project it into ROADMAP.md."""
+    path = root/'tanduna/roadmap.json'
+    if isinstance(plan, dict) and path.exists():
+        plan = {**plan, 'longTerm': json.loads(path.read_text(encoding='utf-8'))}
+    return plan
+
+
 def render(plan: dict) -> dict[str, str]:
     tasks, waves = plan['tasks'], plan['waves']
     counts = dict(sorted(Counter(t['targetRelease'] for t in tasks).items()))
@@ -34,6 +58,14 @@ def render(plan: dict) -> dict[str, str]:
     road = ['# Lean Model Lab outcome roadmap\n',intro]
     direction = plan.get('direction')
     if isinstance(direction, dict):
+        plain = direction.get('plainRoadmap')
+        if isinstance(plain, dict):
+            road.append('## The plan in plain words\n')
+            road.append(plain['summary'] + '\n\n')
+            for section in plain.get('sections', []):
+                road.append(f"### {section['heading']}\n")
+                road.append(section['body'] + '\n\n')
+        road += render_long_term(plan.get('longTerm'))
         road.append('## 12-Month Vision: What Changes for Users\n')
         road.append(direction['whatChangesForUsers'] + '\n\n')
         road.append('### North Star Target (Month 12)\n')
@@ -75,7 +107,7 @@ def render(plan: dict) -> dict[str, str]:
 
 
 def generate(root: Path, check: bool=False) -> int:
-    plan=json.loads((root/'plan/tasks.json').read_text())
+    plan=with_long_term(json.loads((root/'plan/tasks.json').read_text()), root)
     errors=[]
     for name, content in render(plan).items():
         path=root/name

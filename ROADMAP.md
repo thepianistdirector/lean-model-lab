@@ -3,6 +3,188 @@
 Generated from [plan/tasks.json](plan/tasks.json); edit the canonical ledger, then run `python3 tools/generate_plan.py`. Task states and evidence live in that ledger; [STATUS.md](STATUS.md) summarizes the root execution evidence. Native publication is separate.
 
 
+## The plan in plain words
+
+Lean Model Lab lets one person with an ordinary laptop, or a single gaming graphics card, test ideas for making AI language models cheaper, faster or smarter, and find out honestly whether those ideas work.
+
+Big claims about AI efficiency usually come from labs with huge budgets, and outsiders can rarely check them. Here, every experiment is compared fairly against a baseline, every cost is counted, failed attempts are kept, and the result is packaged so that anyone can re-check it with one command. Free and open source (AGPL-3.0), and everything runs on your own machine.
+
+
+### What this changes for you
+
+Today, if you have an idea for training or running language models more efficiently, you need a large budget to test it, and if someone else claims a breakthrough you usually cannot verify it. With Lean Model Lab you can try your idea on the computer you already own, see a fair side-by-side comparison with everything counted (start-up time, evaluation time, retries and failures), and hand other people a sealed package of your evidence that they can re-check in minutes. Ideas that do not work get recorded too, so nobody has to waste time on them again.
+
+
+### Who it is for
+
+Independent researchers, students and software engineers who want to test ideas about how language models are trained or run, without a data centre and without hype. You need Python and a normal computer; a single graphics card helps for larger experiments later but is not required to start.
+
+
+### What works today
+
+- A machine check that tells you in seconds whether your computer is ready.
+- A catalog of 40 known efficiency techniques, each with its published sources and the known ways they conflict with each other.
+- A way to write down an experiment plan and seal it, so it cannot be quietly changed after you see the results.
+- Fair comparisons of a small open model running on your own processor, with every cost counted and an offline report you open in a browser.
+- Crash-safe runs: an interrupted experiment can be recovered without losing or inventing data.
+- A tiny language-model trainer written in plain Python, for trying training ideas in seconds on a laptop.
+
+
+### What does not exist yet
+
+- Training on a graphics card, and running models on engines other than the one supported today.
+- Measured energy use.
+- A one-command check of someone else's published study.
+- Many-seed training comparisons with automatic checks for cherry-picking.
+- Any independently confirmed breakthrough. That is the point of the project, and the roadmap below is how we get there.
+- A public release package. The current version is a release candidate.
+
+
+### How you can help
+
+Pick a quest. Each quest is a small, clearly defined piece of work with a goal, step-by-step instructions, a checklist and one test command that tells you when you are done. Most need only Python and a laptop, and many are marked as good first issues. Re-checking someone else's result, or reporting that an idea did not work, counts as much as writing code. Read the contributing guide on GitHub, claim a quest here or on GitHub, and open one focused pull request.
+
+
+### Next 3 months (December 2026 to early March 2027)
+
+**Month 1, December: open the doors.** The first wave, *First contributor quests* (Dec 8 to 21, already published), adds the everyday tools people asked for first: readable catalog tables, a quick end-to-end check, a study comparison command, a faster resource monitor, paired training comparisons, training audits, a common interface for engines, an optional PyTorch engine, energy measurement and more catalog entries. The second wave, *A newcomer is running in five minutes* (Dec 22 to Jan 4), makes the first visit painless: a glossary in plain words, a tested ten-minute tutorial, error messages that say what to do next, a ready-made development container and templates for pull requests. When it is done, a stranger can go from download to a first result without asking anyone.
+
+**Month 2, January: make results checkable.** *Anyone can re-check a published study* (Jan 5 to 18) adds a small demonstration study, a one-command re-check that detects tampering and inconsistent tables, a machine fingerprint for every report, a reproduction report you can post, and a CI guard that runs the re-check on every change. *The tiny trainer becomes a real lab bench* (Jan 19 to Feb 1) adds learning-rate schedules, normalization choices, loud failure reports, exact resume after interruption, practice datasets with known answers and a readable report for every training run.
+
+**Month 3, February to early March: make claims honest and portable.** *Training claims get audited* (Feb 2 to 15) adds many-seed runs that keep every outcome, sealed pre-registration of what counts as success, sealed evidence bundles, a cherry-picking detector and a permanent home for negative results. *One recipe, two engines* (Feb 16 to Mar 1) runs the same training recipe on plain Python and on PyTorch with matching results, checked automatically. *First community study* (Mar 2 to 7) adds a guided way to contribute catalog entries and publishes the first pre-registered study, an honest comparison of two optimizers across ten seeds, whatever the outcome.
+
+
+### Ground rules
+
+- No tricks: no gains from dropping requests, shortening answers, changing how text is split into tokens, peeking at test data, skipping steps or hiding any cost.
+- Failed and negative results stay in the permanent record, as visible as successes.
+- Listing a technique in the catalog never means the lab can run it; anything not built or not measured is labelled as such.
+- Everything runs locally and offline. There is no paid cloud or GPU spend, no clusters and no hosted dashboards at this stage.
+
+
+## Long-term roadmap
+
+Generated from [tanduna/roadmap.json](tanduna/roadmap.json), the same long-term roadmap shown on the Tanduna project page.
+
+
+One person with a laptop or a single gaming graphics card can find, prove or refute a big leap in how language models are trained or run, and anyone else can check that result in minutes. Efficiency claims no longer depend on who owns the biggest cluster or makes the loudest announcement: every claim ships as a sealed package that re-runs with one command, failed attempts stay on the public record next to the successes, and a result is trusted because it held up on many different machines, not because of who published it. Models trained and served with recipes proven in the lab run on ordinary laptops at a quality that today needs a data centre.
+
+
+### In 5 years
+
+Making capable language models cheaper and better is no longer something only big labs can do or judge. The lab's public record is where the field checks what really works. At least one major efficiency method found or confirmed by independent contributors is in everyday use. Models trained with lab-proven recipes run on ordinary laptops at a quality that today needs a data centre. A claim of a ten-fold leap comes with a package anyone can re-run, or it is not taken seriously.
+
+
+- The lab's public record of re-runnable studies, confirmed and refuted, is where the field checks an efficiency claim before believing it.
+
+- At least one major efficiency method found or confirmed by independent contributors is in everyday use in open-source model tools.
+
+- Recipes proven in the lab let a model trained on one consumer graphics card match the held-out quality of models several times its size today.
+
+- Any claim of a ten-fold leap comes with a one-command package; a claim without one is not taken seriously.
+
+- People in more than 50 countries run the lab on their own hardware, and their combined runs settle disputes about what really works.
+
+
+
+### In 3 years
+
+Lean Model Lab becomes the open proving ground where efficiency claims about language models get tested before people believe them. Hundreds of studies, both confirmed and refuted, sit in a public record, and each one can be re-run with a single command. Many people run the same recipe on their own machines and compare, so a result is trusted because it held up on very different hardware, not because of who published it. A researcher with a laptop and one graphics card can find, prove and publish a two- to ten-fold efficiency gain that holds across engines, and papers cite lab packages as their evidence.
+
+
+- Hundreds of studies sit in the public record, each re-runnable with one command and re-checked on at least three different machines.
+
+- The same recipe runs on laptop processors, Apple chips and NVIDIA or AMD cards across several engines, with matching results checked automatically.
+
+- Researchers train and compare models of up to one billion parameters on one consumer graphics card, judged by time to reach a quality target.
+
+- A researcher with a laptop and one graphics card finds and publishes a two- to ten-fold efficiency gain that holds across engines.
+
+- Papers and blog posts cite lab packages as their evidence.
+
+
+
+### In 12 months
+
+By November 2027 you can point the lab at a question and get a bounded, honest answer on your own machine. It checks more than 50 catalogued techniques and their known conflicts, drafts the tests that could prove the idea wrong, runs a confirmation, and exports a sealed package anyone can re-run. Training and serving experiments run on a laptop or one graphics card, with energy measured, and at least ten community studies have been re-checked by people outside the project.
+
+
+- Go from download to a first result in ten minutes, following a tutorial that CI keeps working.
+
+- Re-check any published study with one command, offline.
+
+- Train models of 1 to 150 million parameters on one graphics card and compare architectures and optimizers by time to quality.
+
+- Compare ways of serving models across several engines with worst-case response times, memory use and measured energy.
+
+- More than 50 catalogued techniques, and at least ten community studies re-checked outside the project.
+
+- A public 1.0 release once the owner approves it.
+
+
+
+### Quarter by quarter
+
+#### Q1 · Dec 2026–Feb 2027 (now): Open the doors: easy first runs, studies anyone can re-check, audited training
+
+By the end, you can go from download to a first result in ten minutes, re-check any published study with one command, and run a training comparison across many seeds that is pre-registered and audited for cherry-picking. Today none of that is possible without reading the code.
+
+
+- A ten-minute tutorial that CI runs on every change.
+
+- A `reproduce` command that re-checks any study offline and catches tampering.
+
+- Many-seed training runs with sealed pre-registration and a cherry-picking check.
+
+- The same training recipe on plain Python and PyTorch, with matching results checked automatically.
+
+- The first pre-registered community study published, whatever the outcome.
+
+
+
+#### Q2 · Mar–May 2027 (next): From laptop toy to one graphics card
+
+By the end, you can take an idea proven on the tiny laptop trainer and run the same recipe on one graphics card with models of 1 to 150 million parameters, using PyTorch or Apple's MLX, and compare architectures and optimizers by time-to-quality. Today you can only train a toy model in plain Python.
+
+
+- Train models of 1 to 150 million parameters with PyTorch or MLX on one graphics card.
+
+- Compare architectures and optimizers by time to reach a quality target, across many seeds.
+
+- Export every training study as a sealed package that re-runs with one command.
+
+- First outside reproductions of training studies.
+
+
+
+#### Q3 · Jun–Aug 2027 (later): Fair serving comparisons across engines, with energy measured
+
+By the end, you can compare ways of running models (compression, speculative decoding, memory-saving caches) across several engines through one common interface, with true worst-case response times, memory use and measured energy. Today only one engine is supported and energy is not measured.
+
+
+- One common interface across llama.cpp, PyTorch, MLX and vLLM.
+
+- Compression, speculative decoding and memory-saving caches compared at matched quality.
+
+- Worst-case response time, memory use and sensor-measured energy in every report.
+
+
+
+#### Q4 · Sep–Nov 2027 (later): Point the lab at a question and get an honest answer
+
+By the end, you can point the lab at a question. It checks more than 50 catalogued techniques and their known conflicts, drafts the tests that could prove the idea wrong, runs a bounded confirmation on your machine, and exports a self-contained discovery package. At least ten community studies will have been re-checked by people outside the project, and a public 1.0 release will be available once the owner approves it.
+
+
+- More than 50 catalogued techniques with their known conflicts.
+
+- The lab drafts the tests that could refute an idea and runs a bounded confirmation on your machine.
+
+- Self-contained discovery packages anyone can re-run.
+
+- At least ten community studies re-checked outside the project, and a public 1.0 release after owner approval.
+
+
+
 ## 12-Month Vision: What Changes for Users
 
 Today, breakthroughs in LLM architectures, optimizers, and inference mechanisms are locked behind $10M+ frontier clusters and polluted by irreproducible hype—papers cherry-pick benchmarks, hide compilation/warmup/eval costs, and leave independent researchers unable to verify or compete with claims of 10x gains. In 12 months, Lean Model Lab changes the game: a single independent researcher or ML/systems engineer on a laptop or one consumer GPU can propose a radical architecture, optimizer, or serving mechanism, falsify weak assumptions in seconds, run matched local training or inference experiments with zero hidden costs, and publish an auditable discovery bundle that any skeptic can reproduce in one command.

@@ -11429,6 +11429,50 @@
           "Public release and native Tanduna publication completed with explicit owner authorization."
         ]
       }
-    ]
+    ],
+    "plainRoadmap": {
+      "summary": "Lean Model Lab lets one person with an ordinary laptop, or a single gaming graphics card, test ideas for making AI language models cheaper, faster or smarter, and find out honestly whether those ideas work.\n\nBig claims about AI efficiency usually come from labs with huge budgets, and outsiders can rarely check them. Here, every experiment is compared fairly against a baseline, every cost is counted, failed attempts are kept, and the result is packaged so that anyone can re-check it with one command. Free and open source (AGPL-3.0), and everything runs on your own machine.",
+      "sections": [
+        {
+          "heading": "What this changes for you",
+          "body": "Today, if you have an idea for training or running language models more efficiently, you need a large budget to test it, and if someone else claims a breakthrough you usually cannot verify it. With Lean Model Lab you can try your idea on the computer you already own, see a fair side-by-side comparison with everything counted (start-up time, evaluation time, retries and failures), and hand other people a sealed package of your evidence that they can re-check in minutes. Ideas that do not work get recorded too, so nobody has to waste time on them again.",
+          "inReadme": false
+        },
+        {
+          "heading": "Who it is for",
+          "body": "Independent researchers, students and software engineers who want to test ideas about how language models are trained or run, without a data centre and without hype. You need Python and a normal computer; a single graphics card helps for larger experiments later but is not required to start.",
+          "inReadme": false
+        },
+        {
+          "heading": "What works today",
+          "body": "- A machine check that tells you in seconds whether your computer is ready.\n- A catalog of 40 known efficiency techniques, each with its published sources and the known ways they conflict with each other.\n- A way to write down an experiment plan and seal it, so it cannot be quietly changed after you see the results.\n- Fair comparisons of a small open model running on your own processor, with every cost counted and an offline report you open in a browser.\n- Crash-safe runs: an interrupted experiment can be recovered without losing or inventing data.\n- A tiny language-model trainer written in plain Python, for trying training ideas in seconds on a laptop.",
+          "inReadme": true
+        },
+        {
+          "heading": "What does not exist yet",
+          "body": "- Training on a graphics card, and running models on engines other than the one supported today.\n- Measured energy use.\n- A one-command check of someone else's published study.\n- Many-seed training comparisons with automatic checks for cherry-picking.\n- Any independently confirmed breakthrough. That is the point of the project, and the roadmap below is how we get there.\n- A public release package. The current version is a release candidate.",
+          "inReadme": true
+        },
+        {
+          "heading": "How you can help",
+          "body": "Pick a quest. Each quest is a small, clearly defined piece of work with a goal, step-by-step instructions, a checklist and one test command that tells you when you are done. Most need only Python and a laptop, and many are marked as good first issues. Re-checking someone else's result, or reporting that an idea did not work, counts as much as writing code. Read the contributing guide on GitHub, claim a quest here or on GitHub, and open one focused pull request.",
+          "inReadme": false
+        },
+        {
+          "heading": "Next 3 months (December 2026 to early March 2027)",
+          "body": "**Month 1, December: open the doors.** The first wave, *First contributor quests* (Dec 8 to 21, already published), adds the everyday tools people asked for first: readable catalog tables, a quick end-to-end check, a study comparison command, a faster resource monitor, paired training comparisons, training audits, a common interface for engines, an optional PyTorch engine, energy measurement and more catalog entries. The second wave, *A newcomer is running in five minutes* (Dec 22 to Jan 4), makes the first visit painless: a glossary in plain words, a tested ten-minute tutorial, error messages that say what to do next, a ready-made development container and templates for pull requests. When it is done, a stranger can go from download to a first result without asking anyone.\n\n**Month 2, January: make results checkable.** *Anyone can re-check a published study* (Jan 5 to 18) adds a small demonstration study, a one-command re-check that detects tampering and inconsistent tables, a machine fingerprint for every report, a reproduction report you can post, and a CI guard that runs the re-check on every change. *The tiny trainer becomes a real lab bench* (Jan 19 to Feb 1) adds learning-rate schedules, normalization choices, loud failure reports, exact resume after interruption, practice datasets with known answers and a readable report for every training run.\n\n**Month 3, February to early March: make claims honest and portable.** *Training claims get audited* (Feb 2 to 15) adds many-seed runs that keep every outcome, sealed pre-registration of what counts as success, sealed evidence bundles, a cherry-picking detector and a permanent home for negative results. *One recipe, two engines* (Feb 16 to Mar 1) runs the same training recipe on plain Python and on PyTorch with matching results, checked automatically. *First community study* (Mar 2 to 7) adds a guided way to contribute catalog entries and publishes the first pre-registered study, an honest comparison of two optimizers across ten seeds, whatever the outcome.",
+          "inReadme": true
+        },
+        {
+          "heading": "Ground rules",
+          "body": "- No tricks: no gains from dropping requests, shortening answers, changing how text is split into tokens, peeking at test data, skipping steps or hiding any cost.\n- Failed and negative results stay in the permanent record, as visible as successes.\n- Listing a technique in the catalog never means the lab can run it; anything not built or not measured is labelled as such.\n- Everything runs locally and offline. There is no paid cloud or GPU spend, no clusters and no hosted dashboards at this stage.",
+          "inReadme": false
+        }
+      ],
+      "ownerRefs": [
+        "2026-12-08-tanduna-tanduna-oss-roadmap-depth-1ce3a8",
+        "2026-12-08-tanduna-tanduna-oss-publish-quarter-3dc6f5"
+      ]
+    }
   }
 }
