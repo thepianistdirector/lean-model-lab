@@ -252,12 +252,11 @@
         "Supports deterministic seeded CPU (and optional single-GPU `cuda`/`mps` when explicitly requested) execution with full wall-time and peak-memory accounting.",
         "Zero automatic network downloads; refuses unpinned or remote model paths.",
         "Unit tests verify clean behavior both with mocked `torch` and when `torch` is absent.",
-        "Edits `src/lean_model_lab/research.py` only to report the PyTorch adapter in `technique_support()` local support status (`NOT_INSTALLED` when `torch` is absent); no other catalog changes.",
+        "Reports `NOT_INSTALLED` through the adapter's health probe and capability report, not through the research catalog; a unit test proves that installing or mocking `torch` alone leaves `research catalog --available-only` unchanged.",
         "Starts only after Q-009 merges: the branch is based on `main` at or after the Q-009 merge commit, and the maintainer refreshes this quest's base commit to that merge before it is claimed."
       ],
       "scope_paths": [
         "src/lean_model_lab/torch_adapter.py",
-        "src/lean_model_lab/research.py",
         "tests/test_torch_adapter.py"
       ],
       "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_torch_adapter.py -v",
@@ -299,7 +298,7 @@
     {
       "id": "Q-012",
       "title": "Expand source-backed technique catalog & composition hazard rules for training architectures and optimizers",
-      "objective": "Advance the research catalog toward 50+ source-backed training and inference families by adding modern parameter-efficient architectures, state-space/linear-attention mechanisms, attention variants such as MLA, and second-order or low-memory optimizers (e.g. Muon, Sophia, GaLore, Mamba/SSM) with explicit prior-art HTTPS citations, capability requirements, and composition hazard rules.",
+      "objective": "Advance the research catalog toward 50+ source-backed training and inference families by adding modern parameter-efficient architectures, state-space architectures (e.g. Mamba/SSM) and linear-attention mechanisms, attention variants such as MLA, and second-order or low-memory optimizers (e.g. Muon, Sophia, GaLore) with explicit prior-art HTTPS citations, capability requirements, and composition hazard rules.",
       "acceptance_criteria": [
         "Adds at least 8 new source-backed technique entries (training, architecture or inference families) and matching unauthenticated HTTPS source records to `src/lean_model_lab/research_catalog.py`.",
         "Updates `coverage.training_families` / `coverage.inference_families` accurately and keeps `exhaustive: False` and `independent_replication: False`.",
