@@ -99,6 +99,12 @@ class QuestPlanningFieldTests(unittest.TestCase):
         self.assertTrue(self._with(depends_on=['Q-999']))
         self.assertTrue(self._with(depends_on=[last]))
         self.assertTrue(self._with(depends_on='Q-002'))
+        self.assertTrue(self._with(depends_on=[{}]), 'an unhashable dependency is reported, not raised')
+
+    def test_tanduna_task_id_must_be_well_formed(self) -> None:
+        self.assertTrue(self._with(tanduna_task_id='tsk_123'))
+        self.assertTrue(self._with(tanduna_task_id=7))
+        self.assertFalse(self._with(tanduna_task_id='tsk_' + '0' * 32))
 
     def test_dependency_cycles_are_rejected(self) -> None:
         data = copy.deepcopy(self.base)

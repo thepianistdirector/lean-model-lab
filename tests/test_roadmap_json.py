@@ -69,5 +69,24 @@ class RoadmapJsonSyncTests(unittest.TestCase):
             self.assertIn(q['summary'], readme, f"README lacks the {q['label']} summary")
 
 
+class RoadmapJsonValidatorTests(unittest.TestCase):
+    def test_empty_roadmap_json_is_a_validation_error_not_a_skipped_check(self) -> None:
+        import shutil
+        import sys
+        import tempfile
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from validate_plan import validate_repository
+        with tempfile.TemporaryDirectory(dir=ROOT / '.cache') as raw:
+            fixture = Path(raw)
+            for name in ('plan', 'tanduna'):
+                shutil.copytree(ROOT / name, fixture / name)
+            for name in ('README.md', 'ROADMAP.md', 'TASKS.md'):
+                shutil.copy2(ROOT / name, fixture / name)
+            self.assertFalse([e for e in validate_repository(fixture) if 'projection' in e])
+            (fixture / 'tanduna' / 'roadmap.json').write_text('{}', encoding='utf-8')
+            errors = validate_repository(fixture)
+            self.assertTrue(any(e.startswith('cannot render generated projections') for e in errors), errors)
+
+
 if __name__ == '__main__':
     unittest.main()

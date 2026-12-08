@@ -36,6 +36,18 @@ class QuarterPlanTests(unittest.TestCase):
             self.assertRegex(q['taskId'], r'^tsk_[0-9a-f]{32}$')
         self.assertEqual(len({q['taskId'] for q in placed}), len(placed), 'a Tanduna task is reused')
 
+    @staticmethod
+    def _mismatched_task_ids(plan: dict, quests: dict) -> list[str]:
+        return [q['id'] for w in plan['waves'] for q in w['quests']
+                if quests[q['id']].get('tanduna_task_id') != q['taskId']]
+
+    def test_task_ids_match_the_quest_catalog(self) -> None:
+        self.assertEqual(self._mismatched_task_ids(self.plan, self.quests), [])
+        swapped = json.loads(json.dumps(self.plan))
+        first, second = swapped['waves'][0]['quests'][:2]
+        first['taskId'], second['taskId'] = second['taskId'], first['taskId']
+        self.assertEqual(self._mismatched_task_ids(swapped, self.quests), [first['id'], second['id']])
+
     def test_dependencies_never_point_to_a_later_wave(self) -> None:
         position = {}
         for index, wave in enumerate(self.plan['waves']):

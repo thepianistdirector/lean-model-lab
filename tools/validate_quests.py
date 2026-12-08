@@ -54,6 +54,9 @@ def _check_planning_fields(label: str, q: dict, errors: list[str]) -> None:
         deps = q['depends_on']
         if not isinstance(deps, list) or not all(isinstance(dep, str) for dep in deps):
             errors.append(f'{label}: depends_on must be a list of quest ids when present')
+    task_id = q.get('tanduna_task_id')
+    if task_id is not None and not (isinstance(task_id, str) and re.fullmatch(r'tsk_[0-9a-f]{32}', task_id)):
+        errors.append(f'{label}: tanduna_task_id must look like tsk_ followed by 32 hex digits')
 
 
 def _check_dependencies(quests: list, errors: list[str]) -> None:
@@ -65,6 +68,8 @@ def _check_dependencies(quests: list, errors: list[str]) -> None:
         if not isinstance(qid, str) or not isinstance(deps, list):
             continue
         for dep in deps:
+            if not isinstance(dep, str):
+                continue  # reported by the field check
             if dep == qid:
                 errors.append(f'{qid}: depends_on must not name the quest itself')
             elif dep not in ids:

@@ -58,7 +58,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/5",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_adc57a3868c17b3e46632cfc7553b267"
     },
     {
       "id": "Q-003",
@@ -87,7 +88,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/6",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_2b1b154ddcb61167d6b0126bebc5609f"
     },
     {
       "id": "Q-004",
@@ -114,7 +116,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/7",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_cc1c6b78273ce0d789fc2844335ce938"
     },
     {
       "id": "Q-005",
@@ -142,7 +145,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/8",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_66e729f7ca22402dea70cec82943378a"
     },
     {
       "id": "Q-006",
@@ -196,7 +200,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/10",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_7516dc5ab44d3054dd313bc5ba627a6d"
     },
     {
       "id": "Q-008",
@@ -221,7 +226,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/11",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_dc3b34aa9eb90b496acb10cfa82365fc"
     },
     {
       "id": "Q-009",
@@ -248,7 +254,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/12",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_7225590b6e41a3238f2334cd18cd33fb"
     },
     {
       "id": "Q-010",
@@ -276,7 +283,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/13",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_5a73c02dfd9bc681a44d49312db67d23"
     },
     {
       "id": "Q-011",
@@ -302,7 +310,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/15",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_046d38c3f839c3fad31d06a2d20ec9b4"
     },
     {
       "id": "Q-012",
@@ -329,7 +338,8 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/16",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)"
+      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
+      "tanduna_task_id": "tsk_2fec75aa749864642216df14cda19cac"
     },
     {
       "id": "Q-013",
@@ -367,7 +377,8 @@
       "status": "OPEN",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_93b96da01e8bfd0d3cde16bdd8329f27"
     },
     {
       "id": "Q-014",
@@ -405,7 +416,8 @@
       "depends_on": [
         "Q-013"
       ],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_9546ecba73bc417e6603405a46666672"
     },
     {
       "id": "Q-015",
@@ -439,7 +451,8 @@
       "status": "OPEN",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_36fca64ffe014342652834cbe01155f2"
     },
     {
       "id": "Q-016",
@@ -474,7 +487,8 @@
       "status": "OPEN",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_9e519287c40256127e1031b429cd866c"
     },
     {
       "id": "Q-017",
@@ -508,7 +522,8 @@
       "status": "OPEN",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_dbf4b0fe446a9005487837ea811e78a8"
     },
     {
       "id": "Q-018",
@@ -542,7 +557,8 @@
       "status": "OPEN",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_45c9481325cbe3f227e5963de40af695"
     },
     {
       "id": "Q-019",
@@ -577,7 +593,8 @@
       "status": "OPEN",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_42add8ce93d57969ed647c3ce258eff2"
     },
     {
       "id": "Q-020",
@@ -610,7 +627,8 @@
       "status": "OPEN",
       "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
       "depends_on": [],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_18ff051343d86295fc766011002f39b8"
     },
     {
       "id": "Q-021",
@@ -643,7 +661,8 @@
       "status": "OPEN",
       "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_4b79bf439dc221e6ff6da1640c0f927c"
     },
     {
       "id": "Q-022",
@@ -680,7 +699,8 @@
       "depends_on": [
         "Q-020"
       ],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_ced0a04205cc778e99b3ddbe27e82f7e"
     },
     {
       "id": "Q-023",
@@ -715,7 +735,8 @@
         "Q-021",
         "Q-022"
       ],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_4648dd5be03fea78a76b5e4a966f71ab"
     },
     {
       "id": "Q-024",
@@ -749,7 +770,8 @@
         "Q-020",
         "Q-022"
       ],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_db2bc4ee45e913e1436407d045b09da1"
     },
     {
       "id": "Q-025",
@@ -787,7 +809,8 @@
         "Q-013",
         "Q-022"
       ],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_b08df69a851f23214354cf587f576627"
     },
     {
       "id": "Q-026",
@@ -821,7 +844,8 @@
       "status": "OPEN",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_d9c596959725690c393e628a3654470f"
     },
     {
       "id": "Q-027",
@@ -853,7 +877,8 @@
       "status": "OPEN",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_d9a266195f1e8c2bcce8f14abfe3eac7"
     },
     {
       "id": "Q-028",
@@ -885,7 +910,8 @@
       "status": "OPEN",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_99b79e77094b6c4222d622255cfbfd03"
     },
     {
       "id": "Q-029",
@@ -920,7 +946,8 @@
       "depends_on": [
         "Q-026"
       ],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_8bca6fea72860092fabd7c45e2a06979"
     },
     {
       "id": "Q-030",
@@ -953,7 +980,8 @@
       "status": "OPEN",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_83772302494c94aed146a2c6f42964ab"
     },
     {
       "id": "Q-031",
@@ -986,7 +1014,8 @@
       "status": "OPEN",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_b64ee7d9c5bf1491d91f523357d96b61"
     },
     {
       "id": "Q-032",
@@ -1020,7 +1049,8 @@
       "status": "OPEN",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_5569766f9d98f15146239bc1aa70f604"
     },
     {
       "id": "Q-033",
@@ -1053,7 +1083,8 @@
       "status": "OPEN",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_0d9a1b383879b888614e507c468e0d74"
     },
     {
       "id": "Q-034",
@@ -1088,7 +1119,8 @@
       "depends_on": [
         "Q-030"
       ],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_0ea6b79c444addfa447ccfb4c4cbeeab"
     },
     {
       "id": "Q-035",
@@ -1123,7 +1155,8 @@
         "Q-032",
         "Q-033"
       ],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_be76c824735b47842e3d66e3c65b8a5a"
     },
     {
       "id": "Q-036",
@@ -1158,7 +1191,8 @@
       "status": "OPEN",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_e58f12dd5e6ec72cef1fee2570071ca5"
     },
     {
       "id": "Q-037",
@@ -1190,7 +1224,8 @@
       "status": "OPEN",
       "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
       "depends_on": [],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_a74c497b55fcf61b6c93535abfee07ef"
     },
     {
       "id": "Q-038",
@@ -1226,7 +1261,8 @@
       "depends_on": [
         "Q-037"
       ],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_a6b550c270d6ddaeeaf62ff78d019be1"
     },
     {
       "id": "Q-039",
@@ -1261,7 +1297,8 @@
       "depends_on": [
         "Q-037"
       ],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_c89410849504242f78449a7678cd531d"
     },
     {
       "id": "Q-040",
@@ -1294,7 +1331,8 @@
       "status": "OPEN",
       "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_50144c8693029b6850fec6a0b73b0fdc"
     },
     {
       "id": "Q-041",
@@ -1329,7 +1367,8 @@
       "status": "OPEN",
       "wave": "First community study (2027-03-02 to 2027-03-07)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_e73cf305ebbf9758fce654d76633b82d"
     },
     {
       "id": "Q-042",
@@ -1363,7 +1402,8 @@
       "status": "OPEN",
       "wave": "First community study (2027-03-02 to 2027-03-07)",
       "depends_on": [],
-      "size": "S"
+      "size": "S",
+      "tanduna_task_id": "tsk_e5aaf533ee12f359fc25c6abb8284b6d"
     },
     {
       "id": "Q-043",
@@ -1403,7 +1443,8 @@
         "Q-035",
         "Q-036"
       ],
-      "size": "M"
+      "size": "M",
+      "tanduna_task_id": "tsk_268c9bf03b11684b89082e621b3d9537"
     }
   ],
   "vision_summary": "Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10x frontier leap in LLM training or inference—and shipping an auditable discovery bundle any skeptic can reproduce in one command."

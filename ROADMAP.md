@@ -7,7 +7,7 @@ Generated from [plan/tasks.json](plan/tasks.json); edit the canonical ledger, th
 
 Lean Model Lab lets one person with an ordinary laptop, or a single gaming graphics card, test ideas for making AI language models cheaper, faster or smarter, and find out honestly whether those ideas work.
 
-Big claims about AI efficiency usually come from labs with huge budgets, and outsiders can rarely check them. Here, every experiment is compared fairly against a baseline, every cost is counted, failed attempts are kept, and the result is packaged so that anyone can re-check it with one command. Free and open source (AGPL-3.0), and everything runs on your own machine.
+Big claims about AI efficiency usually come from labs with huge budgets, and outsiders can rarely check them. Here, every experiment is compared fairly against a baseline, every cost is counted, failed attempts are kept, and every result is exported with its full evidence. A one-command re-check that anyone can run is planned for January. Free and open source (AGPL-3.0), and everything runs on your own machine.
 
 
 ### What this changes for you
@@ -51,7 +51,7 @@ Pick a quest. Each quest is a small, clearly defined piece of work with a goal, 
 
 **Month 2, January: make results checkable.** *Anyone can re-check a published study* (Jan 5 to 18) adds a small demonstration study, a one-command re-check that detects tampering and inconsistent tables, a machine fingerprint for every report, a reproduction report you can post, and a CI guard that runs the re-check on every change. *The tiny trainer becomes a real lab bench* (Jan 19 to Feb 1) adds learning-rate schedules, normalization choices, loud failure reports, exact resume after interruption, practice datasets with known answers and a readable report for every training run.
 
-**Month 3, February to early March: make claims honest and portable.** *Training claims get audited* (Feb 2 to 15) adds many-seed runs that keep every outcome, sealed pre-registration of what counts as success, sealed evidence bundles, a cherry-picking detector and a permanent home for negative results. *One recipe, two engines* (Feb 16 to Mar 1) runs the same training recipe on plain Python and on PyTorch with matching results, checked automatically. *First community study* (Mar 2 to 7) adds a guided way to contribute catalog entries and publishes the first pre-registered study, an honest comparison of two optimizers across ten seeds, whatever the outcome.
+**Month 3, February to early March: make claims honest and portable.** *Training claims get audited* (Feb 2 to 15) adds many-seed runs that keep every outcome, sealed pre-registration of what counts as success, sealed evidence bundles, a cherry-picking detector and a permanent home for negative results. *One recipe, two engines* (Feb 16 to Mar 1) runs the same training recipe on plain Python and on PyTorch with matching results, checked automatically. *First community study* (published on Tanduna for Mar 2 to 7; the proposed six-wave grouping in [tanduna/quarter-plan.json](tanduna/quarter-plan.json) moves it into Feb 16 to Mar 1, once Tanduna can re-plan published quests) adds a guided way to contribute catalog entries and publishes the first pre-registered study, an honest comparison of two optimizers across ten seeds, whatever the outcome.
 
 
 ### Ground rules
