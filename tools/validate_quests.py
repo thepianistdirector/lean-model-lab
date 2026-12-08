@@ -35,6 +35,62 @@ def _nonempty_str(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+MIN_QUESTS = 6
+MAX_QUESTS = 200
+SIZES = {'S', 'M', 'L'}
+
+
+def _check_planning_fields(label: str, q: dict, errors: list[str]) -> None:
+    """Optional planning fields: wave, size, work_steps, depends_on."""
+    if 'wave' in q and not _nonempty_str(q['wave']):
+        errors.append(f'{label}: wave must be a non-empty string when present')
+    if 'size' in q and (not isinstance(q['size'], str) or q['size'] not in SIZES):
+        errors.append(f'{label}: size must be one of {sorted(SIZES)} when present')
+    if 'work_steps' in q:
+        steps = q['work_steps']
+        if not isinstance(steps, list) or not steps or not all(_nonempty_str(s) for s in steps):
+            errors.append(f'{label}: work_steps must be a non-empty list of strings when present')
+    if 'depends_on' in q:
+        deps = q['depends_on']
+        if not isinstance(deps, list) or not all(isinstance(dep, str) for dep in deps):
+            errors.append(f'{label}: depends_on must be a list of quest ids when present')
+    task_id = q.get('tanduna_task_id')
+    if task_id is not None and not (isinstance(task_id, str) and re.fullmatch(r'tsk_[0-9a-f]{32}', task_id)):
+        errors.append(f'{label}: tanduna_task_id must look like tsk_ followed by 32 hex digits')
+
+
+def _check_dependencies(quests: list, errors: list[str]) -> None:
+    ids = {q.get('id') for q in quests if isinstance(q.get('id'), str)}
+    graph: dict[str, list[str]] = {}
+    for q in quests:
+        deps = q.get('depends_on', [])
+        qid = q.get('id')
+        if not isinstance(qid, str) or not isinstance(deps, list):
+            continue
+        for dep in deps:
+            if not isinstance(dep, str):
+                continue  # reported by the field check
+            if dep == qid:
+                errors.append(f'{qid}: depends_on must not name the quest itself')
+            elif dep not in ids:
+                errors.append(f'{qid}: depends_on names unknown quest {dep!r}')
+        graph[qid] = [dep for dep in deps if isinstance(dep, str) and dep in ids and dep != qid]
+    state: dict[str, int] = {}
+
+    def visit(node: str) -> bool:
+        state[node] = 1
+        for nxt in graph.get(node, []):
+            if state.get(nxt) == 1 or (state.get(nxt) is None and visit(nxt)):
+                return True
+        state[node] = 2
+        return False
+
+    for node in graph:
+        if state.get(node) is None and visit(node):
+            errors.append('depends_on contains a dependency cycle')
+            return
+
+
 def _is_safe_rel_path(value: Any) -> bool:
     if not _nonempty_str(value):
         return False
@@ -63,8 +119,8 @@ def validate_quests_data(data: Any) -> list[str]:
     quests = data.get('quests')
     if not isinstance(quests, list) or not all(isinstance(q, dict) for q in quests):
         return errors + ['quests must be a list of objects']
-    if not 6 <= len(quests) <= 12:
-        errors.append(f'quest count must be between 6 and 12 (found {len(quests)})')
+    if not MIN_QUESTS <= len(quests) <= MAX_QUESTS:
+        errors.append(f'quest count must be between {MIN_QUESTS} and {MAX_QUESTS} (found {len(quests)})')
 
     seen_ids: set[str] = set()
     seen_titles: set[str] = set()
@@ -130,6 +186,9 @@ def validate_quests_data(data: Any) -> list[str]:
         else:
             seen_issues.add(gh_issue)
 
+        _check_planning_fields(label, q, errors)
+
+    _check_dependencies(quests, errors)
     return errors
 
 

@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "projectSlug": "lean-model-lab",
+  "purpose": "The six-wave grouping of this quarter's quests, to apply in one step with Tanduna's re-plan when it ships. Until then the quests stay in their two published plans; no quest is duplicated.",
+  "publishedPlans": [
+    "tpub_c456877a50d6a3b14288ae598309d4f5",
+    "tpub_eb4faa97b95c3d13d4cbc3793100239f"
+  ],
+  "waves": [
+    {
+      "name": "Wave 1 · Dec 8–21: The everyday tools contributors asked for first",
+      "start": "2026-12-08",
+      "end": "2026-12-21",
+      "quests": [
+        {
+          "id": "Q-002",
+          "taskId": "tsk_adc57a3868c17b3e46632cfc7553b267",
+          "title": "Add `--format table` and pretty-printed JSON options to `research catalog` and `research mechanisms`"
+        },
+        {
+          "id": "Q-003",
+          "taskId": "tsk_2b1b154ddcb61167d6b0126bebc5609f",
+          "title": "Add end-to-end model-free quickstart smoke script (`tools/quickstart_smoke.py`) and CI check"
+        },
+        {
+          "id": "Q-004",
+          "taskId": "tsk_cc1c6b78273ce0d789fc2844335ce938",
+          "title": "Add `study-diff` CLI subcommand to compare two exported study summaries side-by-side"
+        },
+        {
+          "id": "Q-005",
+          "taskId": "tsk_66e729f7ca22402dea70cec82943378a",
+          "title": "Measure and bound workspace resource-monitor traversal overhead (`resources.py`)"
+        },
+        {
+          "id": "Q-007",
+          "taskId": "tsk_7516dc5ab44d3054dd313bc5ba627a6d",
+          "title": "Add paired architecture and optimizer ablation harness for small-model training"
+        },
+        {
+          "id": "Q-008",
+          "taskId": "tsk_dc3b34aa9eb90b496acb10cfa82365fc",
+          "title": "Add adversarial anti-gaming evaluator falsifiers for training runs"
+        },
+        {
+          "id": "Q-009",
+          "taskId": "tsk_7225590b6e41a3238f2334cd18cd33fb",
+          "title": "Define pluggable `BackendAdapter` protocol and deterministic mock/echo backend"
+        },
+        {
+          "id": "Q-010",
+          "taskId": "tsk_5a73c02dfd9bc681a44d49312db67d23",
+          "title": "Add optional local PyTorch CPU/single-GPU adapter under `BackendAdapter`"
+        },
+        {
+          "id": "Q-011",
+          "taskId": "tsk_046d38c3f839c3fad31d06a2d20ec9b4",
+          "title": "Add RAPL/NVML sensor-bounded energy telemetry adapter with explicit UNAVAILABLE fallback"
+        },
+        {
+          "id": "Q-012",
+          "taskId": "tsk_2fec75aa749864642216df14cda19cac",
+          "title": "Expand source-backed technique catalog & composition hazard rules for training architectures and optimizers"
+        }
+      ]
+    },
+    {
+      "name": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "start": "2026-12-22",
+      "end": "2027-01-04",
+      "quests": [
+        {
+          "id": "Q-013",
+          "taskId": "tsk_93b96da01e8bfd0d3cde16bdd8329f27",
+          "title": "Check every documentation link automatically"
+        },
+        {
+          "id": "Q-014",
+          "taskId": "tsk_9546ecba73bc417e6603405a46666672",
+          "title": "Write a plain-language glossary of the lab's words"
+        },
+        {
+          "id": "Q-015",
+          "taskId": "tsk_36fca64ffe014342652834cbe01155f2",
+          "title": "Make the doctor command say how to fix each problem"
+        },
+        {
+          "id": "Q-016",
+          "taskId": "tsk_9e519287c40256127e1031b429cd866c",
+          "title": "Add a tested \"first ten minutes\" tutorial"
+        },
+        {
+          "id": "Q-017",
+          "taskId": "tsk_dbf4b0fe446a9005487837ea811e78a8",
+          "title": "Turn CLI errors into friendly messages with a next step"
+        },
+        {
+          "id": "Q-018",
+          "taskId": "tsk_45c9481325cbe3f227e5963de40af695",
+          "title": "Add a ready-made development container"
+        },
+        {
+          "id": "Q-019",
+          "taskId": "tsk_42add8ce93d57969ed647c3ce258eff2",
+          "title": "Add issue and pull request templates for quests"
+        }
+      ]
+    },
+    {
+      "name": "Wave 3 · Jan 5–18: Anyone can re-check a published study",
+      "start": "2027-01-05",
+      "end": "2027-01-18",
+      "quests": [
+        {
+          "id": "Q-020",
+          "taskId": "tsk_18ff051343d86295fc766011002f39b8",
+          "title": "Ship a tiny synthetic demo study for testing and teaching"
+        },
+        {
+          "id": "Q-021",
+          "taskId": "tsk_4b79bf439dc221e6ff6da1640c0f927c",
+          "title": "Capture a machine fingerprint for every report"
+        },
+        {
+          "id": "Q-022",
+          "taskId": "tsk_ced0a04205cc778e99b3ddbe27e82f7e",
+          "title": "Add a `reproduce` command that re-checks a study offline"
+        },
+        {
+          "id": "Q-023",
+          "taskId": "tsk_4648dd5be03fea78a76b5e4a966f71ab",
+          "title": "Write a reproduction report people can post"
+        },
+        {
+          "id": "Q-024",
+          "taskId": "tsk_db2bc4ee45e913e1436407d045b09da1",
+          "title": "Re-check the demo study in CI on every pull request"
+        },
+        {
+          "id": "Q-025",
+          "taskId": "tsk_b08df69a851f23214354cf587f576627",
+          "title": "Write the \"reproduce a study\" guide and report template"
+        }
+      ]
+    },
+    {
+      "name": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "start": "2027-01-19",
+      "end": "2027-02-01",
+      "quests": [
+        {
+          "id": "Q-026",
+          "taskId": "tsk_d9c596959725690c393e628a3654470f",
+          "title": "Add learning-rate schedules to the trainer"
+        },
+        {
+          "id": "Q-027",
+          "taskId": "tsk_d9a266195f1e8c2bcce8f14abfe3eac7",
+          "title": "Let the trainer compare normalization choices"
+        },
+        {
+          "id": "Q-028",
+          "taskId": "tsk_99b79e77094b6c4222d622255cfbfd03",
+          "title": "Report training failures loudly instead of hiding them"
+        },
+        {
+          "id": "Q-029",
+          "taskId": "tsk_8bca6fea72860092fabd7c45e2a06979",
+          "title": "Resume an interrupted training run exactly"
+        },
+        {
+          "id": "Q-030",
+          "taskId": "tsk_83772302494c94aed146a2c6f42964ab",
+          "title": "Turn a training run into a readable offline report"
+        },
+        {
+          "id": "Q-031",
+          "taskId": "tsk_b64ee7d9c5bf1491d91f523357d96b61",
+          "title": "Add practice datasets with known answers"
+        }
+      ]
+    },
+    {
+      "name": "Wave 5 · Feb 2–15: Training claims get audited",
+      "start": "2027-02-02",
+      "end": "2027-02-15",
+      "quests": [
+        {
+          "id": "Q-032",
+          "taskId": "tsk_5569766f9d98f15146239bc1aa70f604",
+          "title": "Run one recipe across many seeds and keep every outcome"
+        },
+        {
+          "id": "Q-033",
+          "taskId": "tsk_0d9a1b383879b888614e507c468e0d74",
+          "title": "Pre-register a training comparison before running it"
+        },
+        {
+          "id": "Q-034",
+          "taskId": "tsk_0ea6b79c444addfa447ccfb4c4cbeeab",
+          "title": "Export a training run as a sealed evidence bundle"
+        },
+        {
+          "id": "Q-035",
+          "taskId": "tsk_be76c824735b47842e3d66e3c65b8a5a",
+          "title": "Catch cherry-picked seeds in training claims"
+        },
+        {
+          "id": "Q-036",
+          "taskId": "tsk_e58f12dd5e6ec72cef1fee2570071ca5",
+          "title": "Give refuted and negative results a permanent home"
+        }
+      ]
+    },
+    {
+      "name": "Wave 6 · Feb 16–Mar 1: One recipe on two engines, and the first community study",
+      "start": "2027-02-16",
+      "end": "2027-03-01",
+      "quests": [
+        {
+          "id": "Q-037",
+          "taskId": "tsk_a74c497b55fcf61b6c93535abfee07ef",
+          "title": "Mirror the reference model in PyTorch, when it is installed"
+        },
+        {
+          "id": "Q-038",
+          "taskId": "tsk_a6b550c270d6ddaeeaf62ff78d019be1",
+          "title": "Train the same recipe on PyTorch and compare runs"
+        },
+        {
+          "id": "Q-039",
+          "taskId": "tsk_c89410849504242f78449a7678cd531d",
+          "title": "Run the PyTorch parity checks in an optional CI job"
+        },
+        {
+          "id": "Q-040",
+          "taskId": "tsk_50144c8693029b6850fec6a0b73b0fdc",
+          "title": "Show which engines this machine can use"
+        },
+        {
+          "id": "Q-041",
+          "taskId": "tsk_e73cf305ebbf9758fce654d76633b82d",
+          "title": "Add a guided template for new catalog entries"
+        },
+        {
+          "id": "Q-042",
+          "taskId": "tsk_e5aaf533ee12f359fc25c6abb8284b6d",
+          "title": "Check catalog sources for broken or weak links"
+        },
+        {
+          "id": "Q-043",
+          "taskId": "tsk_268c9bf03b11684b89082e621b3d9537",
+          "title": "Publish the first community study: SGD versus AdamW on the tiny trainer"
+        }
+      ]
+    }
+  ]
+}

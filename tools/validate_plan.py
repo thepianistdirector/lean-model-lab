@@ -14,7 +14,7 @@ import shutil
 import tempfile
 from collections import Counter
 from pathlib import Path
-from generate_plan import render
+from generate_plan import render, with_long_term
 
 ROOT=Path(__file__).resolve().parents[1]
 PREFIX='lean-model-lab:'
@@ -200,8 +200,12 @@ def validate_repository(root: Path) -> list[str]:
     if isinstance(plan,dict):
         if plan.get('lineage',{}).get('files')!=LINEAGE_HASHES:errors.append('canonical lineage digest registry changed')
         try:
+            plan=with_long_term(plan,root)
+        except (OSError,ValueError) as e:errors.append('cannot parse tanduna/roadmap.json: '+str(e))
+        try:
             projections=render(plan)
-        except (KeyError,TypeError,ValueError,AttributeError):projections={}
+        except (KeyError,TypeError,ValueError,AttributeError) as e:
+            projections={};errors.append(f'cannot render generated projections: {type(e).__name__}: {e}')
         for name,expected in projections.items():
             try:
                 if (root/name).read_text()!=expected:errors.append('generated projection drift: '+name)
@@ -267,8 +271,14 @@ def run_self_test(root: Path) -> int:
     cache=root/'.cache';cache.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='plan-selftest-',dir=cache) as raw:
         fixture=Path(raw)
-        for name in [*LINEAGE_HASHES,'plan/tasks.json','TASKS.md','ROADMAP.md','plan/tanduna-export.json']:
+        for name in [*LINEAGE_HASHES,'plan/tasks.json','TASKS.md','ROADMAP.md','plan/tanduna-export.json','tanduna/roadmap.json']:
             target=fixture/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(root/name,target)
+        baseline=[e for e in validate_repository(fixture) if e.startswith(('generated projection','missing generated','cannot render','cannot parse'))]
+        if baseline:failures.append('fixture is not clean before mutation: '+'; '.join(baseline))
+        roadmap=fixture/'tanduna/roadmap.json';before=roadmap.read_text();roadmap.write_text('{}')
+        if not any(e.startswith('cannot render generated projections') for e in validate_repository(fixture)):failures.append('empty roadmap.json')
+        negative_controls+=1
+        roadmap.write_text(before)
         for name in ['TASKS.md','ROADMAP.md','plan/tanduna-export.json']:
             path=fixture/name;before=path.read_text();path.write_text(before+'\nDRIFT\n')
             if 'generated projection drift: '+name not in validate_repository(fixture):failures.append('projection drift '+name)

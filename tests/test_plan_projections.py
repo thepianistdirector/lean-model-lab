@@ -35,6 +35,42 @@ class PlanProjectionTests(unittest.TestCase):
             self.assertTrue(item.get('whatShips'), f"Milestone {item['id']} missing whatShips")
             self.assertTrue(item.get('observableOutcomes'), f"Milestone {item['id']} missing observableOutcomes")
 
+    def test_plain_roadmap_is_rendered_and_kept_in_sync_with_readme(self) -> None:
+        plan = json.loads((ROOT / 'plan' / 'tasks.json').read_text(encoding='utf-8'))
+        plain = plan['direction'].get('plainRoadmap')
+        self.assertIsInstance(plain, dict, 'direction.plainRoadmap must exist')
+        self.assertTrue(plain.get('summary'), 'direction.plainRoadmap.summary must be non-empty')
+        headings = [s['heading'] for s in plain.get('sections', [])]
+        self.assertTrue(any(h.startswith('Next 3 months') for h in headings), 'plainRoadmap lacks a "Next 3 months" section')
+        for later in ('The next 12 months', 'In 3 years', 'In 5 years'):
+            self.assertNotIn(later, headings, 'long-term horizons live in tanduna/roadmap.json, not plainRoadmap')
+        roadmap = (ROOT / 'ROADMAP.md').read_text(encoding='utf-8')
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        self.assertIn('## The plan in plain words', roadmap)
+        self.assertLess(roadmap.index('## The plan in plain words'), roadmap.index('## 12-Month Vision'))
+        for section in plain['sections']:
+            self.assertIn(f"### {section['heading']}", roadmap)
+            self.assertIn(section['body'], roadmap)
+            if section.get('inReadme'):
+                self.assertIn(f"### {section['heading']}", readme, f"README lacks section {section['heading']}")
+                self.assertIn(section['body'], readme, f"README section {section['heading']} is out of sync")
+        self.assertTrue(all(s.get('inReadme') for s in plain['sections'] if s['heading'].startswith('Next 3')))
+
+    def test_project_images_are_documented(self) -> None:
+        assets = ROOT / 'docs' / 'assets' / 'tanduna'
+        images = sorted(p.name for p in assets.glob('*.jpg'))
+        self.assertIn('cover.jpg', images)
+        self.assertGreaterEqual(len(images), 3)
+        sizes = [(assets / name).stat().st_size for name in images]
+        self.assertTrue(all(size <= 3 * 1024 * 1024 for size in sizes), 'each project image must stay within 3 MiB')
+        self.assertLessEqual(sum(sizes), 8 * 1024 * 1024, 'project images must stay within 8 MiB in total')
+        doc = (assets / 'IMAGES.md').read_text(encoding='utf-8')
+        for name in images:
+            self.assertIn(f'`{name}`', doc, f'IMAGES.md does not document {name}')
+        self.assertIn('Prompt', doc)
+        self.assertIn('Tool', doc)
+        self.assertIn('docs/assets/tanduna/cover.jpg', (ROOT / 'README.md').read_text(encoding='utf-8'))
+
     def test_readme_covers_pitch_status_run_and_tanduna_contribution(self) -> None:
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('tanduna.com', readme)
