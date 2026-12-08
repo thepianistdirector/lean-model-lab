@@ -1,0 +1,19 @@
+[
+  {
+    "file": "cover.jpg",
+    "altText": "An open laptop and one modest graphics card on a desk, with a small lab of model blocks and test chambers rising from the screen.",
+    "cover": true
+  },
+  {
+    "file": "research-loop.jpg",
+    "altText": "A conveyor of five stations: an idea card is filtered, tested in two identical chambers, inspected at a gate that rejects a rigged card, and reproduced by another researcher."
+  },
+  {
+    "file": "workbench.jpg",
+    "altText": "A laptop screen showing an offline dashboard with paired teal and amber bars, a latency curve with a shaded tail, and one run marked as rejected."
+  },
+  {
+    "file": "scale-ladder.jpg",
+    "altText": "Three ascending steps with the same stacked model shape at three sizes: on a laptop, on one graphics card, and as a ghosted future workstation."
+  }
+]

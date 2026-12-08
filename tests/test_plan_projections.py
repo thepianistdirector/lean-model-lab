@@ -57,7 +57,7 @@ class PlanProjectionTests(unittest.TestCase):
         self.assertTrue(all(s.get('inReadme') for s in plain['sections'] if s['heading'].startswith('Next 3')))
 
     def test_project_images_are_documented(self) -> None:
-        assets = ROOT / 'docs' / 'assets'
+        assets = ROOT / 'docs' / 'assets' / 'tanduna'
         images = sorted(p.name for p in assets.glob('*.jpg'))
         self.assertIn('cover.jpg', images)
         self.assertGreaterEqual(len(images), 3)
@@ -69,7 +69,7 @@ class PlanProjectionTests(unittest.TestCase):
             self.assertIn(f'`{name}`', doc, f'IMAGES.md does not document {name}')
         self.assertIn('Prompt', doc)
         self.assertIn('Tool', doc)
-        self.assertIn('docs/assets/cover.jpg', (ROOT / 'README.md').read_text(encoding='utf-8'))
+        self.assertIn('docs/assets/tanduna/cover.jpg', (ROOT / 'README.md').read_text(encoding='utf-8'))
 
     def test_readme_covers_pitch_status_run_and_tanduna_contribution(self) -> None:
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
