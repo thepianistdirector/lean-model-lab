@@ -76,7 +76,7 @@ class RoadmapJsonValidatorTests(unittest.TestCase):
         import tempfile
         sys.path.insert(0, str(ROOT / 'tools'))
         from validate_plan import validate_repository
-        with tempfile.TemporaryDirectory(dir=ROOT / '.cache') as raw:
+        with tempfile.TemporaryDirectory() as raw:
             fixture = Path(raw)
             for name in ('plan', 'tanduna'):
                 shutil.copytree(ROOT / name, fixture / name)
