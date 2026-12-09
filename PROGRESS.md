@@ -17,7 +17,7 @@ Last updated: 2026-12-08. For detailed historical receipts from the September 20
   - Rest of the local-first model-training lab (single-GPU PyTorch/MLX scaling ladder, paired architecture/optimizer ablation harness, anti-gaming training evaluator falsifiers).
   - Pluggable multi-backend inference/serving adapter layer (`BackendAdapter` across `llama.cpp`, PyTorch, MLX, vLLM/SGLang) and sensor-measured energy accounting.
   - Public v1.0 external reproduction (tracked in [BLOCKERS.md](BLOCKERS.md)).
-- **Open contributor quests:** 10 of 12 in [tanduna/quests.json](tanduna/quests.json) (`status: OPEN`; Q-001 and Q-006 are `DONE`), mirrored as GitHub issues labeled `quest` and as published tasks on the [Tanduna project page](https://tanduna.com/projects/lean-model-lab) (repository linked; wave plan published 2026-12-08).
+- **Open contributor quests:** 60 of 62 in [tanduna/quests.json](tanduna/quests.json) (`status: OPEN`; Q-001 and Q-006 are `DONE`), mirrored as GitHub issues labeled `quest` and as published tasks on the [Tanduna project page](https://tanduna.com/projects/lean-model-lab) in three published plans (wave 1 on 2026-12-08, the quarter plan, and Q-044 to Q-062 on 2026-12-09). [tanduna/quarter-plan.json](tanduna/quarter-plan.json) groups all 60 into six two-week waves of ten.
 
 ## 12-Month Milestone Tracker
 
