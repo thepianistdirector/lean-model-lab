@@ -1784,13 +1784,13 @@
       "work_steps": [
         "Let a training recipe declare a `test` range disjoint from the train and validation ranges; validation rejects any overlap.",
         "Keep `train run` blind to the test split: it never evaluates it, and the ledger records only the hash of the test text.",
-        "Add `train score-test --recipe R --weights W --output O --confirm-single-opening`, using the saved weights from Q-054: it scores the test split once, writes an opening record with the recipe digest, test hash, weights digest and time, and refuses any later opening for the same recipe and test hash.",
-        "Add `tests/test_training_test_split.py` that checks overlap rejection, that `train run` never scores the test split, that the first opening succeeds, that a second opening is refused, and that recipes without a test range give the same losses, weights digest and status as before."
+        "Add `train score-test --recipe R --weights W --output O --confirm-single-opening`, using the saved weights from Q-054: it scores the test split once, writes an opening record with the recipe digest, test hash, weights digest and time, and refuses any later opening of the same test hash, whatever the recipe or weights.",
+        "Add `tests/test_training_test_split.py` that checks overlap rejection, that `train run` never scores the test split, that the first opening succeeds, that a second opening is refused both with the same recipe and with a different recipe on the same test split, and that recipes without a test range give the same losses, weights digest and status as before."
       ],
       "acceptance_criteria": [
         "Overlapping train, validation or test ranges are rejected.",
         "`train run` never scores the test split; its ledger holds only the test hash.",
-        "`train score-test` needs `--confirm-single-opening`, scores the split once and refuses a second opening of the same recipe and test hash.",
+        "`train score-test` needs `--confirm-single-opening`, scores the split once, and refuses any second opening of the same test hash, including from a different recipe or different weights.",
         "Recipes without a test range produce the same losses, weights digest and status as before."
       ],
       "scope_paths": [
