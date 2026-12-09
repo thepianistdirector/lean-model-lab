@@ -92,8 +92,20 @@ def _check_dependencies(quests: list, errors: list[str]) -> None:
 
 
 def _check_supersession(quests: list, errors: list[str]) -> None:
-    """A SUPERSEDED quest names the quest that replaced it; nothing open builds on it."""
+    """A SUPERSEDED quest and its replacement name each other; nothing open builds on it."""
     status = {q.get('id'): q.get('status') for q in quests if isinstance(q.get('id'), str)}
+    by_id = {q.get('id'): q for q in quests if isinstance(q.get('id'), str)}
+    for q in quests:
+        qid = q.get('id')
+        if 'replaces' not in q:
+            continue
+        replaced = q['replaces']
+        if not isinstance(replaced, list) or not all(isinstance(r, str) for r in replaced):
+            errors.append(f'{qid}: replaces must be a list of quest ids')
+            continue
+        for r in replaced:
+            if status.get(r) != 'SUPERSEDED' or by_id[r].get('superseded_by') != qid:
+                errors.append(f'{qid}: replaces names {r}, which is not superseded by {qid}')
     for q in quests:
         qid = q.get('id')
         replacement = q.get('superseded_by')
@@ -102,6 +114,8 @@ def _check_supersession(quests: list, errors: list[str]) -> None:
                 errors.append(f'{qid}: a SUPERSEDED quest must name its replacement in superseded_by')
             elif status[replacement] == 'SUPERSEDED':
                 errors.append(f'{qid}: superseded_by must name a quest that is not itself superseded')
+            elif qid not in (by_id[replacement].get('replaces') or []):
+                errors.append(f'{qid}: its replacement {replacement} must list it in replaces')
         elif 'superseded_by' in q:
             errors.append(f'{qid}: only a SUPERSEDED quest may set superseded_by')
         if q.get('status') == 'OPEN' and isinstance(q.get('depends_on'), list):

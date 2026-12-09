@@ -125,6 +125,7 @@ class QuestPlanningFieldTests(unittest.TestCase):
         old['status'] = 'SUPERSEDED'
         old['superseded_by'] = new['id']
         new['status'] = 'OPEN'
+        new['replaces'] = [old['id']]
         for q in data['quests']:
             q['depends_on'] = [d for d in q.get('depends_on', []) if d != old['id']]
         self.assertEqual(self.tool.validate_quests_data(data), [])
@@ -145,6 +146,29 @@ class QuestPlanningFieldTests(unittest.TestCase):
         stray = copy.deepcopy(data)
         stray['quests'][-1]['superseded_by'] = stray['quests'][0]['id']
         self.assertTrue(self.tool.validate_quests_data(stray), 'only a superseded quest may name a replacement')
+
+    def test_replaces_and_superseded_by_must_agree(self) -> None:
+        data = copy.deepcopy(self.base)
+        old, new = data['quests'][-2], data['quests'][-1]
+        old['status'] = 'SUPERSEDED'
+        old['superseded_by'] = new['id']
+        new['status'] = 'OPEN'
+        new['replaces'] = [old['id']]
+        for q in data['quests']:
+            q['depends_on'] = [d for d in q.get('depends_on', []) if d != old['id']]
+        self.assertEqual(self.tool.validate_quests_data(data), [])
+
+        forgotten = copy.deepcopy(data)
+        forgotten['quests'][-1]['replaces'] = []
+        self.assertTrue(self.tool.validate_quests_data(forgotten), 'a superseded quest missing from replaces')
+
+        unclaimed = copy.deepcopy(data)
+        unclaimed['quests'][-1]['replaces'] = [old['id'], unclaimed['quests'][0]['id']]
+        self.assertTrue(self.tool.validate_quests_data(unclaimed), 'replaces names a quest that was not superseded by it')
+
+        malformed = copy.deepcopy(data)
+        malformed['quests'][-1]['replaces'] = old['id']
+        self.assertTrue(self.tool.validate_quests_data(malformed), 'replaces must be a list')
 
     def test_open_quests_never_depend_on_a_superseded_quest(self) -> None:
         data = copy.deepcopy(self.base)
