@@ -118,7 +118,7 @@
         {
           "id": "Q-046",
           "taskId": "tsk_9b3d76821909d935c12aac47963c82cf",
-          "title": "Test on macOS and the newest Python in CI"
+          "title": "Test every supported Python version in CI"
         }
       ]
     },
