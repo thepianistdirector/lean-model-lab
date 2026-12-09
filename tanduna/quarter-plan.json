@@ -225,14 +225,14 @@
           "title": "Add a tiny attention model next to the MLP"
         },
         {
-          "id": "Q-053",
-          "taskId": "tsk_cf433cc4909bcf98dc8f16d59d35466e",
-          "title": "Keep a sealed test split that tuning never sees"
-        },
-        {
           "id": "Q-054",
           "taskId": "tsk_80df28dd27578152504d0731c1d747ba",
           "title": "See what a trained tiny model writes"
+        },
+        {
+          "id": "Q-053",
+          "taskId": "tsk_cf433cc4909bcf98dc8f16d59d35466e",
+          "title": "Keep a sealed test split that tuning never sees"
         }
       ]
     },

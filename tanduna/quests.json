@@ -1449,7 +1449,7 @@
     {
       "id": "Q-044",
       "title": "Install the lab with one command",
-      "objective": "A newcomer can install the lab with `pip install -e .` and run `lean-model-lab` from any folder, instead of setting `PYTHONPATH` by hand. The package stays standard-library-only, so installing it never pulls in anything else.",
+      "objective": "A newcomer can install the lab with `pip install -e .` and run `lean-model-lab` from any folder, instead of setting `PYTHONPATH` by hand. The package declares no third-party runtime dependencies, so the lab itself never needs anything beyond Python.",
       "work_steps": [
         "Add `pyproject.toml` (setuptools build backend, `src/` layout, `requires-python = \">=3.12\"`, an empty runtime `dependencies` list, version read dynamically from `lean_model_lab.__version__`) with a console script `lean-model-lab = lean_model_lab.cli:main`.",
         "Add `tests/test_packaging.py`: parse `pyproject.toml` with `tomllib` and assert the name, the Python floor, zero runtime dependencies and that the entry point resolves to the callable `lean_model_lab.cli.main`.",
@@ -1521,18 +1521,18 @@
     },
     {
       "id": "Q-046",
-      "title": "Test on macOS and the newest Python in CI",
-      "objective": "Many independent researchers work on a Mac laptop, so the checks should run on macOS and on the newest Python before a newcomer hits a breakage. Tests that truly need Linux say so instead of failing mysteriously.",
+      "title": "Test every supported Python version in CI",
+      "objective": "Researchers use whatever Python their laptop ships, so the checks should run on Python 3.12, 3.13 and 3.14 before a newcomer hits a breakage. Tests that need a Linux-only feature say so, so a Mac or Windows user sees a clear skip instead of a mysterious failure.",
       "work_steps": [
-        "Add a `portability` job to `.github/workflows/ci.yml` on GitHub-hosted runners with a matrix of `ubuntu-latest` and `macos-latest` by Python `3.12` and `3.13`, running the unit suite. Leave the `verify` job and its name unchanged.",
-        "Fix any test or module that fails only because of a platform assumption; where a feature is genuinely Linux-only (for example `/proc`), skip the test with `unittest.skipUnless` and a reason that names the Linux-only feature.",
-        "List the tested platforms and Python versions in `docs/COMPATIBILITY-AND-TROUBLESHOOTING.md`."
+        "Add a `portability` job to `.github/workflows/ci.yml` on GitHub-hosted `ubuntu-latest` runners (the project's CI policy) with a Python matrix of `3.12`, `3.13` and `3.14`, running the unit suite. Leave the `verify` job and its name unchanged.",
+        "Fix any test or module that fails only because of a Python-version or platform assumption; where a feature is genuinely Linux-only (for example `/proc`), skip the test with `unittest.skipUnless` and a reason that names the Linux-only feature.",
+        "List the tested Python versions in `docs/COMPATIBILITY-AND-TROUBLESHOOTING.md`, and state that macOS and Windows are not tested in CI and which features are Linux-only."
       ],
       "acceptance_criteria": [
-        "The `portability` job runs the four combinations on GitHub-hosted runners and passes on the pull request.",
+        "The `portability` job runs Python 3.12, 3.13 and 3.14 on `ubuntu-latest` and passes on the pull request.",
         "The `verify` job is unchanged.",
         "Every platform skip names the Linux-only feature it depends on; no test is skipped without a reason.",
-        "The compatibility document lists the tested platforms and Python versions."
+        "The compatibility document lists the tested Python versions, says macOS and Windows are untested in CI, and names the Linux-only features."
       ],
       "scope_paths": [
         ".github/workflows/ci.yml",
@@ -1541,7 +1541,7 @@
         "docs/COMPATIBILITY-AND-TROUBLESHOOTING.md"
       ],
       "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest discover -s tests",
-      "expected_deliverable": "Pull request adding the macOS and Python 3.13 CI matrix, any portability fixes and the updated compatibility notes.",
+      "expected_deliverable": "Pull request adding the Python version matrix, any portability fixes and the updated compatibility notes.",
       "difficulty": "easy",
       "milestone": "M2",
       "labels": [
@@ -1598,14 +1598,14 @@
       "title": "Make exported studies byte-identical on every machine",
       "objective": "Two people who export the same study get exactly the same bytes, so comparing one hash proves they hold the same result. Time zone, locale, folder and file order must never change the output.",
       "work_steps": [
-        "Audit `tools/export_study.py` and the modules it calls: write JSON in one canonical form (sorted keys, fixed separators, UTF-8, LF line endings, trailing newline) and list files in sorted order.",
-        "Move values that change from run to run but are not part of the result (for example `started_ns` and `finished_ns`) into a separate, unhashed receipt file.",
-        "Add `tests/test_export_determinism.py`: export the demo study from Q-020 (or a synthetic fixture the test builds) twice under different `TZ`, locale and working directory and assert identical SHA-256 for every file; include a negative control that shows the test catches an unsorted key.",
-        "Describe the canonical form in `docs/RUNBOOK.md`."
+        "Declare the reproducible file set of an export (every file except one receipt file) and write its JSON in one canonical form (sorted keys, fixed separators, UTF-8, LF line endings, trailing newline), listing files in sorted order. Audit `tools/export_study.py` and the modules it calls.",
+        "Move values that change from run to run or host to host and are not part of the result (`started_ns`, `finished_ns` and the host `boot_id`) into the unhashed receipt file.",
+        "Add `tests/test_export_determinism.py`: export a finalized producer study (the demo study from Q-020, or a finalized synthetic study the test builds) into two fresh output directories under different `TZ`, locale and working directory; assert identical SHA-256 for every file in the reproducible set, and check the receipt separately (present, parseable, holding the moved fields). Include a negative control that shows the test catches an unsorted key.",
+        "Describe the reproducible set and the canonical form in `docs/RUNBOOK.md`."
       ],
       "acceptance_criteria": [
-        "Two exports of the same study under different `TZ`, locale and working directory are byte-identical.",
-        "Timestamps that are not part of the result live only in the unhashed receipt.",
+        "Every file in the declared reproducible set is byte-identical across two exports made under different `TZ`, locale and working directory.",
+        "Run- and host-specific values (`started_ns`, `finished_ns`, `boot_id`) live only in the receipt, which is excluded from the reproducible set and checked separately.",
         "The negative control fails without the canonical writer.",
         "Existing export tests still pass."
       ],
@@ -1638,18 +1638,19 @@
       "title": "Show where every number in the workbench came from",
       "objective": "Anyone looking at a study in the offline workbench can trace each result back through report, run, recipe and proposal, with the hash of each step, so nothing appears from nowhere. A broken or missing link is shown, never hidden.",
       "work_steps": [
-        "In `build_catalog`, collect the lineage of each study (proposal, recipe, inventory, raw records and report digests) where present, and recompute each digest.",
-        "Render a Provenance section per study in `render_workbench`, marking each link `VERIFIED`, `MISSING` or `MISMATCH`.",
+        "Add `provenance_report(study)` in `src/lean_model_lab/workbench.py`: collect the lineage of a study (proposal, recipe, inventory, raw records and report digests) where present, recompute each digest and return one status per link (`VERIFIED`, `MISSING` or `MISMATCH`) without raising.",
+        "Keep `build_catalog` unchanged in what it accepts: it still rejects a tampered study with `WorkbenchError`. Render a Provenance section for studies the catalog accepts, and add `workbench --provenance STUDY` that prints the report for any study, including one the catalog rejects.",
         "Add `tests/test_workbench_provenance.py` with a fixture study, a copy with a tampered raw record and a copy with a missing report."
       ],
       "acceptance_criteria": [
-        "Each study in the workbench shows its lineage with one status per link.",
-        "A tampered file shows `MISMATCH` and a removed file shows `MISSING`.",
+        "Each accepted study in the workbench shows its lineage with one status per link.",
+        "On a study with a tampered raw record, `build_catalog` still raises `WorkbenchError` and `workbench --provenance` reports `MISMATCH` for that link; a removed report shows `MISSING`.",
         "The page stays a single offline HTML file with no network requests.",
-        "Existing workbench tests pass."
+        "Existing workbench tests pass unchanged."
       ],
       "scope_paths": [
         "src/lean_model_lab/workbench.py",
+        "src/lean_model_lab/cli.py",
         "tests/test_workbench_provenance.py"
       ],
       "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_workbench_provenance.py tests/test_workbench.py -v",
@@ -1779,20 +1780,22 @@
     {
       "id": "Q-053",
       "title": "Keep a sealed test split that tuning never sees",
-      "objective": "Tuning on validation numbers slowly overfits them, so a final result needs data nobody looked at. A third, sealed test split that is scored once at the end gives an honest final number.",
+      "objective": "Tuning on validation numbers slowly overfits them, so a final result needs data nobody looked at. A third, sealed test split that ordinary runs never score, opened once by an explicit final action, gives an honest final number.",
       "work_steps": [
         "Let a training recipe declare a `test` range disjoint from the train and validation ranges; validation rejects any overlap.",
-        "Never evaluate the test split during training. Score it once, after the final step, and store its loss in a separate `test` section of the ledger with the hash of the test text.",
-        "Add `tests/test_training_test_split.py` that checks overlap rejection, that no step evaluates the test split, and that recipes without a test range give the same losses, weights digest and status as before."
+        "Keep `train run` blind to the test split: it never evaluates it, and the ledger records only the hash of the test text.",
+        "Add `train score-test --recipe R --weights W --output O --confirm-single-opening`, using the saved weights from Q-054: it scores the test split once, writes an opening record with the recipe digest, test hash, weights digest and time, and refuses any later opening for the same recipe and test hash.",
+        "Add `tests/test_training_test_split.py` that checks overlap rejection, that `train run` never scores the test split, that the first opening succeeds, that a second opening is refused, and that recipes without a test range give the same losses, weights digest and status as before."
       ],
       "acceptance_criteria": [
         "Overlapping train, validation or test ranges are rejected.",
-        "The test split is scored exactly once, after training, and appears only in the ledger's `test` section.",
-        "Recipes without a test range produce the same losses, weights digest and status as before.",
-        "Tests cover overlap, single scoring and backward compatibility."
+        "`train run` never scores the test split; its ledger holds only the test hash.",
+        "`train score-test` needs `--confirm-single-opening`, scores the split once and refuses a second opening of the same recipe and test hash.",
+        "Recipes without a test range produce the same losses, weights digest and status as before."
       ],
       "scope_paths": [
         "src/lean_model_lab/training.py",
+        "src/lean_model_lab/cli.py",
         "tests/test_training_test_split.py"
       ],
       "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_test_split.py tests/test_training.py -v",
@@ -1806,7 +1809,9 @@
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/64",
       "status": "OPEN",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
-      "depends_on": [],
+      "depends_on": [
+        "Q-054"
+      ],
       "size": "M",
       "tanduna_task_id": "tsk_cf433cc4909bcf98dc8f16d59d35466e"
     },
@@ -1851,24 +1856,27 @@
     {
       "id": "Q-055",
       "title": "Put error bars on every training comparison",
-      "objective": "A difference between two optimizers means little without a range. A paired bootstrap confidence interval over matched seeds shows how sure we can be, using only the standard library.",
+      "objective": "A difference between two optimizers means little without a range. This quest replaces the ad hoc bootstrap/sign summary in Q-007's comparison harness with one documented, seeded paired bootstrap confidence interval over matched seeds, using only the standard library.",
       "work_steps": [
         "Add `src/lean_model_lab/training_stats.py`: a seeded paired bootstrap confidence interval for the mean difference in final validation loss over matched seeds, plus the count of seeds where each arm won.",
         "Return `INSUFFICIENT` instead of an interval when fewer than five matched seeds completed, and list failed seeds separately rather than dropping them.",
-        "Add `tests/test_training_stats.py` with known cases: constant differences give a zero-width interval, swapping arms negates the interval, and the same seed gives the same interval."
+        "Make the Q-007 comparison harness (`training_ablation.py`) call this module for its summary, so users see the new interval through the existing comparison command.",
+        "Add `tests/test_training_stats.py` with known cases (constant differences give a zero-width interval, swapping arms negates the interval, the same seed gives the same interval) and extend `tests/test_training_ablation.py` to check the interval through the harness."
       ],
       "acceptance_criteria": [
         "The interval, its level, the number of matched seeds and the failed seeds are reported together.",
         "Fewer than five matched seeds yields `INSUFFICIENT`.",
         "Results are deterministic for a given bootstrap seed.",
-        "The known cases pass."
+        "The comparison harness from Q-007 reports this interval, checked through its own entry point."
       ],
       "scope_paths": [
         "src/lean_model_lab/training_stats.py",
-        "tests/test_training_stats.py"
+        "src/lean_model_lab/training_ablation.py",
+        "tests/test_training_stats.py",
+        "tests/test_training_ablation.py"
       ],
-      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_stats.py -v",
-      "expected_deliverable": "Pull request adding paired confidence intervals for training comparisons, with tests.",
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_stats.py tests/test_training_ablation.py -v",
+      "expected_deliverable": "Pull request adding paired confidence intervals and wiring them into the comparison harness, with tests.",
       "difficulty": "medium",
       "milestone": "M5",
       "labels": [
@@ -1879,6 +1887,7 @@
       "status": "OPEN",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [
+        "Q-007",
         "Q-032"
       ],
       "size": "M",
@@ -1929,17 +1938,18 @@
       "title": "Refuse comparisons between runs with different budgets",
       "objective": "A model trained twice as long usually wins, so a comparison only counts when both sides had the same budget. This check rejects unequal comparisons and lists every difference.",
       "work_steps": [
-        "Add `src/lean_model_lab/training_fairness.py`: compare two run ledgers and report `MATCHED` or `UNMATCHED` with every difference in corpus hash, data ranges, steps, tokens, operation count, evaluation schedule and parameter count.",
-        "Allow an explicit, recorded tolerance only for operation and parameter counts when a recipe declares an architecture comparison at matched cost.",
-        "Add `tests/test_training_fairness.py` with matched runs, unequal steps, a different corpus and a declared architecture comparison."
+        "Add an optional `comparison` block to the training recipe, validated by `validate_training_recipe`, that declares `kind: architecture` and explicit tolerances for operation and parameter counts.",
+        "Add `src/lean_model_lab/training_fairness.py`: compare two run ledgers and report `MATCHED` or `UNMATCHED` with every difference in corpus hash, data ranges, steps, tokens, operation count, evaluation schedule and parameter count; apply tolerances only when both recipes declare the same `comparison` block.",
+        "Add `tests/test_training_fairness.py` with matched runs, unequal steps, a different corpus and a declared architecture comparison whose recipes pass the normal validator."
       ],
       "acceptance_criteria": [
         "Unequal steps, tokens, data or evaluation schedules yield `UNMATCHED` with each difference listed.",
         "Identical budgets yield `MATCHED`.",
-        "A tolerance applies only when declared in the recipe and is printed in the result.",
-        "Tests cover each case."
+        "A tolerance applies only when declared in a recipe that `validate_training_recipe` accepts, and it is printed in the result.",
+        "Recipes without a `comparison` block validate and train exactly as before."
       ],
       "scope_paths": [
+        "src/lean_model_lab/training.py",
         "src/lean_model_lab/training_fairness.py",
         "tests/test_training_fairness.py"
       ],
@@ -1965,13 +1975,13 @@
       "title": "Write a plain one-page summary of what a comparison shows",
       "objective": "Most readers will not open a ledger. A generated one-page summary in plain words states the question, the result, how sure it is and what it does not show, without hype.",
       "work_steps": [
-        "Add `train summarize --card CARD --sweep A --sweep B --output SUMMARY.md` that writes the question, the outcome under the pre-registered decision rule, the effect with its confidence interval, every seed including failures, the scope limits and the hashes of every input.",
+        "Add `train summarize --card CARD --sweep A --sweep B --output SUMMARY.md` that writes the question, the outcome under the pre-registered decision rule, the effect with its confidence interval (or `INSUFFICIENT` with the number of completed pairs), every seed including failures, the scope limits and the hashes of every input.",
         "Reject hype words from a fixed list (for example breakthrough, revolutionary, state-of-the-art) in any free-text field it copies.",
-        "Add `tests/test_training_summary.py` checking that the output is deterministic, includes failed seeds and the scope sentence, and rejects a hype word."
+        "Add `tests/test_training_summary.py` checking that the output is deterministic, includes failed seeds and the scope sentence, shows `INSUFFICIENT` with the pair count when failures leave fewer than five completed pairs, and rejects a hype word."
       ],
       "acceptance_criteria": [
         "The summary is deterministic for the same inputs.",
-        "Failed seeds, the confidence interval and the scope limits always appear.",
+        "Failed seeds, the scope limits and either the confidence interval or `INSUFFICIENT` with the completed-pair count always appear.",
         "A hype word in copied text is rejected with its location.",
         "Every input file is identified by its hash."
       ],
