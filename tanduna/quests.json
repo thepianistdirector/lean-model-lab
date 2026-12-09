@@ -57,9 +57,10 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/5",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_adc57a3868c17b3e46632cfc7553b267"
+      "tanduna_task_id": "tsk_adc57a3868c17b3e46632cfc7553b267",
+      "superseded_by": "Q-067"
     },
     {
       "id": "Q-003",
@@ -87,9 +88,10 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/6",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_2b1b154ddcb61167d6b0126bebc5609f"
+      "tanduna_task_id": "tsk_2b1b154ddcb61167d6b0126bebc5609f",
+      "superseded_by": "Q-064"
     },
     {
       "id": "Q-004",
@@ -115,14 +117,15 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/7",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_cc1c6b78273ce0d789fc2844335ce938"
+      "tanduna_task_id": "tsk_cc1c6b78273ce0d789fc2844335ce938",
+      "superseded_by": "Q-069"
     },
     {
       "id": "Q-005",
       "title": "Measure and bound workspace resource-monitor traversal overhead (`resources.py`)",
-      "objective": "Address the timing confound noted in `docs/research/reproduction-review/report.md` and `CONTRIBUTING.md` by building a controlled microbenchmark for workspace disk/RSS monitoring in `src/lean_model_lab/resources.py` and implementing a safe bounded-overhead improvement that preserves all disk, memory, deadline, and symlink-escape protections.",
+      "objective": "Timing numbers in a study stop being skewed by the lab's own safety checks: workspace disk and memory monitoring gets a measured, bounded cost while every disk, memory, deadline and symlink-escape protection stays exactly as strict. This addresses the timing confound noted in `docs/research/reproduction-review/report.md` and `CONTRIBUTING.md` with a controlled microbenchmark for workspace disk/RSS monitoring in `src/lean_model_lab/resources.py` and a safe bounded-overhead improvement.",
       "acceptance_criteria": [
         "Adds `tools/bench_resources.py`, a stdlib-only microbenchmark (`PYTHONPATH=src python3 tools/bench_resources.py --files 10000`) that builds a seeded synthetic directory tree under `.cache/` and prints the median and p95 scan time over at least 20 repetitions as JSON.",
         "On the same Linux host, the median scan time after the change is at most the median before it; the pull request body attaches both benchmark outputs and the host description.",
@@ -177,7 +180,7 @@
     {
       "id": "Q-007",
       "title": "Add paired architecture and optimizer ablation harness for small-model training",
-      "objective": "Allow researchers to compare two training mechanisms (e.g., SGD vs AdamW, LayerNorm vs RMSNorm, cosine vs constant LR schedule) under identical token, step, and wall-time budgets across multiple seeds, reporting paired held-out loss deltas and time-to-quality.",
+      "objective": "A researcher can answer \"is idea B really better than A?\" with one command: both training setups run on the same seeds, data and budget, and every seed's result is shown side by side, regressions and failed seeds included. It compares two training mechanisms (e.g., SGD vs AdamW, LayerNorm vs RMSNorm, cosine vs constant LR schedule) under identical token, step, and wall-time budgets across multiple seeds, reporting paired held-out loss deltas and time-to-quality.",
       "acceptance_criteria": [
         "Executes baseline and candidate training configurations across a predeclared list of seeds on identical deterministic data splits.",
         "Reports paired per-seed held-out loss, time-to-target-loss (or `NOT_REACHED`), total wall time, and bootstrap/sign summary without hiding regressions or nonconvergent seeds.",
@@ -206,7 +209,7 @@
     {
       "id": "Q-008",
       "title": "Add adversarial anti-gaming evaluator falsifiers for training runs",
-      "objective": "Extend Lean Model Lab's strict anti-gaming evaluator discipline from inference to training by adding an independent training-run evaluator and defect fixtures that reject common training-benchmark flaws.",
+      "objective": "A training result that was quietly gamed (leaked validation data, skipped steps, hidden evaluation time, unequal budgets or silently recovered NaNs) is rejected before anyone believes it. This extends Lean Model Lab's strict anti-gaming evaluator discipline from inference to training by adding an independent training-run evaluator and defect fixtures that reject each of those flaws.",
       "acceptance_criteria": [
         "Independent evaluator checks training run logs and rejects: train/validation data leakage, skipped/dropped steps, omitted evaluation wall time, mismatched token budgets between arms, and silent NaN/Inf recovery.",
         "Includes versioned defect fixtures in `tests/test_training_falsifiers.py` asserting each defect family fails with a specific `ContractError`.",
@@ -253,9 +256,10 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/12",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_7225590b6e41a3238f2334cd18cd33fb"
+      "tanduna_task_id": "tsk_7225590b6e41a3238f2334cd18cd33fb",
+      "superseded_by": "Q-063"
     },
     {
       "id": "Q-010",
@@ -282,14 +286,15 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/13",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_5a73c02dfd9bc681a44d49312db67d23"
+      "tanduna_task_id": "tsk_5a73c02dfd9bc681a44d49312db67d23",
+      "superseded_by": "Q-063"
     },
     {
       "id": "Q-011",
       "title": "Add RAPL/NVML sensor-bounded energy telemetry adapter with explicit UNAVAILABLE fallback",
-      "objective": "Enable measured-energy reporting inside a known hardware boundary for local CPU (Linux RAPL) and single-GPU (NVML) studies, while strictly refusing TDP-based estimates and emitting explicit UNAVAILABLE markers whenever hardware counters are absent or unreadable.",
+      "objective": "A researcher can report how much energy a run really used, measured from the machine's own power counters, or sees a plain `UNAVAILABLE` when the hardware cannot tell, never a made-up estimate. This adds measured-energy reporting inside a known hardware boundary for local CPU (Linux RAPL) and single-GPU (NVML) studies, strictly refusing TDP-based estimates and emitting explicit UNAVAILABLE markers whenever hardware counters are absent or unreadable.",
       "acceptance_criteria": [
         "Implements `src/lean_model_lab/energy.py` with explicit boundary metadata, raw counter deltas, sensor provenance, and uncertainty notes.",
         "Returns explicit `status: \"UNAVAILABLE\"` (never zero or TDP-derived estimates) when RAPL/NVML sensors are absent or permission-denied.",
@@ -316,7 +321,7 @@
     {
       "id": "Q-012",
       "title": "Expand source-backed technique catalog & composition hazard rules for training architectures and optimizers",
-      "objective": "Advance the research catalog toward 50+ source-backed training and inference families by adding modern parameter-efficient architectures, state-space architectures (e.g. Mamba/SSM) and linear-attention mechanisms, attention variants such as MLA, and second-order or low-memory optimizers (e.g. Muon, Sophia, GaLore) with explicit prior-art HTTPS citations, capability requirements, and composition hazard rules.",
+      "objective": "A researcher looking for the next idea to test finds at least eight more modern techniques in the catalog, each with its sources, what it needs to run and what it conflicts with, instead of hunting through papers. This moves the research catalog toward 50+ source-backed training and inference families by adding modern parameter-efficient architectures, state-space/linear-attention mechanisms, attention variants such as MLA, and second-order or low-memory optimizers (e.g. Muon, Sophia, GaLore, Mamba/SSM) with explicit prior-art HTTPS citations, capability requirements, and composition hazard rules.",
       "acceptance_criteria": [
         "Adds at least 8 new source-backed technique entries (training, architecture or inference families) and matching unauthenticated HTTPS source records to `src/lean_model_lab/research_catalog.py`.",
         "Updates `coverage.training_families` / `coverage.inference_families` accurately and keeps `exhaustive: False` and `independent_replication: False`.",
@@ -374,11 +379,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/22",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_93b96da01e8bfd0d3cde16bdd8329f27"
+      "tanduna_task_id": "tsk_93b96da01e8bfd0d3cde16bdd8329f27",
+      "superseded_by": "Q-065"
     },
     {
       "id": "Q-014",
@@ -411,13 +417,14 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/23",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [
         "Q-013"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_9546ecba73bc417e6603405a46666672"
+      "tanduna_task_id": "tsk_9546ecba73bc417e6603405a46666672",
+      "superseded_by": "Q-065"
     },
     {
       "id": "Q-015",
@@ -448,11 +455,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/24",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_36fca64ffe014342652834cbe01155f2"
+      "tanduna_task_id": "tsk_36fca64ffe014342652834cbe01155f2",
+      "superseded_by": "Q-066"
     },
     {
       "id": "Q-016",
@@ -484,11 +492,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/25",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_9e519287c40256127e1031b429cd866c"
+      "tanduna_task_id": "tsk_9e519287c40256127e1031b429cd866c",
+      "superseded_by": "Q-065"
     },
     {
       "id": "Q-017",
@@ -519,11 +528,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/26",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_dbf4b0fe446a9005487837ea811e78a8"
+      "tanduna_task_id": "tsk_dbf4b0fe446a9005487837ea811e78a8",
+      "superseded_by": "Q-066"
     },
     {
       "id": "Q-018",
@@ -554,11 +564,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/27",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_45c9481325cbe3f227e5963de40af695"
+      "tanduna_task_id": "tsk_45c9481325cbe3f227e5963de40af695",
+      "superseded_by": "Q-064"
     },
     {
       "id": "Q-019",
@@ -590,11 +601,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/28",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_42add8ce93d57969ed647c3ce258eff2"
+      "tanduna_task_id": "tsk_42add8ce93d57969ed647c3ce258eff2",
+      "superseded_by": "Q-070"
     },
     {
       "id": "Q-020",
@@ -658,11 +670,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/30",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_4b79bf439dc221e6ff6da1640c0f927c"
+      "tanduna_task_id": "tsk_4b79bf439dc221e6ff6da1640c0f927c",
+      "superseded_by": "Q-068"
     },
     {
       "id": "Q-022",
@@ -694,13 +707,14 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/31",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
       "depends_on": [
         "Q-020"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_ced0a04205cc778e99b3ddbe27e82f7e"
+      "tanduna_task_id": "tsk_ced0a04205cc778e99b3ddbe27e82f7e",
+      "superseded_by": "Q-068"
     },
     {
       "id": "Q-023",
@@ -729,14 +743,15 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/32",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
       "depends_on": [
         "Q-021",
         "Q-022"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_4648dd5be03fea78a76b5e4a966f71ab"
+      "tanduna_task_id": "tsk_4648dd5be03fea78a76b5e4a966f71ab",
+      "superseded_by": "Q-069"
     },
     {
       "id": "Q-024",
@@ -764,14 +779,15 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/33",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
       "depends_on": [
         "Q-020",
         "Q-022"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_db2bc4ee45e913e1436407d045b09da1"
+      "tanduna_task_id": "tsk_db2bc4ee45e913e1436407d045b09da1",
+      "superseded_by": "Q-068"
     },
     {
       "id": "Q-025",
@@ -803,14 +819,15 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/34",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
       "depends_on": [
         "Q-013",
         "Q-022"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_b08df69a851f23214354cf587f576627"
+      "tanduna_task_id": "tsk_b08df69a851f23214354cf587f576627",
+      "superseded_by": "Q-070"
     },
     {
       "id": "Q-026",
@@ -841,11 +858,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/35",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_d9c596959725690c393e628a3654470f"
+      "tanduna_task_id": "tsk_d9c596959725690c393e628a3654470f",
+      "superseded_by": "Q-071"
     },
     {
       "id": "Q-027",
@@ -874,11 +892,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/36",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_d9a266195f1e8c2bcce8f14abfe3eac7"
+      "tanduna_task_id": "tsk_d9a266195f1e8c2bcce8f14abfe3eac7",
+      "superseded_by": "Q-071"
     },
     {
       "id": "Q-028",
@@ -907,11 +926,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/37",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_99b79e77094b6c4222d622255cfbfd03"
+      "tanduna_task_id": "tsk_99b79e77094b6c4222d622255cfbfd03",
+      "superseded_by": "Q-071"
     },
     {
       "id": "Q-029",
@@ -944,7 +964,7 @@
       "status": "OPEN",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [
-        "Q-026"
+        "Q-071"
       ],
       "size": "M",
       "tanduna_task_id": "tsk_8bca6fea72860092fabd7c45e2a06979"
@@ -977,11 +997,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/39",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_83772302494c94aed146a2c6f42964ab"
+      "tanduna_task_id": "tsk_83772302494c94aed146a2c6f42964ab",
+      "superseded_by": "Q-072"
     },
     {
       "id": "Q-031",
@@ -1046,11 +1067,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/41",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_5569766f9d98f15146239bc1aa70f604"
+      "tanduna_task_id": "tsk_5569766f9d98f15146239bc1aa70f604",
+      "superseded_by": "Q-074"
     },
     {
       "id": "Q-033",
@@ -1080,11 +1102,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/42",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_0d9a1b383879b888614e507c468e0d74"
+      "tanduna_task_id": "tsk_0d9a1b383879b888614e507c468e0d74",
+      "superseded_by": "Q-075"
     },
     {
       "id": "Q-034",
@@ -1117,7 +1140,7 @@
       "status": "OPEN",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [
-        "Q-030"
+        "Q-072"
       ],
       "size": "M",
       "tanduna_task_id": "tsk_0ea6b79c444addfa447ccfb4c4cbeeab"
@@ -1149,14 +1172,15 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/44",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [
         "Q-032",
         "Q-033"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_be76c824735b47842e3d66e3c65b8a5a"
+      "tanduna_task_id": "tsk_be76c824735b47842e3d66e3c65b8a5a",
+      "superseded_by": "Q-075"
     },
     {
       "id": "Q-036",
@@ -1188,11 +1212,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/45",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_e58f12dd5e6ec72cef1fee2570071ca5"
+      "tanduna_task_id": "tsk_e58f12dd5e6ec72cef1fee2570071ca5",
+      "superseded_by": "Q-075"
     },
     {
       "id": "Q-037",
@@ -1221,11 +1246,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/46",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_a74c497b55fcf61b6c93535abfee07ef"
+      "tanduna_task_id": "tsk_a74c497b55fcf61b6c93535abfee07ef",
+      "superseded_by": "Q-077"
     },
     {
       "id": "Q-038",
@@ -1256,13 +1282,14 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/47",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
       "depends_on": [
         "Q-037"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_a6b550c270d6ddaeeaf62ff78d019be1"
+      "tanduna_task_id": "tsk_a6b550c270d6ddaeeaf62ff78d019be1",
+      "superseded_by": "Q-077"
     },
     {
       "id": "Q-039",
@@ -1292,13 +1319,14 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/48",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
       "depends_on": [
         "Q-037"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_c89410849504242f78449a7678cd531d"
+      "tanduna_task_id": "tsk_c89410849504242f78449a7678cd531d",
+      "superseded_by": "Q-077"
     },
     {
       "id": "Q-040",
@@ -1328,11 +1356,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/49",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_50144c8693029b6850fec6a0b73b0fdc"
+      "tanduna_task_id": "tsk_50144c8693029b6850fec6a0b73b0fdc",
+      "superseded_by": "Q-078"
     },
     {
       "id": "Q-041",
@@ -1364,11 +1393,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/50",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "First community study (2027-03-02 to 2027-03-07)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_e73cf305ebbf9758fce654d76633b82d"
+      "tanduna_task_id": "tsk_e73cf305ebbf9758fce654d76633b82d",
+      "superseded_by": "Q-067"
     },
     {
       "id": "Q-042",
@@ -1399,11 +1429,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/51",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "First community study (2027-03-02 to 2027-03-07)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_e5aaf533ee12f359fc25c6abb8284b6d"
+      "tanduna_task_id": "tsk_e5aaf533ee12f359fc25c6abb8284b6d",
+      "superseded_by": "Q-067"
     },
     {
       "id": "Q-043",
@@ -1437,11 +1468,10 @@
       "wave": "First community study (2027-03-02 to 2027-03-07)",
       "depends_on": [
         "Q-031",
-        "Q-032",
-        "Q-033",
         "Q-034",
-        "Q-035",
-        "Q-036"
+        "Q-074",
+        "Q-075",
+        "Q-076"
       ],
       "size": "M",
       "tanduna_task_id": "tsk_268c9bf03b11684b89082e621b3d9537"
@@ -1478,11 +1508,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/55",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_66ca826c5941e03595fc63a9fcacb63e"
+      "tanduna_task_id": "tsk_66ca826c5941e03595fc63a9fcacb63e",
+      "superseded_by": "Q-064"
     },
     {
       "id": "Q-045",
@@ -1513,11 +1544,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/56",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_39b4643e547b26dccf5cd22566356e4a"
+      "tanduna_task_id": "tsk_39b4643e547b26dccf5cd22566356e4a",
+      "superseded_by": "Q-066"
     },
     {
       "id": "Q-046",
@@ -1550,11 +1582,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/57",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "A newcomer is running in five minutes (2026-12-22 to 2027-01-04)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_9b3d76821909d935c12aac47963c82cf"
+      "tanduna_task_id": "tsk_9b3d76821909d935c12aac47963c82cf",
+      "superseded_by": "Q-064"
     },
     {
       "id": "Q-047",
@@ -1699,14 +1732,15 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/61",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
       "depends_on": [
         "Q-023",
         "Q-025"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_b8147725116849a3df76f0fa03473f38"
+      "tanduna_task_id": "tsk_b8147725116849a3df76f0fa03473f38",
+      "superseded_by": "Q-070"
     },
     {
       "id": "Q-051",
@@ -1736,11 +1770,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/62",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_9b9e197d50bcc333a3ef338275830a4c"
+      "tanduna_task_id": "tsk_9b9e197d50bcc333a3ef338275830a4c",
+      "superseded_by": "Q-073"
     },
     {
       "id": "Q-052",
@@ -1810,7 +1845,7 @@
       "status": "OPEN",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [
-        "Q-054"
+        "Q-072"
       ],
       "size": "M",
       "tanduna_task_id": "tsk_cf433cc4909bcf98dc8f16d59d35466e"
@@ -1847,11 +1882,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/65",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_80df28dd27578152504d0731c1d747ba"
+      "tanduna_task_id": "tsk_80df28dd27578152504d0731c1d747ba",
+      "superseded_by": "Q-072"
     },
     {
       "id": "Q-055",
@@ -1884,14 +1920,15 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/66",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [
         "Q-007",
         "Q-032"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_cce19b5f8e883af9e4cb3dab6885357f"
+      "tanduna_task_id": "tsk_cce19b5f8e883af9e4cb3dab6885357f",
+      "superseded_by": "Q-076"
     },
     {
       "id": "Q-056",
@@ -1924,14 +1961,15 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/67",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [
         "Q-033",
         "Q-055"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_7b9701a844f93e97bf935f97748d24d9"
+      "tanduna_task_id": "tsk_7b9701a844f93e97bf935f97748d24d9",
+      "superseded_by": "Q-076"
     },
     {
       "id": "Q-057",
@@ -1962,13 +2000,14 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/68",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [
         "Q-051"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_5a1354f4db6601d6b531a5adc4f1d88e"
+      "tanduna_task_id": "tsk_5a1354f4db6601d6b531a5adc4f1d88e",
+      "superseded_by": "Q-073"
     },
     {
       "id": "Q-058",
@@ -2000,14 +2039,15 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/69",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [
         "Q-033",
         "Q-055"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_ab74ac76e6d70265ff7652a9809ce85f"
+      "tanduna_task_id": "tsk_ab74ac76e6d70265ff7652a9809ce85f",
+      "superseded_by": "Q-076"
     },
     {
       "id": "Q-059",
@@ -2041,11 +2081,12 @@
         "good first issue"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/70",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_23ba013eeea39390a39266f43559404f"
+      "tanduna_task_id": "tsk_23ba013eeea39390a39266f43559404f",
+      "superseded_by": "Q-074"
     },
     {
       "id": "Q-060",
@@ -2078,7 +2119,7 @@
       "status": "OPEN",
       "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
       "depends_on": [
-        "Q-037"
+        "Q-077"
       ],
       "size": "M",
       "tanduna_task_id": "tsk_6e3374ddbbf74e2825c91d65aba7f05d"
@@ -2113,11 +2154,12 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/72",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
       "depends_on": [],
       "size": "S",
-      "tanduna_task_id": "tsk_f362f557149f4d3d26fb3b0221fdc911"
+      "tanduna_task_id": "tsk_f362f557149f4d3d26fb3b0221fdc911",
+      "superseded_by": "Q-078"
     },
     {
       "id": "Q-062",
@@ -2149,14 +2191,1316 @@
         "enhancement"
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/73",
-      "status": "OPEN",
+      "status": "SUPERSEDED",
       "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
       "depends_on": [
         "Q-061",
         "Q-040"
       ],
       "size": "S",
-      "tanduna_task_id": "tsk_c25670239f0452c9180cb461baf56b25"
+      "tanduna_task_id": "tsk_c25670239f0452c9180cb461baf56b25",
+      "superseded_by": "Q-078"
+    },
+    {
+      "id": "Q-063",
+      "title": "Run inference on PyTorch as well as llama.cpp, behind one engine interface",
+      "objective": "A researcher can run the same inference study on llama.cpp or, when it is installed, on PyTorch on their own CPU or graphics card, without changing the study. One documented engine interface replaces hard-wired llama.cpp calls, so later engines plug in the same way and the core package stays standard-library-only.",
+      "work_steps": [
+        "Add `src/lean_model_lab/backend.py` with a documented `BackendAdapter` protocol: startup, health probe, single-request completion (streamed or whole), shutdown and capability report.",
+        "Make `llama_adapter.py` satisfy the protocol with no behaviour change; keep `runner.py` and `session.py` unchanged in this quest.",
+        "Add a clearly labelled `TEST_ONLY_MOCK` adapter for contract tests; its outputs can never become measured-study claims.",
+        "Add `src/lean_model_lab/torch_adapter.py`: imported lazily, it reports `NOT_INSTALLED` through the health probe when `torch` is absent, runs seeded CPU inference (and `cuda` or `mps` only when explicitly requested) from a local model path pinned by SHA-256, and records full wall time and peak memory.",
+        "Refuse remote, unpinned or digest-mismatched model paths; never download weights.",
+        "Add `tests/test_backend_protocol.py` and `tests/test_torch_adapter.py` covering the protocol, the mock label, the llama.cpp adapter, the PyTorch adapter with `torch` mocked, and the `NOT_INSTALLED` path."
+      ],
+      "acceptance_criteria": [
+        "`BackendAdapter` is documented and both the llama.cpp and PyTorch adapters satisfy it; existing adapter tests pass unchanged.",
+        "The mock adapter is labelled `TEST_ONLY_MOCK` and a test proves its output is refused as study evidence.",
+        "Without `torch`, every core import and test works and the PyTorch adapter reports `NOT_INSTALLED`; `research catalog --available-only` is unchanged by installing or mocking `torch`.",
+        "With `torch` mocked, runs are seeded and record wall time and peak memory; remote, unpinned or mismatched model paths are refused."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/backend.py",
+        "src/lean_model_lab/llama_adapter.py",
+        "src/lean_model_lab/torch_adapter.py",
+        "tests/test_backend_protocol.py",
+        "tests/test_torch_adapter.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_backend_protocol.py tests/test_torch_adapter.py tests/test_adapter.py -v",
+      "expected_deliverable": "Pull request adding the engine interface, the adapted llama.cpp engine, the optional PyTorch inference engine and their tests.",
+      "difficulty": "hard",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/75",
+      "status": "OPEN",
+      "wave": "Wave 1 · Dec 8–21: The everyday tools contributors asked for first",
+      "depends_on": [],
+      "size": "L",
+      "replaces": [
+        "Q-009",
+        "Q-010"
+      ],
+      "tanduna_task_id": "tsk_ce96e7798388304c04a5c11b4ac05f39"
+    },
+    {
+      "id": "Q-064",
+      "title": "Install the lab with one command and prove a fresh clone works on every supported Python",
+      "objective": "A newcomer installs the lab with `pip install -e .` (or opens a ready-made development container) and runs `lean-model-lab` from any folder, and every pull request proves that a fresh clone completes the whole model-free workflow on Python 3.12, 3.13 and 3.14. The package keeps zero third-party runtime dependencies.",
+      "work_steps": [
+        "Add `pyproject.toml` (setuptools backend, `src/` layout, `requires-python = \">=3.12\"`, empty runtime `dependencies`, dynamic version from `lean_model_lab.__version__`) with the console script `lean-model-lab = lean_model_lab.cli:main`; document the two-line install in the README.",
+        "Add `tools/quickstart_smoke.py`: in a temporary `.cache/` directory it runs `research catalog`, `research propose`, `research validate`, `research freeze`, `research verify`, `trace validate` and a synthetic `evaluate`, prints a JSON pass summary, cleans up, and fails if any step fails or the whole run takes 15 seconds or more.",
+        "Add `.devcontainer/devcontainer.json` on an official Python 3.12 image that runs `doctor` after creation, and explain it in CONTRIBUTING.md.",
+        "In `.github/workflows/ci.yml`, keep the `verify` job and add a `portability` job on `ubuntu-latest` with Python 3.12, 3.13 and 3.14 that installs the package into a fresh virtual environment, runs `lean-model-lab doctor --json`, the smoke script and the unit suite.",
+        "Fix any test or module that fails only because of a Python-version assumption; skip genuinely Linux-only tests with `unittest.skipUnless` and a reason naming the feature, and list tested versions and Linux-only features in `docs/COMPATIBILITY-AND-TROUBLESHOOTING.md`.",
+        "Add `tests/test_packaging.py`, `tests/test_quickstart_smoke.py` and `tests/test_devcontainer.py`."
+      ],
+      "acceptance_criteria": [
+        "`pyproject.toml` declares `lean-model-lab`, Python 3.12 or newer, no runtime dependencies and the console script; a test fails if a dependency is added or the entry point stops resolving.",
+        "The smoke script passes on main, fails on a broken step and on the 15-second limit (both covered by tests), and never touches the network or claims synthetic output as a measured finding.",
+        "The `portability` job runs the install, doctor, smoke script and unit suite on Python 3.12, 3.13 and 3.14 and passes; the `verify` job is unchanged.",
+        "The development container uses Python 3.12 and runs doctor; every platform skip names its Linux-only feature; the compatibility guide lists tested versions and says macOS and Windows are untested in CI."
+      ],
+      "scope_paths": [
+        "pyproject.toml",
+        "tools/quickstart_smoke.py",
+        ".devcontainer/devcontainer.json",
+        ".github/workflows/ci.yml",
+        "README.md",
+        "CONTRIBUTING.md",
+        "docs/COMPATIBILITY-AND-TROUBLESHOOTING.md",
+        "tests/test_packaging.py",
+        "tests/test_quickstart_smoke.py",
+        "tests/test_devcontainer.py",
+        "tests/test_*.py",
+        "src/lean_model_lab/*.py"
+      ],
+      "test_command": "python3 tools/quickstart_smoke.py && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_packaging.py tests/test_quickstart_smoke.py tests/test_devcontainer.py -v",
+      "expected_deliverable": "Pull request adding packaging, the quickstart smoke check, the development container, the Python version matrix and any minimal portability fixes.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/76",
+      "status": "OPEN",
+      "wave": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "depends_on": [],
+      "size": "L",
+      "replaces": [
+        "Q-003",
+        "Q-018",
+        "Q-044",
+        "Q-046"
+      ],
+      "tanduna_task_id": "tsk_343bdae151815a4eecc570cf58cb4aa3"
+    },
+    {
+      "id": "Q-065",
+      "title": "Get a newcomer from clone to a first result in ten minutes, with a tested tutorial and a glossary",
+      "objective": "A newcomer follows one tutorial from clone to a first training result without downloading a model, understands every term on the way from a plain-language glossary, and never hits a dead link. The tutorial commands and the documentation links are checked on every pull request, so the guide cannot silently go stale.",
+      "work_steps": [
+        "Write `docs/tutorials/first-ten-minutes.md`: clone, `doctor`, browse the catalog, create and validate a proposal, validate the synthetic workload, create and run a tiny `train` recipe, and read the result, explaining each step in plain words; every command is a `$ ` line in an `sh` block.",
+        "Add `tests/test_tutorial_first_ten_minutes.py` that runs the `$ ` commands in order in a temporary copy and fails on any non-zero exit.",
+        "Write `docs/GLOSSARY.md` with at least 25 terms (including recipe, workload, proposal, freeze, falsifier, paired arms, admission, evidence bundle, workbench, study, ledger, UNAVAILABLE, NOT_IMPLEMENTED, quality gate, full-cost accounting, seed, held-out split, baseline, candidate, reproduction, pre-registration, negative result, catalog, technique family, BackendAdapter), each in one to three plain sentences; add `tests/test_glossary.py`.",
+        "Add `tools/check_doc_links.py` that checks every relative link and image path in tracked Markdown outside `plan/lineage/`, prints `file:line -> target` for each broken one, and run it in the CI `verify` job; fix links broken today; add `tests/test_check_doc_links.py`.",
+        "Link the tutorial and the glossary from the README quick start and CONTRIBUTING.md."
+      ],
+      "acceptance_criteria": [
+        "The tutorial covers doctor, catalog, proposal, workload and a tiny training run; its test runs every command in order in under 60 seconds and fails when any command breaks.",
+        "The glossary defines at least 25 terms including every listed one, and its test fails when a required term is removed.",
+        "The link checker exits 0 on main, reports broken relative links with file and line, ignores external URLs and pure anchors, skips `plan/lineage/`, and runs in CI.",
+        "README and CONTRIBUTING.md link to the tutorial and the glossary."
+      ],
+      "scope_paths": [
+        "docs/tutorials/first-ten-minutes.md",
+        "docs/GLOSSARY.md",
+        "tools/check_doc_links.py",
+        ".github/workflows/ci.yml",
+        "README.md",
+        "CONTRIBUTING.md",
+        "*.md",
+        "docs/**/*.md",
+        "tests/test_tutorial_first_ten_minutes.py",
+        "tests/test_glossary.py",
+        "tests/test_check_doc_links.py"
+      ],
+      "test_command": "python3 tools/check_doc_links.py && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_tutorial_first_ten_minutes.py tests/test_glossary.py tests/test_check_doc_links.py -v",
+      "expected_deliverable": "Pull request adding the tested tutorial, the glossary, the documentation link checker and its CI step.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/77",
+      "status": "OPEN",
+      "wave": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "depends_on": [],
+      "size": "M",
+      "replaces": [
+        "Q-013",
+        "Q-014",
+        "Q-016"
+      ],
+      "tanduna_task_id": "tsk_485ebfb0b151a892fef0b4d62677a4db"
+    },
+    {
+      "id": "Q-066",
+      "title": "Make every error, doctor check and help screen tell a newcomer what to do next",
+      "objective": "When something goes wrong, a newcomer sees what happened and the exact next step, and every command's help shows a real example to copy. Doctor checks carry remedies, contract errors become `error:` and `hint:` lines without tracebacks, and a test walks the whole command tree so no command ships without an example.",
+      "work_steps": [
+        "Give every check in `src/lean_model_lab/doctor.py` a `remedy` (an exact command or one-sentence action), shown under failed or `UNAVAILABLE` checks and added as a `remedy` field in `--json` output; keep exit codes and existing fields.",
+        "Route every `ContractError` reaching the top of `src/lean_model_lab/cli.py` through one formatter that prints `error: <message>` and `hint: <next step>` on stderr and exits 2 with no traceback; map known prefixes (missing file, invalid JSON, schema version, unknown key) to hints and point unknown ones to the troubleshooting guide.",
+        "Give every leaf subcommand an epilog that starts with `Example:` and shows one real invocation.",
+        "Add `tests/test_cli_errors.py`, `tests/test_cli_help_examples.py` (walks the parser tree, includes a negative control, and runs the model-free examples in a temporary directory) and extend `tests/test_doctor.py`."
+      ],
+      "acceptance_criteria": [
+        "Every failed or `UNAVAILABLE` doctor check prints a concrete remedy; `doctor --json` gains `remedy` per check with existing fields and exit codes unchanged.",
+        "Contract errors print `error:` and `hint:` lines, exit 2 and never show a traceback; tests cover a missing file, invalid JSON and an unknown key.",
+        "Every leaf subcommand's help ends with an `Example:` line; the tree test fails for a subcommand without one, and the model-free examples run successfully.",
+        "Existing CLI and doctor tests pass."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/doctor.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_doctor.py",
+        "tests/test_cli_errors.py",
+        "tests/test_cli_help_examples.py"
+      ],
+      "test_command": "PYTHONPATH=src:tests TMPDIR=.cache/tmp python3 -m unittest tests/test_doctor.py tests/test_cli_errors.py tests/test_cli_help_examples.py tests/test_cli.py -v",
+      "expected_deliverable": "Pull request adding doctor remedies, friendly CLI errors and help examples, with tests.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/78",
+      "status": "OPEN",
+      "wave": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "depends_on": [],
+      "size": "M",
+      "replaces": [
+        "Q-015",
+        "Q-017",
+        "Q-045"
+      ],
+      "tanduna_task_id": "tsk_6cdefab721f0d6e6ca83ce3a82ec037c"
+    },
+    {
+      "id": "Q-067",
+      "title": "Browse the technique catalog easily and add to it safely",
+      "objective": "A researcher can read the technique catalog as a table in the terminal, and a contributor can draft a new technique entry, check it with one command and know its sources meet the bar before opening a pull request. This is what lets the catalog grow from outside contributions without losing trust.",
+      "work_steps": [
+        "Add `--format table` (aligned id, domain, family and local support status, honouring `--domain` and `--available-only`) and `--pretty` (sorted, indented JSON) to `research catalog` and `research mechanisms`; keep the default compact JSON unchanged.",
+        "Write `docs/CATALOG-CONTRIBUTING.md` explaining every field of a technique entry and source record with one complete example.",
+        "Add `research catalog --check-entry <file.json>` that validates one draft technique and its sources with the built-in catalog rules and prints every problem.",
+        "Add `tools/check_catalog_sources.py`: offline it requires HTTPS with no credentials, query or fragment and no duplicates; `--online` adds opt-in HEAD requests that are never run in CI or tests. Run the offline check in the CI `verify` job.",
+        "Add tests for table and pretty output, a valid draft and drafts missing a source, using a non-HTTPS source and claiming execution support, and each offline source rule."
+      ],
+      "acceptance_criteria": [
+        "`--format table` and `--pretty` work for both subcommands, with filters; default JSON output is unchanged and existing tests pass.",
+        "`--check-entry` reports every problem in a draft and exits non-zero when any exist.",
+        "The offline source check enforces each rule and runs in CI; the online mode is opt-in and never runs in CI or tests.",
+        "The contributor guide explains every field with a full example."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/cli.py",
+        "src/lean_model_lab/research.py",
+        "docs/CATALOG-CONTRIBUTING.md",
+        "tools/check_catalog_sources.py",
+        ".github/workflows/ci.yml",
+        "tests/test_cli.py",
+        "tests/test_research.py",
+        "tests/test_catalog_entry.py",
+        "tests/test_check_catalog_sources.py"
+      ],
+      "test_command": "python3 tools/check_catalog_sources.py && PYTHONPATH=src:tests TMPDIR=.cache/tmp python3 -m unittest tests/test_cli.py tests/test_research.py tests/test_catalog_entry.py tests/test_check_catalog_sources.py -v",
+      "expected_deliverable": "Pull request adding catalog table output, the entry checker and guide, and the source checker with its CI step.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/79",
+      "status": "OPEN",
+      "wave": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "depends_on": [],
+      "size": "M",
+      "replaces": [
+        "Q-002",
+        "Q-041",
+        "Q-042"
+      ],
+      "tanduna_task_id": "tsk_34ecb24187d5f0b1c6bdd736a52d6fa4"
+    },
+    {
+      "id": "Q-068",
+      "title": "Re-check any published study offline with one `reproduce` command",
+      "objective": "A skeptic runs `reproduce <study-dir>` and learns, offline and without trusting the authors, whether the study's files are intact and its tables follow from its raw records, together with a privacy-safe fingerprint of their machine. CI runs it on the demo study on every pull request, so the ability to verify studies cannot quietly break.",
+      "work_steps": [
+        "Add `src/lean_model_lab/envinfo.py` with `collect()`: OS, kernel, CPU model and cores, RAM, Python version and implementation, and whether llama.cpp, torch and mlx are present, `UNAVAILABLE` where unreadable, and never host name, user name, IP addresses or home paths.",
+        "Add `src/lean_model_lab/reproduce.py` and `reproduce <study-dir> [--json]`: verify every file against the SHA-256 manifest, recompute the summary tables from per-arm records, compare them with the shipped tables and include the reproducer fingerprint.",
+        "Print `INTACT_AND_CONSISTENT`, `TAMPERED` or `INCONSISTENT` with the first differences; exit 0 only for the first.",
+        "Add a step to the CI `verify` job that runs `reproduce tests/fixtures/demo-study --json` and fails on any other verdict.",
+        "Add `tests/test_envinfo.py`, `tests/test_reproduce.py` (intact, one changed byte, an edited summary with a matching manifest) and `tests/test_ci_workflow.py`."
+      ],
+      "acceptance_criteria": [
+        "`reproduce` returns `INTACT_AND_CONSISTENT` on the demo study; a changed file is `TAMPERED` and an inconsistent summary is `INCONSISTENT`, both exit 1.",
+        "`--json` carries the verdict, the differences and the fingerprint; the fingerprint never contains host name, user name or home path (tested).",
+        "CI runs `reproduce` on the demo study and fails on any other verdict; a test checks the step exists.",
+        "No network or model access; standard library only."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/envinfo.py",
+        "src/lean_model_lab/reproduce.py",
+        "src/lean_model_lab/cli.py",
+        ".github/workflows/ci.yml",
+        "tests/test_envinfo.py",
+        "tests/test_reproduce.py",
+        "tests/test_ci_workflow.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_envinfo.py tests/test_reproduce.py tests/test_ci_workflow.py -v",
+      "expected_deliverable": "Pull request adding the machine fingerprint, the `reproduce` command and its CI check.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/80",
+      "status": "OPEN",
+      "wave": "Wave 3 · Jan 5–18: Anyone can re-check a published study",
+      "depends_on": [
+        "Q-020"
+      ],
+      "size": "L",
+      "replaces": [
+        "Q-021",
+        "Q-022",
+        "Q-024"
+      ],
+      "tanduna_task_id": "tsk_e094f072e0bb42d74b1b77778e9b50b2"
+    },
+    {
+      "id": "Q-069",
+      "title": "Compare two studies side by side and write a reproduction report people can post",
+      "objective": "After a re-check, a reproducer gets a standard Markdown report (verdict, study identity, both machines and every difference) and can compare any two exported studies, for example an original and a reproduction, metric by metric. Quality regressions, parity mismatches and `UNAVAILABLE` telemetry are always shown, never hidden.",
+      "work_steps": [
+        "Add `src/lean_model_lab/study_diff.py` and `study-diff --left A --right B [--json]` comparing accuracy, token parity, latency percentiles, throughput, full-wall efficiency and `UNAVAILABLE` fields; refuse incompatible schemas with a `ContractError`.",
+        "Add `reproduce --report FILE.md` writing the verdict, study identity and hashes, the reproducer's fingerprint, the original fingerprint when present (else `UNAVAILABLE`), every difference, and the `study-diff` table when an original study is given with `--against`.",
+        "State in the report that recomputing tables is not a model re-run.",
+        "Add `tests/test_study_diff.py` (matching studies, a quality regression, missing metrics, invalid JSON) and extend `tests/test_reproduce.py` for the report on intact and tampered studies."
+      ],
+      "acceptance_criteria": [
+        "`study-diff` prints a comparison table and `--json`, and never suppresses quality failures, parity mismatches or `UNAVAILABLE` fields.",
+        "`reproduce --report` writes the verdict, identity, both fingerprints (or `UNAVAILABLE`) and every difference, and says that it is not a model re-run.",
+        "Incompatible inputs are refused cleanly.",
+        "Tests cover the listed cases."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/study_diff.py",
+        "src/lean_model_lab/reproduce.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_study_diff.py",
+        "tests/test_reproduce.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_study_diff.py tests/test_reproduce.py -v",
+      "expected_deliverable": "Pull request adding `study-diff` and the postable reproduction report, with tests.",
+      "difficulty": "medium",
+      "milestone": "M2",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/81",
+      "status": "OPEN",
+      "wave": "Wave 3 · Jan 5–18: Anyone can re-check a published study",
+      "depends_on": [
+        "Q-068"
+      ],
+      "size": "M",
+      "replaces": [
+        "Q-004",
+        "Q-023"
+      ],
+      "tanduna_task_id": "tsk_c4e24fb715a1b5c43a9a96dfb9b08465"
+    },
+    {
+      "id": "Q-070",
+      "title": "Welcome outside reproducers: a guide, templates and a checked public list of reproductions",
+      "objective": "Someone outside the project can follow one guide to re-check a study, report the result through a ready-made issue template, and see their reproduction listed next to everyone else's, disagreements included. Pull request and issue templates tell every contributor what a good submission contains.",
+      "work_steps": [
+        "Write `docs/REPRODUCE.md`: analysis check versus model re-run, the `reproduce` command on the demo study as a worked example, how to read each verdict and how to report a discrepancy; link it from README and `docs/FIRST-RUN-V1.md`.",
+        "Add `.github/PULL_REQUEST_TEMPLATE.md` (quest id and issue, what changed, test output, checklist) and issue templates `bug-report.md`, `quest-question.md` and `reproduction-report.md` with `name`, `about` and `labels` front matter.",
+        "Add `docs/reproductions/index.json` (study id and hash, reproducer handle, date, fingerprint hash, verdict `AGREES`, `DISAGREES` or `COULD_NOT_RUN`, report link) and `docs/reproductions/README.md` on adding a row.",
+        "Add `tools/validate_reproductions.py` (schema, unknown verdicts, duplicate rows, study hashes that do not match a study in the repository) and run it in the CI `verify` job.",
+        "Add `tests/test_github_templates.py` and `tests/test_validate_reproductions.py`."
+      ],
+      "acceptance_criteria": [
+        "The guide explains both kinds of reproduction and walks through the demo study; the link checker passes.",
+        "The templates exist with the listed sections and valid front matter, checked by a test.",
+        "The validator passes on the committed index, fails on a bad verdict, a duplicate row and a wrong study hash, accepts `DISAGREES` and `COULD_NOT_RUN`, and runs in CI.",
+        "The reproductions README explains how to add a row in under ten lines."
+      ],
+      "scope_paths": [
+        "docs/REPRODUCE.md",
+        "docs/FIRST-RUN-V1.md",
+        "README.md",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".github/ISSUE_TEMPLATE/**",
+        "docs/reproductions/**",
+        "tools/validate_reproductions.py",
+        ".github/workflows/ci.yml",
+        "tests/test_github_templates.py",
+        "tests/test_validate_reproductions.py"
+      ],
+      "test_command": "python3 tools/check_doc_links.py && python3 tools/validate_reproductions.py && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_github_templates.py tests/test_validate_reproductions.py -v",
+      "expected_deliverable": "Pull request adding the reproduction guide, the templates and the checked list of reproductions.",
+      "difficulty": "easy",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement",
+        "good first issue"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/82",
+      "status": "OPEN",
+      "wave": "Wave 3 · Jan 5–18: Anyone can re-check a published study",
+      "depends_on": [
+        "Q-065",
+        "Q-069"
+      ],
+      "size": "M",
+      "replaces": [
+        "Q-019",
+        "Q-025",
+        "Q-050"
+      ],
+      "tanduna_task_id": "tsk_77521b12f2bcd30e42f94282790e3140"
+    },
+    {
+      "id": "Q-071",
+      "title": "Give the trainer the standard training settings: learning-rate schedules, normalization and gradient clipping that fails loudly",
+      "objective": "A researcher can test ideas under realistic training conditions on a laptop: constant, warmup and cosine learning-rate schedules, no normalization, LayerNorm or RMSNorm, and optional gradient clipping. A run whose numbers explode stops with a precise failure record instead of silently recovering, and recipes without these settings train exactly as before.",
+      "work_steps": [
+        "Add an optional `schedule` (`constant`, `linear_warmup` with `warmup_steps`, `cosine` with `warmup_steps` and `min_ratio`), strictly validated, applied each step and recorded as the effective learning rate in the step ledger.",
+        "Add an optional `model.norm` (`none`, `layernorm`, `rmsnorm`; default `none`) on the hidden layer of `char-mlp-v1` with hand-written forward and backward passes.",
+        "Add an optional `optimizer.clip_norm` that clips the global gradient norm and records the pre-clip norm per step.",
+        "When loss or any gradient becomes NaN or infinite, finish with status `FAILED` and a `failure` object (step, quantity, value); never skip a step or continue.",
+        "Add `tests/test_training_schedules.py`, `tests/test_training_norms.py` (finite-difference gradient checks for each norm) and `tests/test_training_failures.py` (a forced divergence and a clipping case)."
+      ],
+      "acceptance_criteria": [
+        "The three schedules, three norm choices and clipping are validated, recorded in the ledger and covered by tests.",
+        "Finite-difference gradient checks pass for each norm choice.",
+        "A diverging run ends `FAILED` with the step, quantity and value; no step is skipped.",
+        "Recipes without the new fields produce identical ledgers."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "tests/test_training_schedules.py",
+        "tests/test_training_norms.py",
+        "tests/test_training_failures.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_schedules.py tests/test_training_norms.py tests/test_training_failures.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding schedules, normalization choices, clipping and loud failure records to the trainer, with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/83",
+      "status": "OPEN",
+      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "depends_on": [],
+      "size": "L",
+      "replaces": [
+        "Q-026",
+        "Q-027",
+        "Q-028"
+      ],
+      "tanduna_task_id": "tsk_4bb29448fd14c52fbf7f008be6d488d8"
+    },
+    {
+      "id": "Q-072",
+      "title": "See what a training run did: a readable offline report with loss curves and text the model writes",
+      "objective": "Anyone can open one self-contained HTML page for a training run and see its settings, status, loss curves, timings, any failure, and a few lines of text sampled from the trained model, so they judge with their own eyes whether it learned anything. Saved weights reproduce the run's digest and the same seed always gives the same text.",
+      "work_steps": [
+        "Add `train run --save-weights PATH` writing the final weights as JSON whose digest equals the run's `weights_digest`.",
+        "Add `src/lean_model_lab/training_sample.py` and `train sample --weights W --recipe R --prompt TEXT --length N --seed S [--temperature T]` (temperature 0 is greedy), labelled as a sample from a tiny model trained on the recipe corpus, not an LLM quality claim; refuse weights whose digest or recipe does not match.",
+        "Add `src/lean_model_lab/training_report.py` and `train report RUN.json --output report.html [--weights W]`: settings, status, inline SVG train and held-out loss curves, timings, any failure record and, when weights are given, three seeded samples; no external scripts, fonts or network references.",
+        "Add `tests/test_training_sample.py` and `tests/test_training_report.py`."
+      ],
+      "acceptance_criteria": [
+        "Saved weights reproduce `weights_digest`; mismatched weights are refused with a clear message.",
+        "The same seed and settings always produce the same sample, which carries the scope label.",
+        "`train report` writes one HTML file with settings, status, SVG curves, timings, failures and optional samples, and contains no `http://` or `https://` references.",
+        "Existing training tests pass."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/training_sample.py",
+        "src/lean_model_lab/training_report.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_sample.py",
+        "tests/test_training_report.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_sample.py tests/test_training_report.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding saved weights, text sampling and the offline run report, with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/84",
+      "status": "OPEN",
+      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "depends_on": [],
+      "size": "M",
+      "replaces": [
+        "Q-030",
+        "Q-054"
+      ],
+      "tanduna_task_id": "tsk_349305bd8b1268ac793b6e58d360ac68"
+    },
+    {
+      "id": "Q-073",
+      "title": "Compare training runs only on equal budgets, counted in operations as well as seconds",
+      "objective": "A comparison only counts when both sides had the same budget, and wall time alone depends on the machine. Every run records its exact floating-point operation count, and a fairness check refuses comparisons whose steps, tokens, data, evaluation schedule or operation counts differ, listing every difference.",
+      "work_steps": [
+        "Add a documented exact formula for forward and backward operations per example of `char-mlp-v1`; record operations per step and in total in the ledger, failed steps included.",
+        "Add an optional `comparison` block to the recipe, validated by `validate_training_recipe`, declaring `kind: architecture` and explicit tolerances for operation and parameter counts.",
+        "Add `src/lean_model_lab/training_fairness.py` and `train check-fairness A.json B.json`: report `MATCHED` or `UNMATCHED` with every difference in corpus hash, data ranges, steps, tokens, operations, evaluation schedule and parameter count; apply tolerances only when both recipes declare the same block.",
+        "Add `tests/test_training_cost.py` (a hand-computed shape, totals equal the sum of steps) and `tests/test_training_fairness.py`."
+      ],
+      "acceptance_criteria": [
+        "Every step and the totals carry an operation count by the documented formula; the hand-computed case matches exactly; wall time and token counts are unchanged.",
+        "Unequal steps, tokens, data or evaluation schedules yield `UNMATCHED` with each difference listed; identical budgets yield `MATCHED`.",
+        "A tolerance applies only when declared in a valid recipe and is printed in the result.",
+        "Recipes without a `comparison` block validate and train exactly as before."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/training_fairness.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_cost.py",
+        "tests/test_training_fairness.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_cost.py tests/test_training_fairness.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding operation counts and the equal-budget fairness check, with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/85",
+      "status": "OPEN",
+      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "depends_on": [],
+      "size": "M",
+      "replaces": [
+        "Q-051",
+        "Q-057"
+      ],
+      "tanduna_task_id": "tsk_4c79e446a70b4f169d780a588578838a"
+    },
+    {
+      "id": "Q-074",
+      "title": "Run a recipe across many seeds and keep every run, failures included, in a tamper-evident log",
+      "objective": "A single lucky seed can make any idea look good, and runs that are never written down quietly disappear. `train sweep` runs a recipe across a declared list of seeds and summarizes all of them, failures included, and every training run appends one hash-chained line to `experiments/log.jsonl` so edits and deletions are detectable.",
+      "work_steps": [
+        "Add `src/lean_model_lab/training_sweep.py` and `train sweep RECIPE --seeds 1,2,3 --output DIR`: one ledger per seed and a summary with median, interquartile range, best and worst held-out loss and the count of each status; never drop failed or nonconvergent seeds.",
+        "Add `src/lean_model_lab/experiment_log.py`: append one JSON line per run (run id, recipe digest, status, final validation loss or null, ledger path and hash, lab version, UTC time, previous line hash), called by `train run` and `train sweep` by default; `--experiment-log PATH` chooses another file.",
+        "Add `tools/validate_experiment_log.py` that checks the schema and the hash chain and names the first broken line.",
+        "Make every existing training test pass `--experiment-log` into a temporary directory so the suite never writes into the working tree.",
+        "Add `tests/test_training_sweep.py` (one seed forced to fail still appears) and `tests/test_experiment_log.py` (success, failure, a tampered middle line)."
+      ],
+      "acceptance_criteria": [
+        "`train sweep` runs every declared seed and writes per-seed ledgers and a summary; failed seeds appear with their status.",
+        "Each run, successful or failed, appends exactly one line; editing or deleting a middle line makes the validator fail and name it.",
+        "The log is only ever appended to, and the test suite never writes into the working tree.",
+        "Summary statistics are tested on fixed inputs."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_sweep.py",
+        "src/lean_model_lab/experiment_log.py",
+        "src/lean_model_lab/cli.py",
+        "tools/validate_experiment_log.py",
+        "tests/test_training_sweep.py",
+        "tests/test_experiment_log.py",
+        "tests/test_training*.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_sweep.py tests/test_experiment_log.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding multi-seed sweeps and the append-only experiment log, with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/86",
+      "status": "OPEN",
+      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "depends_on": [],
+      "size": "M",
+      "replaces": [
+        "Q-032",
+        "Q-059"
+      ],
+      "tanduna_task_id": "tsk_c9632a17444ed485fedbc989481ca4e6"
+    },
+    {
+      "id": "Q-075",
+      "title": "Decide what counts as success before running, reject cherry-picked claims and keep negative results on record",
+      "objective": "A researcher seals the question, metric, seeds and decision rule before any run starts; a claim that uses a subset of seeds, another metric or edited numbers is rejected with reasons; and refuted, inconclusive and infrastructure-failed results get the same permanent, CI-checked home as successes.",
+      "work_steps": [
+        "Add `src/lean_model_lab/preregistration.py` with `create_card` and `verify_card` (hypothesis, baseline and candidate recipe digests, metric, seeds, decision rule, creation time, sealed by SHA-256 of canonical JSON) and `train preregister` / `train verify-card`.",
+        "Add `src/lean_model_lab/training_claims.py` and `train check-claim --claim C --card K --sweep S`: reject claims whose seeds differ from the card, whose metric differs, or whose numbers differ from the sweep summary; never pass zero seeds; return every reason.",
+        "Create `docs/results/README.md` describing one folder per result with `RESULT.json` (title, hypothesis, outcome `supported`, `refuted`, `inconclusive` or `infrastructure_failed`, evidence paths, date) and `SUMMARY.md`.",
+        "Add `tools/validate_results.py` (required fields, existing evidence paths) and run it in the CI `verify` job.",
+        "Add `tests/test_preregistration.py`, `tests/test_training_claims.py` and `tests/test_validate_results.py`."
+      ],
+      "acceptance_criteria": [
+        "Any edit to a sealed card is detected; the CLI creates and verifies cards.",
+        "Subset seeds, a swapped metric and edited numbers are each rejected with an explicit reason; an honest claim passes; zero seeds never pass.",
+        "The results format distinguishes the four outcomes; the validator rejects missing fields and missing evidence and runs in CI.",
+        "Tests cover every case."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/preregistration.py",
+        "src/lean_model_lab/training_claims.py",
+        "src/lean_model_lab/cli.py",
+        "docs/results/README.md",
+        "tools/validate_results.py",
+        ".github/workflows/ci.yml",
+        "tests/test_preregistration.py",
+        "tests/test_training_claims.py",
+        "tests/test_validate_results.py"
+      ],
+      "test_command": "python3 tools/validate_results.py && PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_preregistration.py tests/test_training_claims.py tests/test_validate_results.py -v",
+      "expected_deliverable": "Pull request adding pre-registration cards, the cherry-picking check and the results home with its validator.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/87",
+      "status": "OPEN",
+      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "depends_on": [
+        "Q-074"
+      ],
+      "size": "M",
+      "replaces": [
+        "Q-033",
+        "Q-035",
+        "Q-036"
+      ],
+      "tanduna_task_id": "tsk_978cfd4058a785602d4dc69d2ecb75d8"
+    },
+    {
+      "id": "Q-076",
+      "title": "Put honest error bars on every training comparison and summarize it in plain words",
+      "objective": "Every comparison between two training ideas reports a paired confidence interval over matched seeds (or `INSUFFICIENT` when too few completed), a planning helper says beforehand how many seeds are needed, and a one-page summary states the question, the result, how sure it is and what it does not show, without hype.",
+      "work_steps": [
+        "Add `src/lean_model_lab/training_stats.py`: a seeded paired bootstrap interval for the mean difference in final validation loss, per-arm win counts, `INSUFFICIENT` below five matched seeds, and failed seeds listed separately; make Q-007's comparison harness (`training_ablation.py`) report it.",
+        "Add a seed-count helper (pilot differences or a stated spread, smallest effect, significance and power, using `statistics.NormalDist`, stating the approximation), `train plan-seeds`, and an optional `seed_count_rationale` on the pre-registration card.",
+        "Add `train summarize --card K --sweep A --sweep B --output SUMMARY.md`: question, outcome under the decision rule, effect with its interval or `INSUFFICIENT` with the pair count, every seed including failures, scope limits and input hashes; reject hype words from a fixed list in copied text.",
+        "Add `tests/test_training_stats.py`, `tests/test_training_power.py` and `tests/test_training_summary.py`, and extend `tests/test_training_ablation.py`."
+      ],
+      "acceptance_criteria": [
+        "The interval, its level, matched seeds and failed seeds are reported together and are deterministic for a bootstrap seed; fewer than five matched seeds gives `INSUFFICIENT`; the comparison harness shows it.",
+        "The seed helper matches textbook values within one seed and names its inputs and approximation; cards without a rationale stay valid.",
+        "The summary is deterministic, always shows failed seeds, scope and either the interval or `INSUFFICIENT` with the pair count, and rejects a hype word with its location.",
+        "Every input file is identified by its hash."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_stats.py",
+        "src/lean_model_lab/training_ablation.py",
+        "src/lean_model_lab/training_summary.py",
+        "src/lean_model_lab/preregistration.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_stats.py",
+        "tests/test_training_power.py",
+        "tests/test_training_summary.py",
+        "tests/test_training_ablation.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_stats.py tests/test_training_power.py tests/test_training_summary.py tests/test_training_ablation.py -v",
+      "expected_deliverable": "Pull request adding confidence intervals, seed planning and the plain one-page summary, with tests.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/88",
+      "status": "OPEN",
+      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "depends_on": [
+        "Q-074",
+        "Q-075",
+        "Q-007"
+      ],
+      "size": "L",
+      "replaces": [
+        "Q-055",
+        "Q-056",
+        "Q-058"
+      ],
+      "tanduna_task_id": "tsk_f818eae101be36cd271e3977e10f25bd"
+    },
+    {
+      "id": "Q-077",
+      "title": "Train the same recipe on PyTorch and prove the results match the reference trainer",
+      "objective": "An idea proven on the pure-Python trainer carries over to real tooling: `train run --engine torch` trains the same recipe on PyTorch when it is installed, writes the same ledger, and agrees with the reference within stated tolerances, checked automatically by an optional CI job. Core tests never need PyTorch.",
+      "work_steps": [
+        "Add `src/lean_model_lab/torch_training.py`, importing `torch` lazily and reporting `NOT_INSTALLED` without it, that builds `char-mlp-v1` from the same parameter values as the reference.",
+        "Add `train run --engine torch` (default `python`) writing the standard ledger with engine and torch version; without torch it fails with `NOT_INSTALLED` and exit 2.",
+        "Add `tests/test_torch_training_parity.py` (one-step loss and gradients within 1e-6) and `tests/test_torch_training_run.py` (held-out loss of a short run within a tolerance stated in the test and the ledger), both skipped with a clear reason without torch.",
+        "Add `.github/workflows/torch-optional.yml` on `workflow_dispatch` and on pull requests touching `src/lean_model_lab/torch_*.py` or `tests/test_torch_*.py`, on `ubuntu-latest`, installing CPU-only torch and running the torch tests; keep `verify` torch-free and add `tests/test_ci_workflow_torch.py`."
+      ],
+      "acceptance_criteria": [
+        "Without torch, the module imports, `--engine torch` fails clearly, and no core test needs torch.",
+        "With torch, one-step loss and gradients match within 1e-6 and short runs agree within the stated tolerance.",
+        "The optional CI job runs the torch tests on `ubuntu-latest`; the main job never installs torch; a test checks both workflows.",
+        "The ledger records engine and version."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/torch_training.py",
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/cli.py",
+        ".github/workflows/torch-optional.yml",
+        "tests/test_torch_training_parity.py",
+        "tests/test_torch_training_run.py",
+        "tests/test_ci_workflow_torch.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_torch_training_parity.py tests/test_torch_training_run.py tests/test_ci_workflow_torch.py -v",
+      "expected_deliverable": "Pull request adding the PyTorch training engine, parity tests and the optional CI job.",
+      "difficulty": "hard",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/89",
+      "status": "OPEN",
+      "wave": "Wave 6 · Feb 16–Mar 1: One recipe on two engines, and efficiency ideas you can test",
+      "depends_on": [],
+      "size": "L",
+      "replaces": [
+        "Q-037",
+        "Q-038",
+        "Q-039"
+      ],
+      "tanduna_task_id": "tsk_517b3c4d6f86bc2bd0a1542be3215d39"
+    },
+    {
+      "id": "Q-078",
+      "title": "Plan a graphics-card run before starting: model sizes, memory fit and available engines",
+      "objective": "Before moving from the laptop toy to one graphics card, a researcher sees which engines their machine has, picks a named model size from 1 to 150 million parameters with an exact parameter count, and learns whether it fits in memory, or which smaller size will, before wasting an evening on an out-of-memory crash.",
+      "work_steps": [
+        "Add an `engines` section to `doctor` (human and `--json`) reporting llama.cpp, torch and mlx as `AVAILABLE` or `NOT_INSTALLED` without importing torch or mlx.",
+        "Add `src/lean_model_lab/training_presets.py` with transformer presets `tiny-1m`, `small-10m`, `medium-50m` and `large-150m` and a documented exact parameter-count formula; list them in `docs/RUNBOOK.md`.",
+        "Add `src/lean_model_lab/training_fit.py` and `train fit-check --preset NAME --batch N --context N --dtype float32|bfloat16`: estimate weights, gradients, optimizer state and activations by a documented formula, compare with available memory, and report `FITS`, `DOES_NOT_FIT` (naming the largest preset that fits) or `UNKNOWN` when memory cannot be read.",
+        "Add `tests/test_training_presets.py`, `tests/test_training_fit.py` (injected memory sizes) and extend `tests/test_doctor.py`."
+      ],
+      "acceptance_criteria": [
+        "Doctor lists each engine as `AVAILABLE` or `NOT_INSTALLED` without importing heavy modules, in both outputs.",
+        "Each preset's exact parameter count follows the formula and is within 5% of its name.",
+        "`DOES_NOT_FIT` names the largest preset that fits or says none does; unreadable memory gives `UNKNOWN`, never a guess.",
+        "No engine or third-party package is needed for the tests."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/doctor.py",
+        "src/lean_model_lab/training_presets.py",
+        "src/lean_model_lab/training_fit.py",
+        "src/lean_model_lab/cli.py",
+        "docs/RUNBOOK.md",
+        "tests/test_doctor.py",
+        "tests/test_training_presets.py",
+        "tests/test_training_fit.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_doctor.py tests/test_training_presets.py tests/test_training_fit.py -v",
+      "expected_deliverable": "Pull request adding the engine report, model size presets and the memory fit check, with tests.",
+      "difficulty": "medium",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/90",
+      "status": "OPEN",
+      "wave": "Wave 6 · Feb 16–Mar 1: One recipe on two engines, and efficiency ideas you can test",
+      "depends_on": [],
+      "size": "M",
+      "replaces": [
+        "Q-040",
+        "Q-061",
+        "Q-062"
+      ],
+      "tanduna_task_id": "tsk_44b471f34fedefe760e011039de7aa33"
+    },
+    {
+      "id": "Q-079",
+      "title": "Train on your own text with a pinned corpus file and a leakage report",
+      "objective": "A researcher can train on a local text file of their choice instead of the built-in toy corpus, pinned by its SHA-256 so nobody can swap it, and gets a contamination report that shows how much of the validation text already appears in training before any number is trusted.",
+      "work_steps": [
+        "Add an optional `data.corpus_file` (a local path plus `sha256`) as an alternative to the inline `data.corpus`; refuse missing files, digest mismatches, remote paths and files above `MAX_CORPUS_CHARS`.",
+        "Add `src/lean_model_lab/training_data_check.py` and `train check-data RECIPE`: report the share of validation windows of length 8, 16 and 32 that also occur in training, duplicate lines across splits, and characters unseen in training.",
+        "Make `train run` record the contamination figures in the ledger and refuse to start when the existing all-windows leakage rule fails, as today.",
+        "Add `tests/test_training_corpus_file.py` with a clean file, a duplicated-paragraph file and a digest mismatch."
+      ],
+      "acceptance_criteria": [
+        "A recipe can name a local corpus file pinned by SHA-256; a mismatched or missing file is refused before training.",
+        "`train check-data` reports window overlap at three lengths, duplicate lines and unseen characters, deterministically.",
+        "The ledger records the contamination figures; existing leakage refusals still apply.",
+        "Recipes with an inline corpus behave exactly as before."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/training_data_check.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_corpus_file.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_corpus_file.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding pinned corpus files and the contamination report, with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/91",
+      "status": "OPEN",
+      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "depends_on": [],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_68dc57c9b267cbc1c13a8a2984f672d8"
+    },
+    {
+      "id": "Q-080",
+      "title": "Train on subword tokens with a deterministic byte-level BPE tokenizer",
+      "objective": "Real language models read subword tokens, not characters, and many efficiency ideas depend on the tokenizer. A deterministic, standard-library byte-level BPE tokenizer, trained on the training split only and pinned by hash in the recipe, lets the tiny trainer run on tokens while making tokenizer changes impossible to hide.",
+      "work_steps": [
+        "Add `src/lean_model_lab/tokenizer.py`: train byte-level BPE merges on the training split only with a fixed vocabulary size and deterministic tie-breaking; encode and decode losslessly.",
+        "Add `train tokenizer RECIPE --vocab N --output TOK.json` and an optional recipe field `model.tokenizer` (`char` by default, or `bpe` with the tokenizer file and its SHA-256).",
+        "Record the tokenizer hash and tokens per character in the ledger; refuse a tokenizer whose hash does not match.",
+        "Add `tests/test_tokenizer.py`: round-trip on any UTF-8 text, identical merges for identical input, merges never learned from validation text, and a hash mismatch refusal."
+      ],
+      "acceptance_criteria": [
+        "Encoding then decoding returns the original bytes for any UTF-8 input.",
+        "Training the tokenizer twice on the same split gives byte-identical files; validation text never influences the merges.",
+        "Runs record the tokenizer hash and tokens per character; a mismatched tokenizer is refused.",
+        "Recipes without `model.tokenizer` behave exactly as before."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/tokenizer.py",
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_tokenizer.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_tokenizer.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding the deterministic BPE tokenizer and its recipe support, with tests.",
+      "difficulty": "medium",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/92",
+      "status": "OPEN",
+      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "depends_on": [],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_874c73d21b94ba030a267c63f3667d0e"
+    },
+    {
+      "id": "Q-081",
+      "title": "Train a tiny GPT: stacked multi-head attention blocks in pure Python",
+      "objective": "Most ideas worth testing are about transformers. Building on Q-052's single attention block, a tiny GPT family with several multi-head attention layers, positional embeddings, residual connections and a feed-forward block lets researchers test transformer ideas on a laptop with exact, checkable gradients.",
+      "work_steps": [
+        "Add model family `tiny-gpt-v1` in `src/lean_model_lab/training_gpt.py`: token and learned positional embeddings, `layers` blocks of causal multi-head attention and a feed-forward layer with residual connections, and a tied or untied output layer.",
+        "Validate `layers`, `heads`, `width` and `context` strictly, with `width` divisible by `heads`.",
+        "Count parameters exactly and record them in the ledger.",
+        "Add `tests/test_training_gpt.py`: finite-difference gradient checks for one and two layers, causal masking (a future token never changes an earlier output), and a short run whose held-out loss falls."
+      ],
+      "acceptance_criteria": [
+        "Gradients match finite differences within 1e-5 for one- and two-layer models.",
+        "A test proves no position attends to a later one.",
+        "A short run reduces held-out loss and records its exact parameter count.",
+        "Existing model families are unchanged."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_gpt.py",
+        "src/lean_model_lab/training.py",
+        "tests/test_training_gpt.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_gpt.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding the tiny GPT model family with gradient and masking tests.",
+      "difficulty": "hard",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/93",
+      "status": "OPEN",
+      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "depends_on": [
+        "Q-052"
+      ],
+      "size": "L",
+      "replaces": [],
+      "tanduna_task_id": "tsk_aaa277068362bb1aa5e1607eb13c4af6"
+    },
+    {
+      "id": "Q-082",
+      "title": "Bring your own layer or optimizer rule as a plug-in, without editing the trainer",
+      "objective": "The lab exists to test new ideas, so a researcher should be able to drop in a new layer or optimizer rule as one file, have it gradient-checked and fairly compared automatically, and share it. A small plug-in contract does this, with momentum SGD and Lion shipped as the first two optimizer plug-ins.",
+      "work_steps": [
+        "Define a plug-in contract in `src/lean_model_lab/training_plugins.py`: an optimizer plug-in declares its name, hyperparameters with ranges, state and update; a layer plug-in declares parameters, forward and backward.",
+        "Load plug-ins only from local files named in the recipe (`plugins` with path and SHA-256); never import from the network or by bare name, and record plug-in hashes in the ledger.",
+        "Add `train check-plugin FILE` that validates the contract and runs a finite-difference gradient check for layers and a quadratic-bowl convergence check for optimizers.",
+        "Ship `plugins/momentum_sgd.py` and `plugins/lion.py` as examples, with `docs/PLUGINS.md`.",
+        "Add `tests/test_training_plugins.py` covering a valid plug-in, a wrong gradient, a digest mismatch and the two shipped optimizers."
+      ],
+      "acceptance_criteria": [
+        "A recipe can use a plug-in layer or optimizer by local path and SHA-256; a mismatched hash is refused.",
+        "`train check-plugin` rejects a layer with a wrong gradient and accepts the shipped examples.",
+        "Momentum SGD and Lion train a short recipe and are recorded by hash in the ledger.",
+        "Built-in optimizers and models are unchanged."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_plugins.py",
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/cli.py",
+        "plugins/**",
+        "docs/PLUGINS.md",
+        "tests/test_training_plugins.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_plugins.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding the plug-in contract, the checker, two example optimizers and the guide.",
+      "difficulty": "hard",
+      "milestone": "M3",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/94",
+      "status": "OPEN",
+      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "depends_on": [
+        "Q-071"
+      ],
+      "size": "L",
+      "replaces": [],
+      "tanduna_task_id": "tsk_09eb8efc162ea02be23b5e0f66ffecb3"
+    },
+    {
+      "id": "Q-083",
+      "title": "Compare ideas by time-to-quality: the cost to reach a target loss",
+      "objective": "The claim researchers care about is usually \"reaches the same quality for less\", not \"lower loss after N steps\". The lab reports, for each run, the operations, tokens and wall time needed to first reach a pre-declared held-out loss, and compares two arms on that cost, counting runs that never reach it instead of dropping them.",
+      "work_steps": [
+        "Add an optional `target_loss` to the recipe budget, with evaluation at every `eval_interval`.",
+        "Record in the ledger the first evaluation reaching the target with cumulative operations, tokens and wall time, or `NOT_REACHED`.",
+        "Add `train time-to-quality A_DIR B_DIR` reporting, over matched seeds, median cost to target per arm, the ratio, and how many runs never reached it.",
+        "Add `tests/test_training_ttq.py` with runs that reach the target at known steps and runs that never do."
+      ],
+      "acceptance_criteria": [
+        "The ledger records cost-to-target or `NOT_REACHED` at evaluation resolution.",
+        "The comparison counts `NOT_REACHED` runs and never drops them.",
+        "Costs are reported in operations, tokens and wall time.",
+        "Recipes without `target_loss` behave exactly as before."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/training_ttq.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_ttq.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_ttq.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding time-to-quality measurement and comparison, with tests.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/95",
+      "status": "OPEN",
+      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "depends_on": [
+        "Q-073"
+      ],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_4fe40ab21e0d26d2188f69c319f1c4db"
+    },
+    {
+      "id": "Q-084",
+      "title": "Tune both sides of a comparison with the same budget before comparing",
+      "objective": "Most \"new beats old\" results come from tuning the new idea and not the baseline. A tuning sweep gives each arm the same number of trials over a declared learning-rate grid on validation data, picks each arm's best by a fixed rule, and only then runs the comparison, so an undertuned baseline cannot make a weak idea look strong.",
+      "work_steps": [
+        "Add `train tune RECIPE --grid 0.003,0.01,0.03 --seeds 1,2 --output DIR` that runs every grid point with the declared seeds and picks the best by median validation loss, with a fixed tie-break.",
+        "Add `train tune-pair BASE CAND ...` that tunes both arms with identical grids, seeds and budgets and writes the chosen settings plus every trial.",
+        "Record the tuning budget in the comparison output and refuse a comparison where the arms had different tuning budgets.",
+        "Add `tests/test_training_tune.py` covering selection, tie-break, unequal tuning budgets and that test splits are never used."
+      ],
+      "acceptance_criteria": [
+        "Both arms get the same grid, seeds and trial count; unequal tuning budgets are refused.",
+        "The choice rule and every trial are recorded, failures included.",
+        "Tuning never reads a sealed test split.",
+        "Selection is deterministic."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_tune.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_tune.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_tune.py -v",
+      "expected_deliverable": "Pull request adding equal-budget tuning for comparisons, with tests.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/96",
+      "status": "OPEN",
+      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "depends_on": [
+        "Q-074"
+      ],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_ef9a9e264a7fe96a978689f2b4a51d88"
+    },
+    {
+      "id": "Q-085",
+      "title": "Re-run a training evidence bundle with one command and see whether it agrees",
+      "objective": "The vision is a discovery bundle any skeptic can reproduce in one command. `train reproduce BUNDLE` re-runs every recorded training run from its sealed recipe on the skeptic's own machine and reports, run by run, whether losses and weights match, so a training claim can be checked, not just read.",
+      "work_steps": [
+        "Add `train reproduce BUNDLE [--seeds ...] --output DIR`: verify the bundle manifest, re-run each recipe and seed, and compare final weights digest and every recorded loss.",
+        "Report `AGREES` (identical digests), `AGREES_WITHIN_TOLERANCE` (losses within a tolerance stated in the bundle, digests differ, for example across Python versions) or `DISAGREES` per run, with both machines' fingerprints.",
+        "Write a Markdown report and exit 0 only when every run agrees.",
+        "Add `tests/test_training_reproduce.py` with an intact bundle, a bundle whose ledger was edited and a recipe changed after sealing."
+      ],
+      "acceptance_criteria": [
+        "An intact bundle re-runs to `AGREES` on the same machine.",
+        "An edited ledger or recipe is detected and reported per run.",
+        "Tolerances come only from the bundle and are printed.",
+        "The report names both machines and every run."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_reproduce.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_reproduce.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_reproduce.py -v",
+      "expected_deliverable": "Pull request adding one-command re-runs of training evidence bundles, with tests.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/97",
+      "status": "OPEN",
+      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "depends_on": [
+        "Q-074",
+        "Q-034"
+      ],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_f0ada35b36dee38022370ae71933c4eb"
+    },
+    {
+      "id": "Q-086",
+      "title": "Check whether an idea holds as models grow: a small scaling sweep",
+      "objective": "An idea that wins at one tiny size often vanishes at the next. A scaling sweep trains both arms at four or more model sizes with matched budgets and seeds, fits loss against compute for each arm, and shows whether the gap grows, shrinks or flips, with intervals, before anyone extrapolates.",
+      "work_steps": [
+        "Add `train scale-sweep BASE CAND --sizes hidden=16,32,64,128 --seeds 1,2,3 --output DIR`, running every size and seed for both arms with equal budgets.",
+        "Fit a power law of held-out loss against operations per arm by least squares in log space with bootstrap intervals, using only the standard library.",
+        "Report the gap at each size and its trend (`GROWS`, `SHRINKS`, `FLIPS` or `UNCLEAR`), with every run and failure listed.",
+        "Add `tests/test_training_scaling.py` with synthetic ledgers whose true trend is known."
+      ],
+      "acceptance_criteria": [
+        "Every size and seed is run for both arms with matched budgets; failures are listed.",
+        "The fit recovers a known exponent on synthetic data within a stated tolerance.",
+        "The trend label follows a documented rule and is `UNCLEAR` when intervals overlap.",
+        "The output warns that tiny-scale trends are not claims about large models."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_scaling.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_scaling.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_scaling.py -v",
+      "expected_deliverable": "Pull request adding scaling sweeps and the trend report, with tests.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/98",
+      "status": "OPEN",
+      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "depends_on": [
+        "Q-073",
+        "Q-074"
+      ],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_5a65fac7608fa869e6676e3bd59ec1a8"
+    },
+    {
+      "id": "Q-087",
+      "title": "Test low-precision ideas: simulated bfloat16 and int8 training and weight quantization",
+      "objective": "Lower precision is one of the biggest efficiency levers in training and inference. The tiny trainer can simulate bfloat16 and float16 rounding in training and int8 or int4 quantization of trained weights, and reports the quality cost against the float32 baseline on matched seeds, so precision claims are measured, not assumed.",
+      "work_steps": [
+        "Add `src/lean_model_lab/precision.py` with exact rounding emulation for bfloat16, float16, int8 and int4 (per-tensor and per-row scales), in pure Python.",
+        "Add an optional `precision` block to the recipe (`compute`, `master_weights`) applied in forward, backward and updates, recorded in the ledger.",
+        "Add `train quantize --weights W --bits 8|4 --scheme per_tensor|per_row --output Q` and report held-out loss before and after.",
+        "Add `tests/test_precision.py` (rounding against known bit patterns, round-trip error bounds, a short bfloat16 run, quantized loss reported next to float32)."
+      ],
+      "acceptance_criteria": [
+        "Rounding matches known bit patterns for each format.",
+        "Low-precision runs and quantized weights report held-out loss next to the float32 baseline for the same seed.",
+        "The emulation is labelled as simulated; no speed claim is made from it.",
+        "Recipes without `precision` behave exactly as before."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/precision.py",
+        "src/lean_model_lab/training.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_precision.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_precision.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding precision emulation and weight quantization with quality reporting.",
+      "difficulty": "hard",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/99",
+      "status": "OPEN",
+      "wave": "Wave 6 · Feb 16–Mar 1: One recipe on two engines, and efficiency ideas you can test",
+      "depends_on": [
+        "Q-072"
+      ],
+      "size": "L",
+      "replaces": [],
+      "tanduna_task_id": "tsk_83e6a3690087061665e9f4aaaa8b721b"
+    },
+    {
+      "id": "Q-088",
+      "title": "Distil a trained model into a smaller one and measure what is lost",
+      "objective": "Distillation is a standard way to get most of a large model's quality from a small one. A researcher can train a student from a saved teacher's soft predictions with a declared temperature and mixing weight, and see the student's quality and cost next to the teacher and to a student trained without distillation.",
+      "work_steps": [
+        "Add an optional `distill` block (teacher weights path and SHA-256, temperature, alpha) to the recipe.",
+        "Mix the cross-entropy on targets with the KL divergence to the teacher's softened outputs, with hand-written gradients.",
+        "Record teacher identity and the teacher's inference operations in the student's cost.",
+        "Add `tests/test_training_distill.py`: gradient check of the mixed loss, alpha 0 equals plain training, and a mismatched teacher refused."
+      ],
+      "acceptance_criteria": [
+        "The mixed loss passes a finite-difference gradient check.",
+        "With alpha 0 the run is identical to plain training.",
+        "The teacher's compute is counted in the student's total cost.",
+        "A teacher with a mismatched digest is refused."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_distill.py",
+        "src/lean_model_lab/training.py",
+        "tests/test_training_distill.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_distill.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding distillation to the trainer, with tests.",
+      "difficulty": "medium",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/100",
+      "status": "OPEN",
+      "wave": "Wave 6 · Feb 16–Mar 1: One recipe on two engines, and efficiency ideas you can test",
+      "depends_on": [
+        "Q-072"
+      ],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_a1937577506e8374f8087d68288acb3c"
+    },
+    {
+      "id": "Q-089",
+      "title": "Prune a model and count the real savings, not only the zeros",
+      "objective": "Sparsity claims often count removed weights instead of saved work. A researcher can prune a trained model by magnitude, globally or per layer, optionally fine-tune, and see held-out loss next to the operations actually saved under a declared execution model, so a pruning claim states what it really saves.",
+      "work_steps": [
+        "Add `train prune --weights W --sparsity 0.5 --scope global|per_layer --output P` and an optional `prune` schedule during training.",
+        "Count operations under two declared models: dense (no saving) and ideal sparse (zeros skipped); report both, never only the ideal.",
+        "Report held-out loss before, after pruning and after fine-tuning.",
+        "Add `tests/test_training_prune.py`: exact sparsity, masks stay zero during fine-tuning, both cost models reported."
+      ],
+      "acceptance_criteria": [
+        "The requested sparsity is met exactly and masked weights stay zero.",
+        "Both cost models are always reported side by side.",
+        "Loss before and after is reported for the same seed.",
+        "Unpruned runs are unchanged."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_prune.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_training_prune.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_prune.py -v",
+      "expected_deliverable": "Pull request adding pruning with honest cost reporting, with tests.",
+      "difficulty": "medium",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/101",
+      "status": "OPEN",
+      "wave": "Wave 6 · Feb 16–Mar 1: One recipe on two engines, and efficiency ideas you can test",
+      "depends_on": [
+        "Q-073"
+      ],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_c996370489a6fd22610e0b337925427b"
+    },
+    {
+      "id": "Q-090",
+      "title": "Speed up text generation with speculative decoding and prove the output is unchanged",
+      "objective": "Speculative decoding promises faster generation with identical output, a classic inference efficiency claim. With a small draft model and a larger target model from the trainer, a researcher measures accepted tokens per step and total operations, and a test proves greedy output is identical to the target model alone.",
+      "work_steps": [
+        "Add `train generate --weights TARGET --draft DRAFT --k 4 --prompt TEXT --length N` implementing draft-then-verify decoding for greedy and seeded sampling.",
+        "Report acceptance rate, target and draft operations, and wall time next to plain decoding of the target.",
+        "Refuse a draft whose vocabulary differs from the target.",
+        "Add `tests/test_speculative.py`: greedy output byte-identical to the target alone for several prompts, sampled output distributionally identical on a fixed seed procedure, and cost accounting that includes rejected drafts."
+      ],
+      "acceptance_criteria": [
+        "Greedy speculative output equals target-only output exactly.",
+        "Rejected draft tokens count in the cost.",
+        "Speed is reported in operations and wall time against plain decoding.",
+        "Mismatched vocabularies are refused."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/speculative.py",
+        "src/lean_model_lab/cli.py",
+        "tests/test_speculative.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_speculative.py -v",
+      "expected_deliverable": "Pull request adding speculative decoding with output-equality tests and cost accounting.",
+      "difficulty": "hard",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/102",
+      "status": "OPEN",
+      "wave": "Wave 6 · Feb 16–Mar 1: One recipe on two engines, and efficiency ideas you can test",
+      "depends_on": [
+        "Q-072"
+      ],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_fc266972e0d1061e0eff58a28b498508"
+    },
+    {
+      "id": "Q-091",
+      "title": "Test mixture-of-experts layers with honest compute accounting",
+      "objective": "Mixture-of-experts trades parameters for compute, and its claims are easy to state unfairly. A tiny top-k routed expert layer lets researchers compare it with a dense layer of equal active compute, with operations counted per routed token and load balance reported.",
+      "work_steps": [
+        "Add a layer option `moe` (experts, top_k, auxiliary balance weight) with hand-written router and expert gradients.",
+        "Count operations per token for the experts actually used plus the router.",
+        "Record per-expert load and the balance loss in the ledger.",
+        "Add `tests/test_training_moe.py`: gradient check, top-1 with one expert equals the dense layer, operation counts for known routings."
+      ],
+      "acceptance_criteria": [
+        "Gradients match finite differences.",
+        "One expert with top-1 reproduces the dense layer exactly.",
+        "Operation counts reflect active experts and the router.",
+        "Load per expert is recorded."
+      ],
+      "scope_paths": [
+        "src/lean_model_lab/training_moe.py",
+        "src/lean_model_lab/training.py",
+        "tests/test_training_moe.py"
+      ],
+      "test_command": "PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest tests/test_training_moe.py tests/test_training.py -v",
+      "expected_deliverable": "Pull request adding a mixture-of-experts layer with compute accounting, with tests.",
+      "difficulty": "hard",
+      "milestone": "M4",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/103",
+      "status": "OPEN",
+      "wave": "Wave 6 · Feb 16–Mar 1: One recipe on two engines, and efficiency ideas you can test",
+      "depends_on": [
+        "Q-073"
+      ],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_f02305fa6214fa9dc4afd0d43dc65333"
+    },
+    {
+      "id": "Q-092",
+      "title": "Publish a second community study: does RMSNorm match LayerNorm on the tiny trainer?",
+      "objective": "One study shows the workflow works; a second, on a question the literature has already answered at scale, shows whether the lab reproduces known results. A pre-registered comparison of RMSNorm and LayerNorm across ten seeds is published with full evidence, whatever the outcome.",
+      "work_steps": [
+        "Pre-register the comparison with `train preregister`: LayerNorm baseline and RMSNorm candidate on one practice dataset, held-out loss after a fixed budget, seeds 1 to 10, a non-inferiority margin and decision rule.",
+        "Run both arms with `train sweep`, compute the interval with the stats from Q-076, and check the claim with `train check-claim`.",
+        "Publish under `docs/results/rmsnorm-vs-layernorm-tiny/` with `RESULT.json`, `SUMMARY.md`, the card, summaries and bundles, and the outcome exactly as the decision rule says.",
+        "State the scope plainly and cite the published work the question comes from."
+      ],
+      "acceptance_criteria": [
+        "The card predates every run ledger.",
+        "All ten seeds of both arms are in the evidence, including failures.",
+        "The outcome follows the pre-registered rule and `tools/validate_results.py` passes.",
+        "The summary states the scope and cites the source."
+      ],
+      "scope_paths": [
+        "docs/results/rmsnorm-vs-layernorm-tiny/**"
+      ],
+      "test_command": "python3 tools/validate_results.py",
+      "expected_deliverable": "Pull request adding the published study folder with full evidence.",
+      "difficulty": "medium",
+      "milestone": "M5",
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/104",
+      "status": "OPEN",
+      "wave": "Wave 6 · Feb 16–Mar 1: One recipe on two engines, and efficiency ideas you can test",
+      "depends_on": [
+        "Q-071",
+        "Q-074",
+        "Q-075",
+        "Q-076"
+      ],
+      "size": "M",
+      "replaces": [],
+      "tanduna_task_id": "tsk_7e232860e0bc58f38878661f400982fd"
     }
   ],
   "vision_summary": "Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10x frontier leap in LLM training or inference—and shipping an auditable discovery bundle any skeptic can reproduce in one command."
