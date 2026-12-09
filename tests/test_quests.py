@@ -170,6 +170,10 @@ class QuestPlanningFieldTests(unittest.TestCase):
         malformed['quests'][-1]['replaces'] = old['id']
         self.assertTrue(self.tool.validate_quests_data(malformed), 'replaces must be a list')
 
+        numeric = copy.deepcopy(data)
+        numeric['quests'][-1]['replaces'] = 1
+        self.assertTrue(self.tool.validate_quests_data(numeric), 'a non-list replaces is reported, not raised')
+
     def test_open_quests_never_depend_on_a_superseded_quest(self) -> None:
         data = copy.deepcopy(self.base)
         old, new = data['quests'][-2], data['quests'][-1]

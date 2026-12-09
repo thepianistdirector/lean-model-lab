@@ -114,7 +114,7 @@ def _check_supersession(quests: list, errors: list[str]) -> None:
                 errors.append(f'{qid}: a SUPERSEDED quest must name its replacement in superseded_by')
             elif status[replacement] == 'SUPERSEDED':
                 errors.append(f'{qid}: superseded_by must name a quest that is not itself superseded')
-            elif qid not in (by_id[replacement].get('replaces') or []):
+            elif not isinstance(by_id[replacement].get('replaces'), list) or qid not in by_id[replacement]['replaces']:
                 errors.append(f'{qid}: its replacement {replacement} must list it in replaces')
         elif 'superseded_by' in q:
             errors.append(f'{qid}: only a SUPERSEDED quest may set superseded_by')
