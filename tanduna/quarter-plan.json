@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
   "projectSlug": "lean-model-lab",
-  "purpose": "The six-wave grouping of this quarter's quests, to apply in one step with Tanduna's re-plan when it ships. Until then the quests stay in their two published plans; no quest is duplicated.",
+  "purpose": "The six-wave grouping of this quarter's quests, to apply in one step with Tanduna's re-plan when it ships. Until then the quests stay in their three published plans; no quest is duplicated.",
   "publishedPlans": [
     "tpub_c456877a50d6a3b14288ae598309d4f5",
-    "tpub_eb4faa97b95c3d13d4cbc3793100239f"
+    "tpub_eb4faa97b95c3d13d4cbc3793100239f",
+    "tpub_8946a19b047c67f1d994033a609a88c5"
   ],
   "waves": [
     {
@@ -103,6 +104,21 @@
           "id": "Q-019",
           "taskId": "tsk_42add8ce93d57969ed647c3ce258eff2",
           "title": "Add issue and pull request templates for quests"
+        },
+        {
+          "id": "Q-044",
+          "taskId": "tsk_66ca826c5941e03595fc63a9fcacb63e",
+          "title": "Install the lab with one command"
+        },
+        {
+          "id": "Q-045",
+          "taskId": "tsk_39b4643e547b26dccf5cd22566356e4a",
+          "title": "Show a working example in every command's help"
+        },
+        {
+          "id": "Q-046",
+          "taskId": "tsk_9b3d76821909d935c12aac47963c82cf",
+          "title": "Test every supported Python version in CI"
         }
       ]
     },
@@ -140,6 +156,26 @@
           "id": "Q-025",
           "taskId": "tsk_b08df69a851f23214354cf587f576627",
           "title": "Write the \"reproduce a study\" guide and report template"
+        },
+        {
+          "id": "Q-047",
+          "taskId": "tsk_ecc449b588e82e32eaecb4078567a37f",
+          "title": "Tell a reproducer why a study cannot run on their machine"
+        },
+        {
+          "id": "Q-048",
+          "taskId": "tsk_44c50075e8f7fb7220f54bf84740e1d3",
+          "title": "Make exported studies byte-identical on every machine"
+        },
+        {
+          "id": "Q-049",
+          "taskId": "tsk_49db6fa1f234b8e71deba5a7f8291bbf",
+          "title": "Show where every number in the workbench came from"
+        },
+        {
+          "id": "Q-050",
+          "taskId": "tsk_b8147725116849a3df76f0fa03473f38",
+          "title": "Keep a checked list of outside reproductions"
         }
       ]
     },
@@ -177,6 +213,26 @@
           "id": "Q-031",
           "taskId": "tsk_b64ee7d9c5bf1491d91f523357d96b61",
           "title": "Add practice datasets with known answers"
+        },
+        {
+          "id": "Q-051",
+          "taskId": "tsk_9b9e197d50bcc333a3ef338275830a4c",
+          "title": "Count training cost in operations, not only seconds"
+        },
+        {
+          "id": "Q-052",
+          "taskId": "tsk_ecbd35c913ea573ec9e3805719eabec9",
+          "title": "Add a tiny attention model next to the MLP"
+        },
+        {
+          "id": "Q-054",
+          "taskId": "tsk_80df28dd27578152504d0731c1d747ba",
+          "title": "See what a trained tiny model writes"
+        },
+        {
+          "id": "Q-053",
+          "taskId": "tsk_cf433cc4909bcf98dc8f16d59d35466e",
+          "title": "Keep a sealed test split that tuning never sees"
         }
       ]
     },
@@ -209,6 +265,31 @@
           "id": "Q-036",
           "taskId": "tsk_e58f12dd5e6ec72cef1fee2570071ca5",
           "title": "Give refuted and negative results a permanent home"
+        },
+        {
+          "id": "Q-055",
+          "taskId": "tsk_cce19b5f8e883af9e4cb3dab6885357f",
+          "title": "Put error bars on every training comparison"
+        },
+        {
+          "id": "Q-056",
+          "taskId": "tsk_7b9701a844f93e97bf935f97748d24d9",
+          "title": "Know how many seeds a comparison needs before running it"
+        },
+        {
+          "id": "Q-057",
+          "taskId": "tsk_5a1354f4db6601d6b531a5adc4f1d88e",
+          "title": "Refuse comparisons between runs with different budgets"
+        },
+        {
+          "id": "Q-058",
+          "taskId": "tsk_ab74ac76e6d70265ff7652a9809ce85f",
+          "title": "Write a plain one-page summary of what a comparison shows"
+        },
+        {
+          "id": "Q-059",
+          "taskId": "tsk_23ba013eeea39390a39266f43559404f",
+          "title": "Log every training run in an append-only experiment ledger"
         }
       ]
     },
@@ -246,6 +327,21 @@
           "id": "Q-042",
           "taskId": "tsk_e5aaf533ee12f359fc25c6abb8284b6d",
           "title": "Check catalog sources for broken or weak links"
+        },
+        {
+          "id": "Q-060",
+          "taskId": "tsk_6e3374ddbbf74e2825c91d65aba7f05d",
+          "title": "Mirror the reference model in Apple's MLX, when it is installed"
+        },
+        {
+          "id": "Q-061",
+          "taskId": "tsk_f362f557149f4d3d26fb3b0221fdc911",
+          "title": "Define model sizes from 1 to 150 million parameters"
+        },
+        {
+          "id": "Q-062",
+          "taskId": "tsk_c25670239f0452c9180cb461baf56b25",
+          "title": "Check that a model fits in memory before training starts"
         },
         {
           "id": "Q-043",
