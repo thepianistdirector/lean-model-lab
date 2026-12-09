@@ -13,7 +13,7 @@ QUEST_ID_RE = re.compile(r'^Q-\d{3}$')
 GITHUB_ISSUE_RE = re.compile(r'^https://github\.com/thepianistdirector/lean-model-lab/issues/[1-9]\d*$')
 DIFFICULTIES = {'easy', 'medium', 'hard'}
 MILESTONES = {'M2', 'M3', 'M4', 'M5'}
-STATUSES = {'OPEN', 'DONE'}
+STATUSES = {'OPEN', 'DONE', 'SUPERSEDED'}
 REQUIRED_TOP_KEYS = {'schema_version', 'project', 'repo', 'tanduna_url', 'quests'}
 REQUIRED_QUEST_KEYS = {
     'id',
@@ -89,6 +89,39 @@ def _check_dependencies(quests: list, errors: list[str]) -> None:
         if state.get(node) is None and visit(node):
             errors.append('depends_on contains a dependency cycle')
             return
+
+
+def _check_supersession(quests: list, errors: list[str]) -> None:
+    """A SUPERSEDED quest and its replacement name each other; nothing open builds on it."""
+    status = {q.get('id'): q.get('status') for q in quests if isinstance(q.get('id'), str)}
+    by_id = {q.get('id'): q for q in quests if isinstance(q.get('id'), str)}
+    for q in quests:
+        qid = q.get('id')
+        if 'replaces' not in q:
+            continue
+        replaced = q['replaces']
+        if not isinstance(replaced, list) or not all(isinstance(r, str) for r in replaced):
+            errors.append(f'{qid}: replaces must be a list of quest ids')
+            continue
+        for r in replaced:
+            if status.get(r) != 'SUPERSEDED' or by_id[r].get('superseded_by') != qid:
+                errors.append(f'{qid}: replaces names {r}, which is not superseded by {qid}')
+    for q in quests:
+        qid = q.get('id')
+        replacement = q.get('superseded_by')
+        if q.get('status') == 'SUPERSEDED':
+            if not isinstance(replacement, str) or replacement not in status or replacement == qid:
+                errors.append(f'{qid}: a SUPERSEDED quest must name its replacement in superseded_by')
+            elif status[replacement] == 'SUPERSEDED':
+                errors.append(f'{qid}: superseded_by must name a quest that is not itself superseded')
+            elif not isinstance(by_id[replacement].get('replaces'), list) or qid not in by_id[replacement]['replaces']:
+                errors.append(f'{qid}: its replacement {replacement} must list it in replaces')
+        elif 'superseded_by' in q:
+            errors.append(f'{qid}: only a SUPERSEDED quest may set superseded_by')
+        if q.get('status') == 'OPEN' and isinstance(q.get('depends_on'), list):
+            for dep in q['depends_on']:
+                if isinstance(dep, str) and status.get(dep) == 'SUPERSEDED':
+                    errors.append(f'{qid}: depends_on names superseded quest {dep}; use its replacement')
 
 
 def _is_safe_rel_path(value: Any) -> bool:
@@ -189,6 +222,7 @@ def validate_quests_data(data: Any) -> list[str]:
         _check_planning_fields(label, q, errors)
 
     _check_dependencies(quests, errors)
+    _check_supersession(quests, errors)
     return errors
 
 

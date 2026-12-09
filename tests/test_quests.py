@@ -119,6 +119,73 @@ class QuestPlanningFieldTests(unittest.TestCase):
         self.assertTrue(self._with(work_steps=['ok', '']))
         self.assertTrue(self._with(wave=''))
 
+    def test_superseded_quests_name_an_open_replacement(self) -> None:
+        data = copy.deepcopy(self.base)
+        old, new = data['quests'][-2], data['quests'][-1]
+        old['status'] = 'SUPERSEDED'
+        old['superseded_by'] = new['id']
+        new['status'] = 'OPEN'
+        new['replaces'] = [old['id']]
+        for q in data['quests']:
+            q['depends_on'] = [d for d in q.get('depends_on', []) if d != old['id']]
+        self.assertEqual(self.tool.validate_quests_data(data), [])
+
+        missing = copy.deepcopy(data)
+        del missing['quests'][-2]['superseded_by']
+        self.assertTrue(self.tool.validate_quests_data(missing))
+
+        unknown = copy.deepcopy(data)
+        unknown['quests'][-2]['superseded_by'] = 'Q-999'
+        self.assertTrue(self.tool.validate_quests_data(unknown))
+
+        chained = copy.deepcopy(data)
+        chained['quests'][-1]['status'] = 'SUPERSEDED'
+        chained['quests'][-1]['superseded_by'] = chained['quests'][-2]['id']
+        self.assertTrue(self.tool.validate_quests_data(chained))
+
+        stray = copy.deepcopy(data)
+        stray['quests'][-1]['superseded_by'] = stray['quests'][0]['id']
+        self.assertTrue(self.tool.validate_quests_data(stray), 'only a superseded quest may name a replacement')
+
+    def test_replaces_and_superseded_by_must_agree(self) -> None:
+        data = copy.deepcopy(self.base)
+        old, new = data['quests'][-2], data['quests'][-1]
+        old['status'] = 'SUPERSEDED'
+        old['superseded_by'] = new['id']
+        new['status'] = 'OPEN'
+        new['replaces'] = [old['id']]
+        for q in data['quests']:
+            q['depends_on'] = [d for d in q.get('depends_on', []) if d != old['id']]
+        self.assertEqual(self.tool.validate_quests_data(data), [])
+
+        forgotten = copy.deepcopy(data)
+        forgotten['quests'][-1]['replaces'] = []
+        self.assertTrue(self.tool.validate_quests_data(forgotten), 'a superseded quest missing from replaces')
+
+        unclaimed = copy.deepcopy(data)
+        unclaimed['quests'][-1]['replaces'] = [old['id'], unclaimed['quests'][0]['id']]
+        self.assertTrue(self.tool.validate_quests_data(unclaimed), 'replaces names a quest that was not superseded by it')
+
+        malformed = copy.deepcopy(data)
+        malformed['quests'][-1]['replaces'] = old['id']
+        self.assertTrue(self.tool.validate_quests_data(malformed), 'replaces must be a list')
+
+        numeric = copy.deepcopy(data)
+        numeric['quests'][-1]['replaces'] = 1
+        self.assertTrue(self.tool.validate_quests_data(numeric), 'a non-list replaces is reported, not raised')
+
+    def test_open_quests_never_depend_on_a_superseded_quest(self) -> None:
+        data = copy.deepcopy(self.base)
+        old, new = data['quests'][-2], data['quests'][-1]
+        old['status'] = 'SUPERSEDED'
+        old['superseded_by'] = new['id']
+        for q in data['quests']:
+            q['depends_on'] = [d for d in q.get('depends_on', []) if d != old['id']]
+        first = next(q for q in data['quests'] if q['status'] == 'OPEN' and q is not new)
+        first['depends_on'] = [old['id']]
+        errors = self.tool.validate_quests_data(data)
+        self.assertTrue(any('superseded' in e for e in errors), errors)
+
     def test_quest_count_upper_bound(self) -> None:
         data = copy.deepcopy(self.base)
         data['quests'] = data['quests'] * 10
