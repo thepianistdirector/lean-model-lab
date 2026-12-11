@@ -268,7 +268,7 @@ def _finite(value: Any) -> bool:
     return type(value) is float and math.isfinite(value)
 
 
-def run_training(recipe: dict) -> dict:
+def run_training(recipe: dict, *, paired: bool = False) -> dict:
     """Train the recipe's model and return the complete run ledger.
 
     Statuses: COMPLETED (every step ran and the final held-out loss beat the
@@ -290,6 +290,11 @@ def run_training(recipe: dict) -> dict:
     validation_examples = _examples(validation_text, index, model['context'])
     rng = random.Random(recipe['seed'])
     params = _init_params(rng, shape)
+    # Independent sampling keeps batches fixed even if the parameter count changes.
+    # The original single-run RNG sequence and ledger stay unchanged.
+    if paired:
+        rng = random.Random(f"paired-v1:{recipe['seed']}")
+    batches = []
     grads: dict[str, list[float]] = {}
     optimizer = _Optimizer(recipe['optimizer'], params)
     deadline = started + int(budget['max_wall_seconds'] * 1_000_000_000)
@@ -304,6 +309,8 @@ def run_training(recipe: dict) -> dict:
         finite = _finite(loss)
         evaluations.append({'step': step, 'validation_loss': loss if finite else None, 'finite': finite,
                             'examples': len(validation_examples), 'eval_ns': _now_ns() - begin})
+        if paired:
+            evaluations[-1]['elapsed_ns'] = _now_ns() - started
         return loss if finite else None
 
     status: str | None = None
@@ -320,7 +327,12 @@ def run_training(recipe: dict) -> dict:
             reason = f"wall budget of {budget['max_wall_seconds']} s reached after {completed} steps"
             break
         begin = _now_ns()
-        batch = [train_examples[rng.randrange(len(train_examples))] for _ in range(budget['batch_size'])]
+        if paired:
+            indices = [rng.randrange(len(train_examples)) for _ in range(budget['batch_size'])]
+            batches.append(indices)
+            batch = [train_examples[i] for i in indices]
+        else:
+            batch = [train_examples[rng.randrange(len(train_examples))] for _ in range(budget['batch_size'])]
         loss = _train_step(params, grads, batch, shape)
         finite = _finite(loss)
         if finite:
@@ -352,6 +364,7 @@ def run_training(recipe: dict) -> dict:
     recipe_digest = digest(recipe)
     train_ns = sum(s['train_ns'] for s in steps)
     eval_ns = sum(e['eval_ns'] for e in evaluations)
+    extra = {'batch_digest': digest(batches), 'sampler': 'paired-v1'} if paired else {}
     total_ns = _now_ns() - started
     return {
         'schema_version': 1,
@@ -379,6 +392,7 @@ def run_training(recipe: dict) -> dict:
             'eval_ns': eval_ns,
             'total_ns': total_ns,
         },
+        **extra,
         'curve_digest': curve_digest,
         'weights_digest': weights_digest,
     }
