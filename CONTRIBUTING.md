@@ -1,14 +1,11 @@
 # Contributing to Lean Model Lab
 
-Thank you for contributing to **Lean Model Lab**! Our 12-month goal is to make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10× frontier leap in LLM training or inference—without hype, hidden costs, or benchmark gaming.
+Try the [CPU comparison](docs/CPU-EXAMPLE.md) first. A useful contribution can be a test that catches a misleading win.
 
-## Where to Start
-
-1. Read [README.md](README.md), [ROADMAP.md](ROADMAP.md), [AGENTS.md](AGENTS.md), and [PROGRESS.md](PROGRESS.md).
-2. Review [ARCHITECTURE.md](ARCHITECTURE.md) and [EXPERIMENTS.md](EXPERIMENTS.md) if your change touches contracts, evaluators, runners, or training loops.
-3. Choose a bounded task:
-   - **GitHub (active today):** Pick an open issue labeled `quest` or `good first issue`, or browse the [canonical task ledger](TASKS.md).
-   - **Tanduna:** Follow project coordination on [Tanduna](https://tanduna.com/projects/lean-model-lab) and browse the in-repo quest catalog in [tanduna/quests.json](tanduna/quests.json) (`python3 tools/validate_quests.py`). Pick quests with `"status": "OPEN"`. The open quests are also published tasks on the Tanduna project page, bound to this repository.
+1. Read [AGENTS.md](AGENTS.md) and [progress](PROGRESS.md). Pick an OPEN record in [quests.json](tanduna/quests.json). Start with its `first_test`, check `depends_on` and respect `excludes`, `scope_paths` and `max_changed_lines`. Its test command is a delivery check and may name files the quest creates.
+2. Check the [live project](https://tanduna.com/projects/lean-model-lab), issue, current revision and existing PRs. For Tanduna credit, claim the ready quest with your linked account and follow its branch or Quest link rule. Stop on a claim or scope conflict. Keep replacements closed.
+3. Record the failing case on the latest main. Keep development fixtures small, synthetic or openly licensed. Leave sealed sets, frozen evaluations and historical results untouched.
+4. Run the quest command from the repository root after creating `.cache/tmp`. Include exact inputs, failures, limits and test output in a draft targeting main. Recheck the diff, current CI and independent Opus 5.5 and Gemini 4 Neon approvals on that revision before merge. Verify acceptance on merged main before recording completion.
 
 ## Workflow & Pull Requests
 
@@ -32,12 +29,7 @@ Thank you for contributing to **Lean Model Lab**! Our 12-month goal is to make a
 - **No unauthorized spend or data:** No private prompts, unauthorized model weights, arbitrary untrusted code execution, or unapproved cloud/GPU spend.
 - **Fresh output paths:** Preserve frozen study directories; use a fresh output directory for any corrective run.
 
-## High-Value Contribution Areas (Laddering to Q1–Q4 Roadmap)
-
-- **Q1 — Frictionless external reproduction:** `doctor` preflight CLI, <15s fresh-clone quickstart smoke, `study diff`, controlled measurement of workspace resource-monitor overhead (`src/lean_model_lab/resources.py`), and accessible offline workbench improvements.
-- **Q2 — Local-first model-training lab:** Seeded pure-Python reference trainer scaling to single-GPU PyTorch/MLX models, paired architecture and optimizer ablation harnesses (attention/state-space mechanisms, norms, optimizers, schedules), and anti-gaming training evaluator falsifiers.
-- **Q3 — Multi-backend inference & serving foundry:** `BackendAdapter` protocol decoupling `runner` from `llama_adapter.py`, optional PyTorch/MLX/vLLM adapters, quantization/speculation studies, and sensor-measured energy accounting.
-- **Q4 — Autonomous falsification & community discoveries:** Expanding the source-backed catalog to 50+ techniques, automated ablation/falsifier generation, and independent external reproductions of frozen studies.
+For upcoming demos and their rejection criteria see the [roadmap](ROADMAP.md).
 
 ## Reporting Runtime Problems & Security
 

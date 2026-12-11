@@ -1,38 +1,28 @@
 {
-  "vision": "One person with a laptop or a single gaming graphics card can find, prove or refute a big leap in how language models are trained or run, and anyone else can check that result in minutes. Efficiency claims no longer depend on who owns the biggest cluster or makes the loudest announcement: every claim ships as a sealed package that re-runs with one command, failed attempts stay on the public record next to the successes, and a result is trusted because it held up on many different machines, not because of who published it. Models trained and served with recipes proven in the lab run on ordinary laptops at a quality that today needs a data centre.",
+  "vision": "Give one researcher with a laptop the tools to challenge a 10× efficiency claim. A second person should be able to find the losing cases, check the costs and repeat the test.",
   "horizons": [
     {
       "label": "5 years",
-      "summary": "Making capable language models cheaper and better is no longer something only big labs can do or judge. The lab's public record is where the field checks what really works. At least one major efficiency method found or confirmed by independent contributors is in everyday use. Models trained with lab-proven recipes run on ordinary laptops at a quality that today needs a data centre. A claim of a ten-fold leap comes with a package anyone can re-run, or it is not taken seriously.",
+      "summary": "Trace a method from its first failed trial to adoption in an open tool.",
       "goals": [
-        "The lab's public record of re-runnable studies, confirmed and refuted, is where the field checks an efficiency claim before believing it.",
-        "At least one major efficiency method found or confirmed by independent contributors is in everyday use in open-source model tools.",
-        "Recipes proven in the lab let a model trained on one consumer graphics card match the held-out quality of models several times its size today.",
-        "Any claim of a ten-fold leap comes with a one-command package; a claim without one is not taken seriously.",
-        "People in more than 50 countries run the lab on their own hardware, and their combined runs settle disputes about what really works."
+        "Target one downstream adoption with reproducible evidence and a documented limit.",
+        "Track participation across 50 countries and audit disputed results on ordinary hardware."
       ]
     },
     {
       "label": "3 years",
-      "summary": "Lean Model Lab becomes the open proving ground where efficiency claims about language models get tested before people believe them. Hundreds of studies, both confirmed and refuted, sit in a public record, and each one can be re-run with a single command. Many people run the same recipe on their own machines and compare, so a result is trusted because it held up on very different hardware, not because of who published it. A researcher with a laptop and one graphics card can find, prove and publish a two- to ten-fold efficiency gain that holds across engines, and papers cite lab packages as their evidence.",
+      "summary": "Compare hundreds of rerunnable studies across hardware families, including contradictory results.",
       "goals": [
-        "Hundreds of studies sit in the public record, each re-runnable with one command and re-checked on at least three different machines.",
-        "The same recipe runs on laptop processors, Apple chips and NVIDIA or AMD cards across several engines, with matching results checked automatically.",
-        "Researchers train and compare models of up to one billion parameters on one consumer graphics card, judged by time to reach a quality target.",
-        "A researcher with a laptop and one graphics card finds and publishes a two- to ten-fold efficiency gain that holds across engines.",
-        "Papers and blog posts cite lab packages as their evidence."
+        "Index failed and confirmed studies under the same evidence rules.",
+        "Recheck a proposed 2× to 10× change on two engines and explain disagreements."
       ]
     },
     {
       "label": "12 months",
-      "summary": "By November 2027 you can point the lab at a question and get a bounded, honest answer on your own machine. It checks more than 50 catalogued techniques and their known conflicts, drafts the tests that could prove the idea wrong, runs a confirmation, and exports a sealed package anyone can re-run. Training and serving experiments run on a laptop or one graphics card, with energy measured, and at least ten community studies have been re-checked by people outside the project.",
+      "summary": "An outsider can replay a bounded study and tell where an idea costs more than it saves.",
       "goals": [
-        "Go from download to a first result in ten minutes, following a tutorial that CI keeps working.",
-        "Re-check any published study with one command, offline.",
-        "Train models of 1 to 150 million parameters on one graphics card and compare architectures and optimizers by time to quality.",
-        "Compare ways of serving models across several engines with worst-case response times, memory use and measured energy.",
-        "More than 50 catalogued techniques, and at least ten community studies re-checked outside the project.",
-        "A public 1.0 release once the owner approves it."
+        "Require recipe hashes, per-seed quality, uncertainty and full cost for each comparison.",
+        "Track ten independent reproductions and keep null results discoverable."
       ]
     }
   ],
@@ -40,49 +30,45 @@
     {
       "label": "Q1 · Dec 2026–Feb 2027",
       "status": "now",
-      "theme": "Open the doors: easy first runs, studies anyone can re-check, audited training",
-      "summary": "By the end, you can go from download to a first result in ten minutes, re-check any published study with one command, and run a training comparison across many seeds that is pre-registered and audited for cherry-picking. Today none of that is possible without reading the code.",
+      "theme": "Reproduce a small failure",
+      "summary": "Run a CPU comparison in ten minutes, then catch a missing seed in a shared report.",
       "goals": [
-        "A ten-minute tutorial that CI runs on every change.",
-        "A `reproduce` command that re-checks any study offline and catches tampering.",
-        "Many-seed training runs with sealed pre-registration and a cherry-picking check.",
-        "The same training recipe on plain Python and PyTorch, with matching results checked automatically.",
-        "The first pre-registered community study published, whatever the outcome."
+        "Time a fresh clone walkthrough and target a model-free smoke check under 15 seconds.",
+        "Replay one synthetic bundle offline. Reject altered costs, missing runs and mismatched work.",
+        "Prepare two ten-seed studies with prior rules and retain every failure."
       ]
     },
     {
       "label": "Q2 · Mar–May 2027",
       "status": "next",
-      "theme": "From laptop toy to one graphics card",
-      "summary": "By the end, you can take an idea proven on the tiny laptop trainer and run the same recipe on one graphics card with models of 1 to 150 million parameters, using PyTorch or Apple's MLX, and compare architectures and optimizers by time-to-quality. Today you can only train a toy model in plain Python.",
+      "theme": "Find where the idea stops working",
+      "summary": "Move the same question from Python to one optional device and locate the first size where it loses or no longer fits.",
       "goals": [
-        "Train models of 1 to 150 million parameters with PyTorch or MLX on one graphics card.",
-        "Compare architectures and optimizers by time to reach a quality target, across many seeds.",
-        "Export every training study as a sealed package that re-runs with one command.",
-        "First outside reproductions of training studies."
+        "Check PyTorch and MLX against reference vectors before comparing costs. Record skips explicitly.",
+        "Plan 1M to 150M parameters, refuse unsafe sizes and compare at least three feasible sizes at equal tuning budgets.",
+        "Report time to a fixed loss, peak memory, operation estimates and failed attempts per arm."
       ]
     },
     {
       "label": "Q3 · Jun–Aug 2027",
       "status": "later",
-      "theme": "Fair serving comparisons across engines, with energy measured",
-      "summary": "By the end, you can compare ways of running models (compression, speculative decoding, memory-saving caches) across several engines through one common interface, with true worst-case response times, memory use and measured energy. Today only one engine is supported and energy is not measured.",
+      "theme": "Test portability under load",
+      "summary": "Check whether the same serving change survives a second engine and a strict output budget.",
       "goals": [
-        "One common interface across llama.cpp, PyTorch, MLX and vLLM.",
-        "Compression, speculative decoding and memory-saving caches compared at matched quality.",
-        "Worst-case response time, memory use and sensor-measured energy in every report."
+        "Repeat one registered workload on two engines with identical requests, tokenizer and output policy.",
+        "Reject a shortened output. Include startup, retries and evaluation. Report sensor boundaries or UNAVAILABLE.",
+        "Publish only after approval and include the worst latency and quality regression."
       ]
     },
     {
       "label": "Q4 · Sep–Nov 2027",
       "status": "later",
-      "theme": "Point the lab at a question and get an honest answer",
-      "summary": "By the end, you can point the lab at a question. It checks more than 50 catalogued techniques and their known conflicts, drafts the tests that could prove the idea wrong, runs a bounded confirmation on your machine, and exports a self-contained discovery package. At least ten community studies will have been re-checked by people outside the project, and a public 1.0 release will be available once the owner approves it.",
+      "theme": "Let outsiders challenge the result",
+      "summary": "Give an independent lab a one-command replay and a reason to doubt the strongest claim.",
       "goals": [
-        "More than 50 catalogued techniques with their known conflicts.",
-        "The lab drafts the tests that could refute an idea and runs a bounded confirmation on your machine.",
-        "Self-contained discovery packages anyone can re-run.",
-        "At least ten community studies re-checked outside the project, and a public 1.0 release after owner approval."
+        "Cover 50+ techniques and propose a falsifier for each selected mechanism. Require human review before execution.",
+        "Target ten external reproductions. Count disagreements, failed attempts and distinct reviewers separately.",
+        "Attempt one independent confirmation or refutation of a proposed 10× gain. Require external evidence and owner sign-off for release."
       ]
     }
   ]

@@ -14,7 +14,7 @@ def render_long_term(long_term: dict | None) -> list[str]:
     if not isinstance(long_term, dict):
         return []
     out = ['## Long-term roadmap\n', 'Generated from [tanduna/roadmap.json](tanduna/roadmap.json), '
-           'the same long-term roadmap shown on the Tanduna project page.\n\n', long_term['vision'] + '\n\n']
+           'the proposed public targets. Check live publication separately.\n\n', long_term['vision'] + '\n\n']
     for part in long_term['horizons']:
         out += [f"### In {part['label']}\n", part['summary'] + '\n\n']
         out += [f"- {goal}\n" for goal in part['goals']] + ['\n']
@@ -101,7 +101,7 @@ def render(plan: dict) -> dict[str, str]:
         road += [f"\n## Wave {w['id']}: {w['name']}\n",f"- Horizon: {w['targetRelease']}.\n",f"- Outcome: {w['outcome']}\n",f"- Entry dependencies: {', '.join(w['entryDependencies']) or 'none'}.\n",f"- Exit evidence: {w['exitEvidence']}\n",f"- Assigned tasks ({len(w['taskIds'])}): {', '.join(w['taskIds'])}.\n"]
         for k in w['taskIds']:
             t=by_id[k];road.append(f"  - {k}: {t['title']} — {t['status']} / {t['evidenceLevel']}.\n")
-    road += ['\n## Publication and access\n',f"Native publication status: **{plan['publication']['status']}**. {plan['publication']['accessInstructions']}\n"+(f"\nCurrent project page: {plan['publication']['projectPageState']}\n" if plan['publication'].get('projectPageState') else ''),'\nRequired destinations: [public roadmap](https://tanduna.com/projects/lean-model-lab/roadmap), [native tasks](https://tanduna.com/p/lean-model-lab/tasks). A prepared export or DISCUSSION proposal is not published or accepted work.\n']
+    road += ['\n## Publication and access\n',f"Native publication status: **{plan['publication']['status']}**. {plan['publication']['accessInstructions']}\n"+(f"\nCurrent project page: {plan['publication']['projectPageState']}\n" if plan['publication'].get('projectPageState') else ''),'\nRequired destinations: [project and quests](https://tanduna.com/projects/lean-model-lab). A prepared export or DISCUSSION proposal is not published or accepted work.\n']
     export={'schemaVersion':1,'kind':'publication-ready canonical export; not a submitted native payload','project':plan['project'],'publication':plan['publication'],'objective':plan['objective'],'counts':{'tasks':len(tasks),'waves':len(waves),'dependencyEdges':sum(len(t['dependsOn']) for t in tasks),'releaseHorizons':counts},'waves':waves,'tasks':tasks,'sourceMappings':plan['sourceMappings'],'workflow':{'identity':'Resolve existing records and reconcile returned IDs before retries. Canonical keys are not native task IDs.','creation':'Create authorized native tasks with full outcome/acceptance/source/evidence fields using supported tools; save returned platformId into the canonical ledger.','draft':'Resolve every task/dependency key to returned native IDs before constructing task_plans.save_draft arguments from current documented schema.','submission':'Explicit agreement, passing review and approved exact poll option remain required; DISCUSSION is not acceptance.','verification':'Read public waves, counts, ordering, prerequisites, status and actual versioned access instructions; reconcile partial failures idempotently.'}}
     return {'TASKS.md':'\n'.join(task_lines),'ROADMAP.md':'\n'.join(road),'plan/tanduna-export.json':json.dumps(export,indent=2,ensure_ascii=False)+'\n'}
 

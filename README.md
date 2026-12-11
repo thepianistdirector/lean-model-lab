@@ -1,133 +1,91 @@
 # Lean Model Lab
 
-![An open laptop and one modest graphics card on a desk, with a small lab of model blocks and test chambers rising from the screen](docs/assets/tanduna/cover.jpg)
+**Would a cheaper training rule still look good if it had to do the same work?** If you work independently, start on a laptop. Train a tiny character predictor on synthetic sentences, change one optimizer and check what the cheaper rule costs in prediction errors.
 
-Lean Model Lab lets one person with an ordinary laptop, or a single gaming graphics card, test ideas for making AI language models cheaper, faster or smarter, and find out honestly whether those ideas work.
+[Work through the comparison](docs/CPU-EXAMPLE.md) · [Find a quest](https://tanduna.com/projects/lean-model-lab) · [Check the evidence](PROGRESS.md)
 
-Big claims about AI efficiency usually come from labs with huge budgets, and outsiders can rarely check them. Here, every experiment is compared fairly against a baseline, every cost is counted, failed attempts are kept, and every result is exported with its full evidence. A one-command re-check that anyone can run is planned for January. Free and open source (AGPL-3.0), and everything runs on your own machine.
+## Try it on a CPU
 
-## Where the project stands
-
-### What works today
-
-- A machine check that tells you in seconds whether your computer is ready.
-- A catalog of 40 known efficiency techniques, each with its published sources and the known ways they conflict with each other.
-- A way to write down an experiment plan and seal it, so it cannot be quietly changed after you see the results.
-- Fair comparisons of a small open model running on your own processor, with every cost counted and an offline report you open in a browser.
-- Crash-safe runs: an interrupted experiment can be recovered without losing or inventing data.
-- A tiny language-model trainer written in plain Python, for trying training ideas in seconds on a laptop.
-
-### What does not exist yet
-
-- Training on a graphics card, and running models on engines other than the one supported today.
-- Measured energy use.
-- A one-command check of someone else's published study.
-- Many-seed training comparisons with automatic checks for cherry-picking.
-- Any independently confirmed breakthrough. That is the point of the project, and the roadmap below is how we get there.
-- A public release package. The current version is a release candidate.
-
-### Technical detail
-
-- **Available today (`1.0.0` local candidate `v1.0.0-rc.1`; no public release yet):**
-  - **Model-free research control plane:** Source-backed catalog of inference and training techniques, research proposal validation/freezing/verification, composition interaction analysis, immutable recipes (`v1`–`v3`), strict independent anti-gaming evaluation, and an offline accessible HTML workbench.
-  - **Real CPU inference & serving workflow:** Pinned `llama.cpp` profiles (`Qwen2.5-0.5B` and `Qwen2.5-14B-Instruct`), durable crash/recovery journaling, full-wall cost accounting, and redacted evidence exports.
-  - **On `main` since the `v1.0.0-rc.1` tag (not in the tagged candidate) — environment preflight and reference trainer:** `lean-model-lab doctor` checks Python, workspace, the frozen workload, disk/memory visibility and optional backends without loading models; `lean-model-lab train` runs a deterministic pure-Python tiny-LM training contract and reference trainer (first rung of the M3 training ladder; a CPU reference for mechanism tests, not an LLM quality claim).
-  - **Three completed bounded local research studies** (quality-constrained prefix-cache serving, negative candidate dependency-slicing & empirical routing controller, and systems prefix-reuse vs omission) plus separate three-cell reproduction receipts — see [Findings Overview](docs/release/FINDINGS-OVERVIEW.md), [PROGRESS.md](PROGRESS.md), and [STATUS.md](STATUS.md).
-- **Explicitly out of scope at this stage:** Paid cloud/GPU spend, distributed multi-node clusters or training frontier-scale LLMs right now, and multi-user SaaS dashboards (100% local-first and offline-reproducible).
-
-## Roadmap
-
-The same roadmap, with the milestone detail, is in [ROADMAP.md](ROADMAP.md); every quest for the next three months is published on [Tanduna](https://tanduna.com/projects/lean-model-lab) and listed in [tanduna/quests.json](tanduna/quests.json).
-
-### Next 3 months (December 2026 to February 2027)
-
-**Month 1, December: open the doors.** The first wave, *The everyday tools contributors asked for first* (Dec 8 to 21), brings a faster resource monitor that no longer skews timings, paired training comparisons on equal seeds and budgets, audits that reject gamed training results, measured energy (or a plain `UNAVAILABLE`), more catalog entries, and one engine interface that runs inference on llama.cpp or, when installed, PyTorch. The second wave, *A newcomer is running in five minutes* (Dec 22 to Jan 4), makes the first visit painless: a one-command install checked on every supported Python from 3.12 to 3.14, a tested ten-minute tutorial with a glossary in plain words, errors and help screens that say what to do next, and a catalog that is easy to browse and safe to add to. When it is done, a stranger can go from download to a first result without asking anyone.
-
-**Month 2, January: make results checkable.** *Anyone can re-check a published study* (Jan 5 to 18) adds a small demonstration study, a one-command offline `reproduce` that detects tampering, side-by-side study comparison with a reproduction report you can post, a check that tells a reproducer what their machine is missing, exports that are byte-identical on every machine, a view of where every number came from, and a guide and checked public list for outside reproductions. *The tiny trainer becomes a real lab bench* (Jan 19 to Feb 1) adds the standard training settings (learning-rate schedules, normalization, gradient clipping that fails loudly), exact resume after interruption, practice datasets with known answers, a readable report for every run, a sealed test split that tuning never sees, training on your own text and on subword tokens, a tiny GPT next to the MLP, and plug-in layers and optimizer rules.
-
-**Month 3, February: make claims honest and portable.** *Training claims get audited* (Feb 2 to 15) adds comparisons only on equal budgets counted in operations as well as seconds, many-seed runs kept in a tamper-evident log, success decided before running with cherry-picked claims rejected and negative results kept, honest error bars and plain summaries, sealed evidence bundles that re-run with one command, time-to-quality comparisons, equal tuning for both sides, and a small scaling sweep. *One recipe, two engines, and efficiency ideas to test* (Feb 16 to Mar 1) trains the same recipe on PyTorch with results that match the reference trainer, adds an MLX parity check for Macs and a graphics-card run planner, opens tests of low precision, distillation, pruning, speculative decoding and mixture-of-experts with honest accounting, and publishes the first two pre-registered community studies (SGD versus AdamW, and RMSNorm versus LayerNorm), whatever the outcome.
-
-### Where this is going
-
-One person with a laptop or a single gaming graphics card can find, prove or refute a big leap in how language models are trained or run, and anyone else can check that result in minutes. Efficiency claims no longer depend on who owns the biggest cluster or makes the loudest announcement: every claim ships as a sealed package that re-runs with one command, failed attempts stay on the public record next to the successes, and a result is trusted because it held up on many different machines, not because of who published it. Models trained and served with recipes proven in the lab run on ordinary laptops at a quality that today needs a data centre.
-
-### The next 12 months
-
-By November 2027 you can point the lab at a question and get a bounded, honest answer on your own machine. It checks more than 50 catalogued techniques and their known conflicts, drafts the tests that could prove the idea wrong, runs a confirmation, and exports a sealed package anyone can re-run. Training and serving experiments run on a laptop or one graphics card, with energy measured, and at least ten community studies have been re-checked by people outside the project.
-
-**Q1 · Dec 2026–Feb 2027 (now): Open the doors: easy first runs, studies anyone can re-check, audited training.** By the end, you can go from download to a first result in ten minutes, re-check any published study with one command, and run a training comparison across many seeds that is pre-registered and audited for cherry-picking. Today none of that is possible without reading the code.
-
-**Q2 · Mar–May 2027 (next): From laptop toy to one graphics card.** By the end, you can take an idea proven on the tiny laptop trainer and run the same recipe on one graphics card with models of 1 to 150 million parameters, using PyTorch or Apple's MLX, and compare architectures and optimizers by time-to-quality. Today you can only train a toy model in plain Python.
-
-**Q3 · Jun–Aug 2027 (later): Fair serving comparisons across engines, with energy measured.** By the end, you can compare ways of running models (compression, speculative decoding, memory-saving caches) across several engines through one common interface, with true worst-case response times, memory use and measured energy. Today only one engine is supported and energy is not measured.
-
-**Q4 · Sep–Nov 2027 (later): Point the lab at a question and get an honest answer.** By the end, you can point the lab at a question. It checks more than 50 catalogued techniques and their known conflicts, drafts the tests that could prove the idea wrong, runs a bounded confirmation on your machine, and exports a self-contained discovery package. At least ten community studies will have been re-checked by people outside the project, and a public 1.0 release will be available once the owner approves it.
-
-### In 3 years
-
-Lean Model Lab becomes the open proving ground where efficiency claims about language models get tested before people believe them. Hundreds of studies, both confirmed and refuted, sit in a public record, and each one can be re-run with a single command. Many people run the same recipe on their own machines and compare, so a result is trusted because it held up on very different hardware, not because of who published it. A researcher with a laptop and one graphics card can find, prove and publish a two- to ten-fold efficiency gain that holds across engines, and papers cite lab packages as their evidence.
-
-### In 5 years
-
-Making capable language models cheaper and better is no longer something only big labs can do or judge. The lab's public record is where the field checks what really works. At least one major efficiency method found or confirmed by independent contributors is in everyday use. Models trained with lab-proven recipes run on ordinary laptops at a quality that today needs a data centre. A claim of a ten-fold leap comes with a package anyone can re-run, or it is not taken seriously.
-
-## Quick Start
-
-The quick start targets the `main` branch (`doctor` and `train` are not in the `v1.0.0-rc.1` tag). Requires Python 3.12+ (core package uses only the Python standard library; no third-party packages required).
+Use Python 3.12+ and a POSIX shell on `main`. The commands after checkout use only the standard library, offline. The older release candidate lacks these training commands.
 
 ```sh
-# 0. Check your environment and checkout (model-free, no network)
-PYTHONPATH=src python3 -m lean_model_lab doctor
+git clone https://github.com/thepianistdirector/lean-model-lab.git
+cd lean-model-lab
+export PYTHONPATH=src
+python3 -m lean_model_lab doctor
+run=$(mktemp -d)
+python3 -m lean_model_lab train create-recipe --output "$run/base.json"
+python3 -m lean_model_lab train run --recipe "$run/base.json" --output "$run/base-run.json"
+```
 
-# 1. Inspect the source-backed technique catalog and registered mechanisms
-PYTHONPATH=src python3 -m lean_model_lab research catalog
-PYTHONPATH=src python3 -m lean_model_lab research mechanisms
+Look for `COMPLETED` and compare the initial and final validation loss. Lower means the model assigned more probability to unseen next characters. Check the ledger for **120 updates × 8 targets = 960 training targets** and five evaluations including step zero. Save the directory. A rerun needs a fresh path.
 
-# 2. Validate the frozen 128-request synthetic workload contract (model-free)
-PYTHONPATH=src python3 -m lean_model_lab trace validate workloads/synthetic-key-copy-v1.json
+**First contribution** · Try [Q-031](https://github.com/thepianistdirector/lean-model-lab/issues/40). Write a failing test for a seeded copy task that leaks examples between splits. Check the [live claim](https://tanduna.com/projects/lean-model-lab/quests/tsk_b64ee7d9c5bf1491d91f523357d96b61) and [contribution rules](CONTRIBUTING.md) first.
 
-# 3. Validate the canonical plan, immutable lineage hashes, and projections
+## What can I conclude?
+
+One run checks the plumbing. It cannot establish a speedup, uncertainty across seeds or a memory advantage. The trainer logs elapsed time and losses. Its single-run ledger has no peak memory or energy measurement. Keep the failures. The [worked example](docs/CPU-EXAMPLE.md) shows how to reject a misleading comparison.
+
+- Browse 40 techniques and their sources with `python3 -m lean_model_lab research catalog`. Check [registered mechanisms](docs/RUNBOOK-V1.md) before assuming execution support.
+- Inspect [three bounded CPU investigations](docs/release/FINDINGS-OVERVIEW.md), including a negative context-slicing result. Inference requires separately prepared weights and a pinned llama.cpp build. [Package instructions](docs/FIRST-RUN-V1.md) apply to the local candidate.
+- GPU training, automatic claim audits and one-command independent study replay are targets. Public release and external validation [remain open](BLOCKERS.md).
+
+## Where this goes
+
+Give one researcher with a laptop the tools to challenge a 10× efficiency claim. A second person should be able to find the losing cases, check the costs and repeat the test.
+
+### Next 3 months · Six demos
+
+**Wave 1 · Dec 8–21: Can a cheaper optimizer lose?**
+
+Compare two optimizers on identical examples. Trace a failed seed and distinguish wall time, memory and unavailable energy. Catalog and adapter work can proceed independently. Stop if a missing evaluation passes audit or an unfinished pair earns a win.
+
+**Wave 2 · Dec 22–Jan 4: Repeat the first run from a clean checkout**
+
+Follow the tutorial, inspect catalog support and recover from one bad input without downloading weights. Stop if a documented command fails or a missing source passes.
+
+**Wave 3 · Jan 5–18: Find the altered number in a study**
+
+Check the demo offline, trace a cell to raw evidence and share a reproduction report. Stop if a changed row escapes detection or a table check counts as a model rerun.
+
+**Wave 4 · Jan 19–Feb 1: Change one training rule and replay it**
+
+Train on a known-answer task, resume at a checkpoint and inspect the curve. Architecture and tokenization extensions use separate controls. Stop if resume changes the weights or tuning sees test text.
+
+**Wave 5 · Feb 2–15: Challenge a result before accepting it**
+
+Register a comparison, account for all seeds and costs, then rerun its bundle with a deliberate defect. Stop if a missing seed passes, an interval hides failures or an edited bundle reruns.
+
+**Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses**
+
+Prepare ten-seed optimizer and normalization studies. Check optional engine parity and measure mechanism overhead separately before generalizing. Stop if a claim lacks a prior decision rule, a matched baseline or an approval for publication.
+
+### Targets through November 2027
+
+| Quarter | What a researcher should be able to do |
+| --- | --- |
+| Q1 · Dec 2026–Feb 2027 | Run a CPU comparison in ten minutes, then catch a missing seed in a shared report. |
+| Q2 · Mar–May 2027 | Move the same question from Python to one optional device and locate the first size where it loses or no longer fits. |
+| Q3 · Jun–Aug 2027 | Check whether the same serving change survives a second engine and a strict output budget. |
+| Q4 · Sep–Nov 2027 | Give an independent lab a one-command replay and a reason to doubt the strongest claim. |
+
+**12 months** · An outsider can replay a bounded study and tell where an idea costs more than it saves.
+
+**3 years** · Compare hundreds of rerunnable studies across hardware families, including contradictory results.
+
+**5 years** · Trace a method from its first failed trial to adoption in an open tool.
+
+See [success criteria](ROADMAP.md), [quest contracts](tanduna/quests.json) and the [release ledger](TASKS.md). The six demos group work across published plans. Always check live prerequisites.
+
+## Check a change
+
+```sh
 python3 tools/validate_plan.py --self-test
-
-# 4. Run the full unit test suite (model-free; no model weights downloaded)
+python3 tools/validate_quests.py
 mkdir -p .cache/tmp
 PYTHONPATH=src TMPDIR=.cache/tmp python3 -m unittest discover -s tests -v
 ```
 
-Train the default tiny character-level model with the deterministic reference trainer (pure Python, under a second on a laptop CPU; every step, held-out evaluation and nanosecond is in the ledger):
+[Architecture](ARCHITECTURE.md) · [Research mission](docs/RESEARCH-MISSION.md) · [Experiment rules](EXPERIMENTS.md) · [AGPL-3.0-only](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-```sh
-PYTHONPATH=src python3 -m lean_model_lab train create-recipe --output .cache/train-recipe.json
-PYTHONPATH=src python3 -m lean_model_lab train run --recipe .cache/train-recipe.json --output .cache/train-run.json
-```
-
-Build and run a standalone local zipapp archive without installing a package:
-
-```sh
-python3 tools/build_archive.py --output .cache/lean-model-lab.pyz
-python3 -I .cache/lean-model-lab.pyz trace validate workloads/synthetic-key-copy-v1.json
-```
-
-Evaluate a raw attempt directory and generate an offline HTML report:
-
-```sh
-PYTHONPATH=src python3 -m lean_model_lab evaluate \
-  --workload path/to/workload.json --config path/to/config.json \
-  --attempts path/to/attempts --output .cache/result.json --html .cache/report.html
-```
-
-For real `llama.cpp` CPU inference runs, recovery, and offline evidence bundle inspection, follow [docs/FIRST-RUN-V1.md](docs/FIRST-RUN-V1.md) and [docs/RUNBOOK-V1.md](docs/RUNBOOK-V1.md).
-
-## How to Contribute
-
-Contributions are welcome from independent researchers and ML/systems engineers:
-
-1. **Via GitHub PR (active today):** Pick an open issue labeled `quest` or `good first issue` (see [#4–#104](https://github.com/thepianistdirector/lean-model-lab/issues?q=is%3Aissue+is%3Aopen+label%3Aquest)) or browse the [249 contributor tasks](TASKS.md), read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), write a failing test first, and open a focused pull request against `main`.
-2. **Via [Tanduna](https://tanduna.com/projects/lean-model-lab):** Project coordination lives on Tanduna (`https://tanduna.com/projects/lean-model-lab`). The in-repo quest catalog lives in [tanduna/quests.json](tanduna/quests.json) (validated in CI by `tools/validate_quests.py`; pick a `status: OPEN` quest whose prerequisites are met). The [Tanduna project page](https://tanduna.com/projects/lean-model-lab) carries the same roadmap and the open quests as published tasks, bound to this GitHub repository.
-
-See also [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [EXPERIMENTS.md](EXPERIMENTS.md), [docs/RESEARCH-MISSION.md](docs/RESEARCH-MISSION.md), and [PROGRESS.md](PROGRESS.md).
-
-## Scientific Boundaries & License
-
-- **No gaming:** No efficiency or quality claims from dropped requests, shortened outputs, changed tokenizers, data leakage, relaxed quality gates, or hidden compilation/startup/evaluation/retry costs. Missing telemetry stays `UNAVAILABLE`, and negative/inconclusive findings remain permanently visible.
-- **License:** Original source, documentation, and synthetic fixtures are licensed under **AGPL-3.0-only** — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No third-party model weights or backend binaries are redistributed in this repository.
+![Illustration of a laptop and model experiments](docs/assets/tanduna/cover.jpg)
