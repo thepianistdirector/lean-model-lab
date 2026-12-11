@@ -1,5 +1,7 @@
 # Contributing to Lean Model Lab
 
+[First ten minutes on a CPU](docs/tutorials/first-ten-minutes.md) · [Glossary](docs/GLOSSARY.md)
+
 Thank you for contributing to **Lean Model Lab**! Our 12-month goal is to make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10× frontier leap in LLM training or inference—without hype, hidden costs, or benchmark gaming.
 
 ## Where to Start

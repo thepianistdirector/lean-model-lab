@@ -1,5 +1,7 @@
 # Lean Model Lab
 
+[First ten minutes on a CPU](docs/tutorials/first-ten-minutes.md) · [Glossary](docs/GLOSSARY.md)
+
 ![An open laptop and one modest graphics card on a desk, with a small lab of model blocks and test chambers rising from the screen](docs/assets/tanduna/cover.jpg)
 
 Lean Model Lab lets one person with an ordinary laptop, or a single gaming graphics card, test ideas for making AI language models cheaper, faster or smarter, and find out honestly whether those ideas work.

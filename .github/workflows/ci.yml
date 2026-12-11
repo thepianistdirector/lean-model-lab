@@ -25,6 +25,9 @@ jobs:
       - name: Validate Tanduna contributor quests
         run: python3 tools/validate_quests.py
 
+      - name: Check local documentation links
+        run: python3 tools/check_doc_links.py
+
       - name: Run unit test suite
         run: |
           mkdir -p .cache/tmp
