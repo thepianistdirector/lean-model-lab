@@ -29,7 +29,7 @@ TOOLS = {t['name']: t for t in [
     _tool('quality.compare', 'Run two bounded CPU workers on 12 synthetic cases. Check eligibility.',
           {**_DEVICE, 'candidate': _METHOD, 'seed': {'type': 'integer', 'minimum': 0,
                                                     'maximum': 2**32 - 1, 'default': 1}}),
-    _tool('quality.challenge', 'Check a candidate on four different development requests.',
+    _tool('quality.challenge', 'Check a candidate on four development requests, including known repair cases.',
           {'candidate': _METHOD}, ('candidate',)),
     _tool('review.propose', 'Return an editable suggestion for a revision. Never writes or approves.',
           {'revision': {'type': 'string', 'pattern': '^[0-9a-f]{64}$'}, 'candidate': _METHOD},
@@ -74,6 +74,19 @@ def once(stream):
     return call(**request)
 
 
+# Keep the callable API stable while using portable MCP function names.
+MCP_NAMES = {name.replace('.', '_'): name for name in TOOLS}
+
+
+def _valid_initialization(params):
+    client = params.get('clientInfo')
+    version = params.get('protocolVersion')
+    return (isinstance(version, str) and bool(version.strip())
+            and isinstance(params.get('capabilities'), dict) and isinstance(client, dict)
+            and all(isinstance(client.get(k), str) and client[k].strip()
+                    for k in ('name', 'version')))
+
+
 def serve(source, output):
     """Newline-delimited JSON-RPC on local stdio. No listener or credentials."""
     initialized = ready = False
@@ -105,6 +118,8 @@ def serve(source, output):
                     response = _error(key, -32602, 'expected named parameters')
                 elif method == 'ping':
                     response['result'] = {}
+                elif method == 'initialize' and not _valid_initialization(params):
+                    response = _error(key, -32602, 'invalid client initialization')
                 elif method == 'initialize' and not initialized:
                     requested = params.get('protocolVersion')
                     initialized = True
@@ -116,14 +131,15 @@ def serve(source, output):
                 elif not ready:
                     response = _error(key, -32002, 'initialize first')
                 elif method == 'tools/list':
-                    response['result'] = {'tools': deepcopy(list(TOOLS.values()))}
+                    response['result'] = {'tools': [dict(deepcopy(TOOLS[k]), name=n)
+                                                   for n, k in MCP_NAMES.items()]}
                 elif method == 'tools/call':
                     name = params.get('name')
-                    if not isinstance(name, str) or name not in TOOLS:
+                    if not isinstance(name, str) or name not in MCP_NAMES:
                         response = _error(key, -32602, 'unknown tool')
                     else:
                         try:
-                            content = json.dumps(call(name, params.get('arguments', {})), allow_nan=False)
+                            content = json.dumps(call(MCP_NAMES[name], params.get('arguments', {})), allow_nan=False)
                             failed = False
                         except ContractError as exc:
                             content, failed = str(exc), True

@@ -159,6 +159,7 @@ def _score(arm, work):
 def compare(plan, candidate=None, seed=1):
     start = time.perf_counter_ns()
     validate(plan)
+    plan = plan.copy()
     recommendation = suggest(plan)
     if candidate is None:
         candidate = recommendation['candidate']
@@ -187,7 +188,7 @@ def _assess(plan, candidate, seed, attempts, start):
             raise ContractError('method drift')
         for lang, group in arm['slices'].items():
             if not group['count'] or 100 * group['correct'] < plan['floor_percent'] * group['count']:
-                reasons.append(f'{lang}: below floor')
+                reasons.append(f'{name} {lang}: below floor')
         if arm['peak_bytes'] is None:
             unknown.append(f'{name}: peak memory unavailable')
         elif arm['peak_bytes'] > plan['memory_mib'] * 1024**2:

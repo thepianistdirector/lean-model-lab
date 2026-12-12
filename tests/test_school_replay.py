@@ -60,3 +60,38 @@ class ReplayTests(unittest.TestCase):
             self.assertEqual(json.loads(before)['new_workload']['status'], 'COUNTEREXAMPLE')
             self.assertEqual(subprocess.run(cmd, capture_output=True).returncode, 2)
             self.assertEqual(before, new.read_bytes())
+
+    def test_changed_work_digest_refused_before_launch_even_if_rehashed(self):
+        from lean_model_lab.contracts import digest
+        value = copy.deepcopy(self.record)
+        value['trials'][0]['baseline']['work_digest'] = 'a' * 64
+        value['digest'] = digest({k: v for k, v in value.items() if k != 'digest'})
+        with patch('lean_model_lab.school.measure') as worker, self.assertRaises(ContractError):
+            replay(value)
+        worker.assert_not_called()
+
+    def test_local_disagreement_survives_a_failed_second_worker(self):
+        from lean_model_lab import school
+        original = school._run
+        def changed(method, seed):
+            row = original(method, seed)
+            if method == 'full':
+                row['predictions'][0]['label'] = 'other'
+            return row
+        def blocked(method, seed):
+            if method != 'full':
+                return dict(method=method, error='blocked', wall_ns=1)
+            row = changed(method, seed)
+            return dict(row, wall_ns=row['setup_ns'] + row['predict_ns'])
+        with patch.object(school, '_run', changed), patch.object(school, 'measure', blocked):
+            result = replay(self.record)
+        self.assertEqual(result['predictions'], 'DISAGREES')
+        self.assertEqual(result['checks'][0]['predictions'], 'DISAGREES')
+        self.assertEqual(result['checks'][0]['fit'], 'COULD_NOT_RUN')
+        self.assertEqual(result['rerun']['summary']['failed_trials'], 4)
+        self.assertTrue(result['reconstruction_mismatches'])
+        # A worker disagreement also survives when local reconstruction agrees.
+        with patch.object(school, 'measure', blocked):
+            workers = replay(self.record)
+        self.assertFalse(workers['reconstruction_mismatches'])
+        self.assertEqual(workers['checks'][0]['predictions'], 'DISAGREES')

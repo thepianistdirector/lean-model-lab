@@ -86,7 +86,7 @@ Use the same source revision or zipapp and a reviewed copy of the **complete syn
 PYTHONPATH=src python3 -m lean_model_lab school replay --input "$out/study.json" --output "$out/replay.json"
 ```
 
-1. Check the old plan, every cost and the input hashes before launching any worker. Rerun all arms with the same seeds. A prediction mismatch challenges repeatability.
+1. Check the old plan, every cost and the input hashes before launching any worker. Rerun all arms with the same seeds. A prediction mismatch challenges repeatability. A local reconstruction difference is retained in `reconstruction_mismatches` even if another worker fails. Invalid inputs or accounting still stop replay.
 2. Compare the corrected method's fit, including the matched reference. A valid second run outside the original memory or quality gate refutes fit across both devices. Missing telemetry or a blocked worker leaves the question open. The small study makes no speed claim.
 3. Challenge the correction on four different synthetic examples. A request about applying for lunch aid starts with a meal word. The index can exclude the aid office before scoring. A counterexample here challenges generalization even when the original predictions agree.
 
@@ -107,19 +107,21 @@ For the JSON API, inspect the returned status. A successful request can return a
 
 For a compatible local MCP client, build a fresh zipapp with `python3 tools/build_archive.py --output "$out/school.pyz"`. Configure a stdio process with executable `python3` and arguments `-I`, the absolute path to that archive, `school`, `mcp`. No URL, account or token is needed. The adapter accepts one JSON-RPC message per line up to 16 KiB. After initialize and notifications/initialized, call tools/list to see the input schemas.
 
-| Operation | What an assistant can do |
+The stdio adapter uses underscores for client portability. Python and JSON retain the dotted names shown above.
+
+| MCP operation | What an assistant can do |
 | --- | --- |
-| workload.profile | Check a proposed memory ceiling and language floor |
-| method.compose | Inspect a hypothesis based on reference phrases |
-| quality.compare | Run two local workers and read their measurements |
-| quality.challenge | Look for lost answers in four fresh examples |
-| review.propose | Suggest a new method against a revision from manifest.json |
+| `workload_profile` | Check a proposed memory ceiling and language floor |
+| `method_compose` | Inspect a hypothesis based on reference phrases |
+| `quality_compare` | Run two local workers and read their measurements |
+| `quality_challenge` | Look for lost answers in four development examples |
+| `review_propose` | Suggest a new method against a revision from manifest.json |
 
 Only share a revision and the desired method with the proposal operation. It cannot read files, apply an edit or approve its own suggestion. Use the local preview and apply steps above. Stdio support is tested at the protocol boundary. Compatibility with any specific third-party client remains unverified.
 
 ## Should the school keep the change?
 
-Check the reviewed choice against the original study, four fresh examples and an expected lifetime of 1,000 twelve-request batches. Try this on the edited review from the exchange example.
+Check the reviewed choice against the original study, four additional development examples and an expected lifetime of 1,000 twelve-request batches. Try this on the edited review from the exchange example.
 
 ```sh
 python3 -m lean_model_lab school decide --input "$out/study.json" --review "$out/new.json" --batches 1000 --output "$out/decision.json"
@@ -143,4 +145,4 @@ python3 -m lean_model_lab school replay --input "$out/all.json" --output "$out/r
 
 The v2 schedule runs three candidates in order. It retains the original shortcut, the prefix correction and the all-word index, each against a new matched reference at every seed. The v1 schedule and checks remain available for older files. Use `postings` in the returned proposal to review this alternative. Compare the count of scored references with setup and measured elapsed time. Index lookups, merging hits and sorting cost time even if the comparison count goes down.
 
-The additional development cases informed this design. Passing them again checks a repair. Only a new independent challenge can further test generalization.
+The additional development cases informed this design. Passing them again checks a repair. Replay reports `NOT_FRESH` and exits 3 when this regression check finds no new loss for postings. Its adoption decision stays `UNRESOLVED` without an independent challenge. Keep the verified original measurements.

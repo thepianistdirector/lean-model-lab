@@ -47,3 +47,30 @@ class PostingsTests(unittest.TestCase):
             record['digest'] = digest({k: v for k, v in record.items() if k != 'digest'})
             with self.assertRaises(ContractError):
                 verify(record)
+
+    def test_design_examples_cannot_authorize_replay(self):
+        from lean_model_lab.school_decision import decide
+        from lean_model_lab.school_exchange import review
+        record = study(school.profile(256), [1, 2], 'postings')
+        outcome = decide(record, dict(review(record), candidate='postings'), 1000)
+        self.assertEqual(outcome['challenge']['status'], 'NOT_FRESH')
+        self.assertEqual(outcome['decision'], 'UNRESOLVED')
+        self.assertIsNone(outcome['projection'])
+        result = replay(record)
+        self.assertEqual(result['new_workload']['status'], 'NOT_FRESH')
+
+    def test_replay_exit_preserves_development_warning(self):
+        from pathlib import Path
+        import json
+        import subprocess
+        import sys
+        import tempfile
+        record = study(school.profile(256), [1, 2], 'postings')
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new = Path(tmp) / 'input.json', Path(tmp) / 'output.json'
+            old.write_text(json.dumps(record))
+            proc = subprocess.run([sys.executable, '-m', 'lean_model_lab', 'school', 'replay',
+                                   '--input', old, '--output', new], capture_output=True)
+            self.assertEqual(proc.returncode, 3, proc.stderr)
+            self.assertEqual(json.loads(proc.stdout)['new_workload'], 'NOT_FRESH')
+            self.assertEqual(json.loads(new.read_bytes())['new_workload']['status'], 'NOT_FRESH')
