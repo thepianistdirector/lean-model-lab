@@ -69,3 +69,11 @@ python3 tools/validate_plan.py --self-test
 - Every quest must ladder cleanly up to the 12-month quarterly roadmap in `ROADMAP.md`.
 - One task per branch and pull request; add a failing test first, make the smallest change that turns it green, and keep PRs focused and auditable.
 - Write code, docs, and commit messages in English.
+
+### Review preflight
+
+Before spending review effort, run the [read-only preflight](docs/REVIEW-BOUND.md)
+from trusted main with the exact PR, author and two independent reviewers.
+Stop on missing consumer, unsupported identity, unavailable owner receipt path
+or a completed third round. Recheck with `verify` before integration.
+Only the pinned historical archive can use the documented exception.
