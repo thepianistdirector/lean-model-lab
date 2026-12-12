@@ -11,7 +11,7 @@ EXCHANGE = ('review', 'export', 'preview', 'apply', 'restore')
 
 
 def configure(parser):
-    parser.add_argument('operation', choices=['profile', 'suggest', 'compare', 'study', 'verify', *EXCHANGE])
+    parser.add_argument('operation', choices=['profile', 'suggest', 'compare', 'study', 'verify', 'replay', *EXCHANGE])
     parser.add_argument('--memory-mib', type=int, default=32)
     parser.add_argument('--floor', type=int, default=90, help='minimum percent correct in each language')
     parser.add_argument('--candidate', choices=school.METHODS, help='override the local suggestion')
@@ -31,6 +31,18 @@ def execute(args):
     if args.operation in EXCHANGE:
         return _exchange(args)
     plan = school.profile(args.memory_mib, args.floor)
+    if args.operation == 'replay':
+        from .school_replay import cli_result, replay
+        if not args.input or not args.output:
+            raise ContractError('replay requires --input and a fresh --output')
+        report = replay(read_json(args.input, max_bytes=2_000_000))
+        write_json_new(args.output, report)
+        verdict = cli_result(report)
+        print(json.dumps(verdict))
+        return 0 if (verdict['predictions'] == 'AGREES'
+                     and set(verdict['reference_fit'].values()) == {'FITS'}
+                     and set(verdict['correction_fit']) == {'AGREES'}
+                     and verdict['new_workload'] == 'NO_COUNTEREXAMPLE') else 3
     if args.operation == 'study':
         from .school_cost import study
         if not args.output:

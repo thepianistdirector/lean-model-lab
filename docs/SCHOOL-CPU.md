@@ -40,6 +40,22 @@ See [Study costs and uncertainty](#study-costs-and-uncertainty) for the accounti
 
 ## A second reviewer without an agent connection
 
+### Try to refute the result on a second CPU
+
+Use the same source revision or zipapp and a reviewed copy of the **complete synthetic study**, separate from the selective review ZIP. Run the following in the receiving checkout. Keep its output even on exit 3.
+
+```sh
+PYTHONPATH=src python3 -m lean_model_lab school replay --input "$out/study.json" --output "$out/replay.json"
+```
+
+1. Check the old plan, every cost and the input hashes before launching any worker. Rerun all arms with the same seeds. A prediction mismatch challenges repeatability. A local reconstruction difference is retained in `reconstruction_mismatches` even if another worker fails. Invalid inputs or accounting still stop replay.
+2. Read `reference_fit` for both the original and the rerun. Every full scan must fit, including scans paired with rejected shortcuts. A missing reading or an over-budget scan prevents exit 0. Compare the corrected method’s fit too. A valid second run outside the original memory or quality gate refutes fit across both devices. Missing telemetry or a blocked worker leaves the question open. The small study makes no speed claim.
+3. Challenge the correction on four different synthetic examples. A request about applying for lunch aid starts with a meal word. The index can exclude the aid office before scoring. A counterexample here challenges generalization even when the original predictions agree.
+
+Review `checks`, `new_workload.lost` and all fresh ledgers under `rerun`. An adverse or unresolved result returns 3. This tool never attests to the reviewer's identity, and a rerun on the same host cannot count toward independent reproductions.
+
+### Create a selective export
+
 Keep the study and local notes private. Build a versioned review copy from the previous example.
 
 ```sh
