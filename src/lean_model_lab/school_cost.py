@@ -13,13 +13,12 @@ from .contracts import ContractError, digest, integer, keys
 
 DRAWS = 2000
 RESAMPLE_SEED = 20261211
-VERSION = 'school-study-v1'
-POSTINGS_VERSION = 'school-study-v2'
+VERSION = 'school-study-v3'
 
 
-def interval(values):
+def interval(values, *, complete=True):
     """Paired deltas. Shuffling one fixture cannot estimate population uncertainty."""
-    if len(values) < 5:
+    if not complete or len(values) < 5:
         return {'result': 'INSUFFICIENT', 'pairs': len(values)}
     rng = random.Random(RESAMPLE_SEED)
     means = sorted(statistics.fmean(rng.choices(values, k=len(values))) for _ in range(DRAWS))
@@ -69,8 +68,8 @@ def _summary(plan, trials):
             projection = crossover(attempt_ns, statistics.median(saving))
         arms[method] = {
             'eligible': eligible, 'failed_seeds': [r['seed'] for r in rows if r['status'] == 'FAILED'],
-            'quality_delta': interval(quality if intact else []),
-            'worker_wall_delta_ns': interval(elapsed if intact else []),
+            'quality_delta': interval(quality, complete=intact),
+            'worker_wall_delta_ns': interval(elapsed, complete=intact),
             'projected_break_even_batches': projection,
         }
     return {'attempt_ns': attempt_ns, 'rejected_trials': sum(t['status'] == 'REJECTED' for t in trials),
@@ -87,8 +86,7 @@ def study(profile, seeds, correction='indexed'):
     plan = _plan(profile, seeds, correction)
     plan_digest = digest(plan)
     trials = [school.compare(plan['profile'], m, s) for m in plan['methods'] for s in plan['seeds']]
-    version = POSTINGS_VERSION if correction == 'postings' else VERSION
-    report = {'version': version, 'plan': plan, 'plan_digest': plan_digest, 'trials': trials,
+    report = {'version': VERSION, 'plan': plan, 'plan_digest': plan_digest, 'trials': trials,
               'machine': {'os': platform.system(), 'arch': platform.machine(),
                           'python': platform.python_version()},
               'summary': _summary(plan, trials)}
@@ -96,12 +94,60 @@ def study(profile, seeds, correction='indexed'):
     return {**report, 'digest': digest(report)}
 
 
+def _comparisons(method, language, query):
+    # Reconstruct candidate set sizes independently of the predicted label.
+    references = [text.split() for lang, text, _ in school.REFERENCES if lang == language]
+    words = query.casefold().split()
+    if method == 'full':
+        return len(references)
+    if method == 'first':
+        return 1
+    if method == 'postings':
+        tokens = set(words)
+        return sum(not tokens.isdisjoint(row) for row in references) or len(references)
+    prefix = words[0] if words else ''
+    return sum(row[0] == prefix for row in references) or len(references)
+
+
+def check_comparisons(arm, work):
+    """A changed label can be a disagreement. Impossible work invalidates the trial."""
+    predictions = arm['predictions']
+    _require(isinstance(predictions, list) and len(predictions) == len(work), 'missing predictions')
+    for pred, (uid, query, _) in zip(predictions, work, strict=True):
+        _require(isinstance(pred, dict) and set(pred) == {'id', 'label', 'comparisons'}
+                 and pred['id'] == uid, 'invalid prediction row')
+        expected = _comparisons(arm['method'], uid[:2], query)
+        integer(pred['comparisons'], expected, expected, 'comparisons')
+
+
+def _legacy_matches(saved, summary, trials):
+    """Compare the two historical summaries without importing old advice."""
+    historical = copy.deepcopy(summary)
+    for arm in historical['arms'].values():
+        if arm['failed_seeds']:
+            for field in ('quality_delta', 'worker_wall_delta_ns'):
+                arm[field]['pairs'] = 0
+    if digest(saved) == digest(historical):
+        return True
+    # Early full-vs-full controls projected a crossover from timing noise.
+    # Accept only the exact calculation and return the current summary instead.
+    control = historical['arms'].get('full')
+    if not control or not control['eligible'] or historical['failed_trials']:
+        return False
+    savings = [r['baseline']['predict_ns'] - r['candidate']['predict_ns'] for r in trials
+               if r['candidate']['method'] == 'full']
+    if len(savings) < 5:
+        return False
+    control['projected_break_even_batches'] = crossover(summary['attempt_ns'], statistics.median(savings))
+    return digest(saved) == digest(historical)
+
+
 def _require(condition, error):
     if not condition:
         raise ContractError(error)
 
 
-def _check_trial(row, plan, seed, method, differences):
+def _check_trial(row, plan, seed, method, differences, *, legacy):
     arms = {}
     charged = 0
     for name, expected in (('baseline', 'full'), ('candidate', method)):
@@ -125,15 +171,13 @@ def _check_trial(row, plan, seed, method, differences):
             original = arm['predictions']
             work = school._work(seed)
             _require(arm['work_digest'] == digest(work), 'work mismatch')
-            _require(isinstance(original, list) and len(original) == len(work), 'missing predictions')
-            for pred, (uid, _, _) in zip(original, work, strict=True):
-                _require(isinstance(pred, dict) and set(pred) == {'id', 'label', 'comparisons'}
-                         and pred['id'] == uid, 'invalid prediction row')
-                labels = [label for lang, _, label in school.REFERENCES if lang == uid[:2]]
+            check_comparisons(arm, work)
+            for pred in original:
+                labels = [label for lang, _, label in school.REFERENCES if lang == pred['id'][:2]]
                 _require(pred['label'] in labels, 'invalid prediction label')
-                integer(pred['comparisons'], 1, len(labels), 'comparisons')
             local = school._run(expected, seed)
             _require(local['work_digest'] == arm['work_digest'], 'local work mismatch')
+            check_comparisons(local, work)
             if digest(original) != digest(local['predictions']):
                 differences.append({'method': method, 'seed': seed, 'arm': name,
                                     'saved': digest(original), 'local': digest(local['predictions'])})
@@ -144,7 +188,7 @@ def _check_trial(row, plan, seed, method, differences):
     for name, arm in arms.items():
         if 'error' not in arm:
             arm['evaluate_ns'] = row[name]['evaluate_ns']
-    if row['reasons'] != rebuilt['reasons']:
+    if legacy and row['reasons'] != rebuilt['reasons']:
         # Read historical v1/v2 floor labels only when every other field agrees.
         rebuilt['reasons'] = [s.split(' ', 1)[1] if s.endswith(': below floor') else s
                               for s in rebuilt['reasons']]
@@ -171,17 +215,22 @@ def check_for_replay(record):
                  'study digest mismatch')
         p = record['plan']
         correction = p['methods'][-1]
-        expected_version = POSTINGS_VERSION if correction == 'postings' else VERSION
-        _require(record['version'] == expected_version, 'incorrect study version')
         plan = _plan(p['profile'], p['seeds'], correction)
+        legacy = record['version'] != VERSION
+        if legacy:
+            expected = 'school-study-v2' if len(plan['methods']) == 3 else 'school-study-v1'
+            _require(record['version'] == expected, 'incorrect study version')
         _require(digest(plan) == digest(p) == record['plan_digest'], 'plan mismatch')
         schedule = [(m, s) for m in plan['methods'] for s in plan['seeds']]
         trials = record['trials']
         _require(len(trials) == len(schedule), 'missing or extra trial')
         for row, (method, seed) in zip(trials, schedule):
-            _check_trial(row, plan, seed, method, differences)
+            _check_trial(row, plan, seed, method, differences, legacy=legacy)
         summary = _summary(plan, trials)
-        _require(digest(record['summary']) == digest(summary), 'summary mismatch')
+        saved = record['summary']
+        matches = (_legacy_matches(saved, summary, trials) if legacy
+                   else digest(saved) == digest(summary))
+        _require(matches, 'summary mismatch')
         integer(record['total_ns'], summary['attempt_ns'], 2**63 - 1, 'total time')
         return summary, differences
     except (KeyError, IndexError, TypeError, AttributeError) as exc:

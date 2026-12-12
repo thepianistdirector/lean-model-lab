@@ -29,6 +29,8 @@ PYTHONPATH=src python3 -m lean_model_lab school report --input school-run/study.
 
 For a useful first test, try an unknown word or a tie in [the index tests](../tests/test_school_postings.py). Can you make the two methods disagree without changing the scoring rule?
 
+Compare the two reports. With a fixed search cost, more batches could make a small saving per batch matter. This schedule supports **no adoption projection** at either ten or 1,000 batches. The shortcut loses a Portuguese answer, the prefix correction loses a Spanish answer on the extra examples and the all-word repair used those examples during development. Changing the usage estimate cannot restore a correct answer, establish missing memory readings or make a challenge independent. Keep every reason listed under the decision.
+
 ## Inspect the suggestion one step at a time
 
 ```sh
@@ -67,8 +69,10 @@ python3 -m lean_model_lab school verify --input "$out/study.json"
 
 Read every trial, including failed workers. Each records the order, predictions, comparison counts, setup, elapsed wall time, evaluation, peak memory and any rejection. The CLI returns 3 if the correction is ineligible or a worker fails. Verification checks the schedule, reproduces predictions and recomputes verdicts and summaries. It cannot authenticate the producer or independently measure a previous clock reading.
 
+New studies use `school-study-v3`. Verification checks older summaries under their original rules and reports the completed count from the trials. It never projects a payoff for comparing the full scan with itself. Preserve the original ledger and digest.
+
 - `total_ns` covers study entry through analysis, excluding final hashing, serialization and file writing. `attempt_ns` sums all trial durations including baseline, failed suggestions and evaluation. Worker times are nested within each trial. Do not add them again.
-- Positive candidate-minus-baseline errors or elapsed deltas favor the reference. The 95% paired bootstrap resamples seed pairs. Fewer than five or a missing worker yields `INSUFFICIENT`. A zero-spanning interval gives `NULL`. Shuffled orders share examples. Their agreement gives no independent replication or population uncertainty.
+- Positive candidate-minus-baseline errors or elapsed deltas favor the reference. The 95% paired bootstrap resamples seed pairs. Fewer than five complete pairs or any missing worker yields `INSUFFICIENT`. The pair count still reports every completed pair. A zero-spanning interval gives `NULL`. Shuffled orders share examples. Their agreement gives no independent replication or population uncertainty.
 - The projected break-even count charges the complete experiment against the median prediction time saved per repeated batch. This illustrative warm-use model excludes future startup, hardware drift and new data. A null field means no positive saving or insufficient eligible evidence. Never infer measured savings from that projection.
 
 ## A second reviewer without an agent connection
@@ -116,7 +120,7 @@ PYTHONPATH=src python3 -m lean_model_lab school replay --input "$out/study.json"
 ```
 
 1. Check the old plan, every cost and the input hashes before launching any worker. Rerun all arms with the same seeds. A prediction mismatch challenges repeatability. A local reconstruction difference is retained in `reconstruction_mismatches` even if another worker fails. Invalid inputs or accounting still stop replay.
-2. Compare the corrected method's fit, including the matched reference. A valid second run outside the original memory or quality gate refutes fit across both devices. Missing telemetry or a blocked worker leaves the question open. The small study makes no speed claim.
+2. Read `reference_fit` for both the original and the rerun. Every full scan must fit, including scans paired with rejected shortcuts. A missing reading or an over-budget scan prevents exit 0. Compare the corrected method’s fit too. A valid second run outside the original memory or quality gate refutes fit across both devices. Missing telemetry or a blocked worker leaves the question open. The small study makes no speed claim.
 3. Challenge the correction on four different synthetic examples. A request about applying for lunch aid starts with a meal word. The index can exclude the aid office before scoring. A counterexample here challenges generalization even when the original predictions agree.
 
 Review `checks`, `new_workload.lost` and all fresh ledgers under `rerun`. An adverse or unresolved result returns 3. This tool never attests to the reviewer's identity, and a rerun on the same host cannot count toward independent reproductions.
@@ -172,6 +176,6 @@ python3 -m lean_model_lab school verify --input "$out/all.json"
 python3 -m lean_model_lab school replay --input "$out/all.json" --output "$out/replay.json"
 ```
 
-The v2 schedule runs three candidates in order. It retains the original shortcut, the prefix correction and the all-word index, each against a new matched reference at every seed. The v1 schedule and checks remain available for older files. Use `postings` in the returned proposal to review this alternative. Compare the count of scored references with setup and measured elapsed time. Index lookups, merging hits and sorting cost time even if the comparison count goes down.
+The postings schedule runs three candidates in order. It retains the original shortcut, the prefix correction and the all-word index, each against a new matched reference at every seed. The reader also accepts v1 two-candidate and v2 three-candidate ledgers with their exact schedules. Use `postings` in the returned proposal to review this alternative. Compare the count of scored references with setup and measured elapsed time. Index lookups, merging hits and sorting cost time even if the comparison count goes down.
 
 The additional development cases informed this design. Passing them again checks a repair. Replay reports `NOT_FRESH` and exits 3 when this regression check finds no new loss for postings. Its adoption decision stays `UNRESOLVED` without an independent challenge. Keep the verified original measurements.

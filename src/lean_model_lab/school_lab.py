@@ -63,6 +63,18 @@ def _score(arm):
     return [f"{arm['correct']}/{len(REQUESTS)}", ratio('es'), ratio('pt'), arm['comparisons'], peak]
 
 
+ISSUES = {
+    'NOT_FRESH': 'NOT_FRESH. The repair used these examples. Test a new workload.',
+    'FAILED_TRIAL': 'A trial failed. Check the worker rows below.',
+    'REFERENCE_UNKNOWN': 'Reference fit is unknown. Check failed workers and missing peak readings.',
+    'REFERENCE_OUTSIDE_LIMITS': 'A full scan exceeded the limits.',
+    'CANDIDATE_PEAK_UNKNOWN': 'Candidate peak memory is missing.',
+    'CANDIDATE_OVER_BUDGET': 'Candidate peak memory exceeded the budget.',
+    'LOST_ANSWER': 'The candidate lost a correct answer on the original requests.',
+    'COUNTEREXAMPLE': 'The extra development requests exposed a loss.',
+}
+
+
 def render(record, batches):
     summary = verify(record)
     plan = record['plan']
@@ -96,17 +108,16 @@ The local review stays unchanged.</p>"""]
         outcome = result['decision']
         reason = {
             'REJECT': 'A measured constraint or a correct answer was lost.',
-            'UNRESOLVED': ('NOT_FRESH. The repair used these examples. Test a new workload.'
-                           if result['challenge']['development_informed'] else
-                           'A worker failed or a measurement is missing.'),
+            'UNRESOLVED': 'The available evidence cannot support adoption.',
             'NO_COST_CASE': 'The study does not support a net saving at this use count.',
             'REPLAY_REQUIRED': 'Test this estimate independently before drawing a conclusion.',
             'KEEP_REFERENCE': 'The reference fits the recorded limits.',
             'STOP': 'The reference could not establish fit.',
         }[outcome]
+        reasons = ' '.join(ISSUES[issue] for issue in result['issues'])
         style = 'loss' if outcome in ('REJECT', 'STOP') else 'other'
         lines.append(f"""<section class="{style}"><h3>{escape(method)} · {escape(outcome)}</h3>
-<p>{reason}</p>
+<p>{escape(reason)} {escape(reasons)}</p>
 <p>Lost on the original task &nbsp; <b>{escape(', '.join(lost) or 'none recorded')}</b><br>
 Lost on four extra development cases &nbsp; <b>{escape(', '.join(additional) or 'none recorded')}</b></p>
 <p>{cost} Reference fit &nbsp; {result['reference']}.</p></section>""")

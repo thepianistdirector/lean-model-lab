@@ -71,3 +71,18 @@ class LabTests(unittest.TestCase):
             result = cli(*args)
             self.assertEqual(result.returncode, 2)
             self.assertIn('unsupported', result.stderr)
+
+    def test_report_names_concurrent_blockers_at_both_lifetimes(self):
+        def worker(method, seed):
+            if method == 'indexed' and seed == 1:
+                return dict(method=method, error='unavailable', wall_ns=1)
+            row = school._run(method, seed)
+            return dict(row, peak_bytes=None, wall_ns=row['setup_ns'] + row['predict_ns'])
+
+        with patch.object(school, 'measure', side_effect=worker):
+            record = study(school.profile(), [1, 2], 'postings')
+        for batches in (10, 1000):
+            block = render(record, batches).split('postings · UNRESOLVED')[1].split('</section>')[0]
+            for term in ('NOT_FRESH', 'A trial failed', 'Reference fit is unknown',
+                         'Candidate peak memory is missing', 'No supported cost projection'):
+                self.assertIn(term, block)
