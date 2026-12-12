@@ -23,7 +23,7 @@ class SchoolTests(unittest.TestCase):
         self.assertLess(b['comparisons'], a['comparisons'])
         self.assertEqual(b['slices']['pt'], {'correct': 1, 'count': 2})
         self.assertEqual(result['regressions'][0]['id'], 'pt-02')
-        self.assertIn('pt: below floor', result['reasons'])
+        self.assertIn('candidate pt: below floor', result['reasons'])
         self.assertEqual(a['work_digest'], b['work_digest'])
 
     def test_correction_matches_every_reference_answer(self):
@@ -68,3 +68,20 @@ class SchoolTests(unittest.TestCase):
             again = subprocess.run(cmd + ['--candidate', 'indexed'], capture_output=True)
             self.assertEqual(again.returncode, 2)
             self.assertEqual(path.read_bytes(), saved)
+
+    def test_saved_profile_and_floor_reason_are_unambiguous(self):
+        plan = school.profile()
+        result = school.compare(plan)
+        plan['memory_mib'] = 1
+        self.assertEqual(result['profile']['memory_mib'], 32)
+        self.assertIn('candidate pt: below floor', result['reasons'])
+
+    def test_same_identifier_with_changed_input_breaks_work_identity(self):
+        original = school._run('full', 7)
+        changed = list(school.REQUESTS)
+        uid, _, label = changed[0]
+        changed[0] = (uid, 'different input', label)
+        with patch.object(school, 'REQUESTS', tuple(changed)):
+            with self.assertRaisesRegex(ContractError, 'work changed'):
+                school._score(original, school._work(7))
+        self.assertEqual(school._run('full', 7)['predictions'], original['predictions'])
