@@ -16,6 +16,9 @@ def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog='lean-model-lab', description=__doc__)
     p.add_argument('--version', action='version', version=__version__)
     commands = p.add_subparsers(dest='command', required=True)
+    school_parser = commands.add_parser('school', help='test a bilingual routing suggestion on this CPU')
+    from .school_cli import configure
+    configure(school_parser)
     trace = commands.add_parser('trace', help='create or verify the frozen synthetic workload')
     action = trace.add_subparsers(dest='action', required=True)
     create = action.add_parser('create'); create.add_argument('--output', type=Path, required=True)
@@ -164,6 +167,9 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == 'school':
+            from .school_cli import execute
+            return execute(args)
         if args.command=='research':
             from . import research
             if args.action=='training-protocol':
