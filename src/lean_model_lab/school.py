@@ -155,12 +155,21 @@ def compare(plan, candidate=None, seed=1):
         candidate = recommendation['candidate']
     if candidate not in METHODS:
         raise ContractError('unknown routing method')
-    work = _work(seed)
+    integer(seed, 0, 2**32 - 1, 'seed')
     methods = {'baseline': 'full', 'candidate': candidate}
     order = list(methods) if seed % 2 else list(reversed(methods))
     attempts = {k: measure(methods[k], seed) for k in order}
+    return _assess(plan, candidate, seed, attempts, start)
+
+
+def _assess(plan, candidate, seed, attempts, start):
+    methods = {'baseline': 'full', 'candidate': candidate}
+    order = list(methods) if seed % 2 else list(reversed(methods))
+    work = _work(seed)
+    recommendation = suggest(plan)
     reasons, regressions, unknown, errors = [], [], [], []
-    for name, arm in attempts.items():
+    for name in order:
+        arm = attempts[name]
         if 'error' in arm:
             errors.append(f"{name}: {arm['error']}")
             continue
