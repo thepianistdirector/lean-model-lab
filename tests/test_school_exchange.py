@@ -86,3 +86,19 @@ class ExchangeTests(unittest.TestCase):
                            capture_output=True, check=True)
             self.assertEqual(json.loads(dest.read_bytes())['candidate'], 'indexed')
             self.assertEqual(path.read_bytes(), old)
+
+    def test_export_keeps_completed_count_on_interruption(self):
+        from unittest.mock import patch
+        from lean_model_lab import school
+
+        def interrupted(method, seed):
+            if method == 'indexed' and seed == 3:
+                return dict(method=method, error='interrupted', wall_ns=1)
+            row = school._run(method, seed)
+            return dict(row, wall_ns=row['setup_ns'] + row['predict_ns'])
+
+        with patch.object(school, 'measure', side_effect=interrupted):
+            record = study(profile(), [1, 2, 3, 4, 5, 6])
+        with ZipFile(io.BytesIO(export(record, review(record), []))) as archive:
+            summary = json.loads(archive.read('summary.json'))
+        self.assertEqual(summary['indexed']['quality_delta'], {'result': 'INSUFFICIENT', 'pairs': 5})
