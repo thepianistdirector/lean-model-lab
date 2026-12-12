@@ -114,7 +114,7 @@ The stdio adapter uses underscores for client portability. Python and JSON retai
 | `workload_profile` | Check a proposed memory ceiling and language floor |
 | `method_compose` | Inspect a hypothesis based on reference phrases |
 | `quality_compare` | Run two local workers and read their measurements |
-| `quality_challenge` | Look for lost answers in four fresh examples |
+| `quality_challenge` | Look for lost answers in four development examples |
 | `review_propose` | Suggest a new method against a revision from manifest.json |
 
 Only share a revision and the desired method with the proposal operation. It cannot read files, apply an edit or approve its own suggestion. Use the local preview and apply steps above. Stdio support is tested at the protocol boundary. Compatibility with any specific third-party client remains unverified.
