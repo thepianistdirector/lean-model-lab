@@ -69,3 +69,11 @@ python3 tools/validate_plan.py --self-test
 - Every quest must ladder cleanly up to the 12-month quarterly roadmap in `ROADMAP.md`.
 - One task per branch and pull request; add a failing test first, make the smallest change that turns it green, and keep PRs focused and auditable.
 - Write code, docs, and commit messages in English.
+
+### Review preflight
+
+Before launching any audit, use the trusted default branch and run
+`python3 -I tools/review_bound.py preflight /path/to/plan.json` with the exact
+[owner plan](docs/REVIEW-BOUND.md). Stop on failure, unknown model, missing
+receipt path or a completed third round. Keep the PR in draft. A correction
+record never replaces independent approvals or ordinary CI.
