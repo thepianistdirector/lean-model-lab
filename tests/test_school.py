@@ -1,0 +1,70 @@
+"""Offline acceptance checks for a bilingual routing experiment."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from lean_model_lab.contracts import ContractError
+from lean_model_lab import school
+
+
+class SchoolTests(unittest.TestCase):
+    def test_cheaper_shortcut_fails_even_when_the_pool_passes(self):
+        plan = school.profile()
+        self.assertEqual(school.suggest(plan)['candidate'], 'first')
+        result = school.compare(plan, 'first')
+        self.assertEqual(result['status'], 'REJECTED')
+        a, b = result['baseline'], result['candidate']
+        self.assertEqual(a['correct'], 12)
+        self.assertEqual(b['correct'], 11)
+        self.assertLess(b['comparisons'], a['comparisons'])
+        self.assertEqual(b['slices']['pt'], {'correct': 1, 'count': 2})
+        self.assertEqual(result['regressions'][0]['id'], 'pt-02')
+        self.assertIn('pt: below floor', result['reasons'])
+        self.assertEqual(a['work_digest'], b['work_digest'])
+
+    def test_correction_matches_every_reference_answer(self):
+        result = school.compare(school.profile(256), 'indexed')
+        self.assertEqual(result['regressions'], [])
+        self.assertEqual(result['candidate']['correct'], 12)
+        self.assertEqual(result['status'], 'ELIGIBLE' if sys.platform == 'linux' else 'UNVERIFIED')
+        for name in ('baseline', 'candidate'):
+            arm = result[name]
+            self.assertGreater(arm['wall_ns'], arm['predict_ns'])
+            self.assertEqual(len(arm['predictions']), 12)
+
+    def test_fit_requires_measured_memory(self):
+        result = school.compare(school.profile(1), 'indexed')
+        self.assertNotEqual(result['status'], 'ELIGIBLE')
+        with patch.object(school, '_peak', return_value=None):
+            arm = school._run('full', 1)
+            self.assertIsNone(arm['peak_bytes'])
+            with patch.object(school, 'measure', return_value=arm):
+                self.assertEqual(school.compare(school.profile(), 'full')['status'], 'UNVERIFIED')
+
+    def test_bad_input_and_missing_work_fail_closed(self):
+        for kwargs in (dict(memory_mib=True), dict(floor=101), dict(floor=0), dict(memory_mib=0)):
+            with self.assertRaises(ContractError):
+                school.profile(**kwargs)
+        with self.assertRaises(ContractError):
+            school.compare(school.profile(), 'unknown')
+        arm = school._run('first', 1)
+        arm['predictions'].pop()
+        with patch.object(school, 'measure', return_value=arm):
+            with self.assertRaisesRegex(ContractError, 'work'):
+                school.compare(school.profile(), 'first')
+
+    def test_cli_refusal_is_saved_and_correction_needs_new_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'report.json'
+            cmd = [sys.executable, '-m', 'lean_model_lab', 'school', 'compare', '--output', str(path)]
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 3, result.stderr)
+            saved = path.read_bytes()
+            self.assertEqual(json.loads(saved)['status'], 'REJECTED')
+            again = subprocess.run(cmd + ['--candidate', 'indexed'], capture_output=True)
+            self.assertEqual(again.returncode, 2)
+            self.assertEqual(path.read_bytes(), saved)
