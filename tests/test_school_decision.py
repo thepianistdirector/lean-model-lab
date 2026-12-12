@@ -51,7 +51,9 @@ class DecisionTests(unittest.TestCase):
         result = decide(record, review(record), 10)
         self.assertIsNone(result['recovery'])
         self.assertEqual(result['reference'], 'UNKNOWN')
-        tight = study(school.profile(1), [1, 2])
+        with patch.object(school, '_peak', return_value=2 * 1024**2), patch.object(
+                school, 'measure', side_effect=measured):
+            tight = study(school.profile(1), [1, 2])
         result = decide(tight, choose(review(tight), 'full'), 10)
         self.assertEqual(result['decision'], 'STOP')
         self.assertIsNone(result['recovery'])
@@ -97,3 +99,11 @@ class DecisionTests(unittest.TestCase):
             self.assertEqual(decision['reference'], expected)
             self.assertEqual(decision['decision'], 'STOP' if expected == 'OUTSIDE_LIMITS' else 'UNRESOLVED')
             self.assertIsNone(decide(record, review(record), 10)['recovery'])
+
+    def test_missing_peak_is_unresolved_even_with_a_tight_limit(self):
+        with patch.object(school, '_peak', return_value=None), patch.object(
+                school, 'measure', side_effect=measured):
+            record = study(school.profile(1), [1, 2])
+        result = decide(record, choose(review(record), 'full'), 10)
+        self.assertEqual(result['decision'], 'UNRESOLVED')
+        self.assertIsNone(result['recovery'])
