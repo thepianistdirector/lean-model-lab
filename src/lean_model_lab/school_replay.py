@@ -44,7 +44,7 @@ def replay(source):
     start = time.perf_counter_ns()
     verify(source)
     plan = source['plan']
-    correction = plan['methods'][1]
+    correction = plan['methods'][-1]
     current = study(plan['profile'], plan['seeds'], correction)
     checks = []
     for old, new in zip(source['trials'], current['trials'], strict=True):
@@ -69,7 +69,7 @@ def replay(source):
 
 
 def cli_result(report):
-    correction = report['rerun']['plan']['methods'][1]
+    correction = report['rerun']['plan']['methods'][-1]
     return {'predictions': report['predictions'],
             'correction_fit': [r['fit'] for r in report['checks'] if r['method'] == correction],
             'new_workload': report['new_workload']['status'],

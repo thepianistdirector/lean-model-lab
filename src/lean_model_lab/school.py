@@ -28,7 +28,7 @@ REQUESTS = (
     ('es-09', 'contraseña de mi cuenta', 'support'), ('es-10', 'examen próxima fecha', 'exams'),
     ('pt-01', 'cartão da biblioteca', 'library'), ('pt-02', 'cartão do almoço', 'meals'),
 )
-METHODS = ('full', 'first', 'indexed')
+METHODS = ('full', 'first', 'indexed', 'postings')
 LANGUAGES = ('es', 'pt')
 
 
@@ -65,14 +65,23 @@ def _router(method):
     for lang, phrase, label in REFERENCES:
         record = (frozenset(phrase.split()), label)
         examples[lang].append(record)
-        if method != 'full':
+        if method == 'postings':
+            for token in record[0]:
+                index[lang, token].append(len(examples[lang]) - 1)
+        elif method != 'full':
             index[lang, phrase.split()[0]].append(record)
 
     def predict(lang, query):
         words = query.casefold().split()
         options = examples[lang]
-        if method != 'full':
-            options = index.get((lang, words[0]), options)
+        if method == 'postings':
+            # Only a reference sharing a word can score above zero. Preserve
+            # source order for ties. A zero-overlap query needs the fallback.
+            hits = {i for token in words for i in index.get((lang, token), ())}
+            if hits:
+                options = [options[i] for i in sorted(hits)]
+        elif method != 'full':
+            options = index.get((lang, words[0] if words else ''), options)
             if method == 'first':
                 options = options[:1]
         # Nearest reference by shared word count, stable ties in source order.

@@ -70,7 +70,7 @@ def execute(args):
         write_json_new(args.output, result)
         print(json.dumps(result['summary']))
         summary = result['summary']
-        eligible = summary['arms'][result['plan']['methods'][1]]['eligible']
+        eligible = summary['arms'][result['plan']['methods'][-1]]['eligible']
         return 0 if eligible and not summary['failed_trials'] else 3
     elif args.operation == 'verify':
         from .school_cost import verify

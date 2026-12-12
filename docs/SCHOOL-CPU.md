@@ -128,3 +128,19 @@ python3 -m lean_model_lab school decide --input "$out/study.json" --review "$out
 Inspect the saved result even on exit 3. An indexed correction can pass the original fixture and still lose `es-21`. A cheaper estimate cannot override that rejection. A choice absent from the study stays untested. Missing reference telemetry blocks automatic fallback advice. When the reference fits, the optional `recovery` object offers a return to the full scan. Save just that object as a proposal and run preview before approving. The decision never edits a review.
 
 The decision charges the entire recorded study time once, including analysis and failed attempts. It applies a stricter check than the exploratory per-arm estimate. Only a method with no observed loss, eligible complete pairs and a positive 95% interval for mean prediction savings can show projected net savings. Multiply the median paired saving by the requested batch count and subtract the charge. This assumes repeated warm use. New setup, independent replay and decision time are outside the model. Energy remains unknown. A favorable estimate still requires replay.
+
+## Try a different index after the counterexample
+
+A first word can hide the best match. Try an inverted index over every reference word. For each query, score the union of all hits in source order. If there are no hits, scan all references for that language. Under the current overlap rule a reference outside a nonempty union can only score zero. This argument breaks if the scoring rule changes.
+
+```sh
+export PYTHONPATH=src
+out=$(mktemp -d)
+python3 -m lean_model_lab school study --candidate postings --seeds 1,2,3,4,5 --output "$out/all.json"
+python3 -m lean_model_lab school verify --input "$out/all.json"
+python3 -m lean_model_lab school replay --input "$out/all.json" --output "$out/replay.json"
+```
+
+The v2 schedule runs three candidates in order. It retains the original shortcut, the prefix correction and the all-word index, each against a new matched reference at every seed. The v1 schedule and checks remain available for older files. Use `postings` in the returned proposal to review this alternative. Compare the count of scored references with setup and measured elapsed time. Index lookups, merging hits and sorting cost time even if the comparison count goes down.
+
+The additional development cases informed this design. Passing them again checks a repair. Only a new independent challenge can further test generalization.

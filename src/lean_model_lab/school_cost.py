@@ -14,6 +14,7 @@ from .contracts import ContractError, digest, integer, keys
 DRAWS = 2000
 RESAMPLE_SEED = 20261211
 VERSION = 'school-study-v1'
+POSTINGS_VERSION = 'school-study-v2'
 
 
 def interval(values):
@@ -42,10 +43,12 @@ def _plan(profile, seeds, correction):
         integer(seed, 0, 2**32 - 1, 'seed')
     if len(set(seeds)) != len(seeds):
         raise ContractError('duplicate seed')
-    if correction not in ('indexed', 'full'):
-        raise ContractError('choose indexed or full for the correction')
-    return {'profile': copy.deepcopy(profile), 'seeds': seeds[:],
-            'methods': [school.suggest(profile)['candidate'], correction]}
+    if correction not in ('indexed', 'full', 'postings'):
+        raise ContractError('choose indexed, postings or full for the correction')
+    methods = [school.suggest(profile)['candidate']]
+    if correction == 'postings':
+        methods.append('indexed')
+    return {'profile': copy.deepcopy(profile), 'seeds': seeds[:], 'methods': methods + [correction]}
 
 
 def _summary(plan, trials):
@@ -84,7 +87,8 @@ def study(profile, seeds, correction='indexed'):
     plan = _plan(profile, seeds, correction)
     plan_digest = digest(plan)
     trials = [school.compare(plan['profile'], m, s) for m in plan['methods'] for s in plan['seeds']]
-    report = {'version': VERSION, 'plan': plan, 'plan_digest': plan_digest, 'trials': trials,
+    version = POSTINGS_VERSION if correction == 'postings' else VERSION
+    report = {'version': version, 'plan': plan, 'plan_digest': plan_digest, 'trials': trials,
               'machine': {'os': platform.system(), 'arch': platform.machine(),
                           'python': platform.python_version()},
               'summary': _summary(plan, trials)}
@@ -139,11 +143,13 @@ def verify(record):
         keys(record['machine'], {'os', 'arch', 'python'}, 'machine')
         _require(all(isinstance(v, str) and len(v) <= 128 for v in record['machine'].values()),
                  'invalid machine descriptor')
-        _require(record['version'] == VERSION, 'unknown study version')
         _require(digest({k: v for k, v in record.items() if k != 'digest'}) == record['digest'],
                  'study digest mismatch')
         p = record['plan']
-        plan = _plan(p['profile'], p['seeds'], p['methods'][1])
+        correction = p['methods'][-1]
+        expected_version = POSTINGS_VERSION if correction == 'postings' else VERSION
+        _require(record['version'] == expected_version, 'incorrect study version')
+        plan = _plan(p['profile'], p['seeds'], correction)
         _require(digest(plan) == digest(p) == record['plan_digest'], 'plan mismatch')
         schedule = [(m, s) for m in plan['methods'] for s in plan['seeds']]
         trials = record['trials']
