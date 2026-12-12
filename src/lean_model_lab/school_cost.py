@@ -153,7 +153,13 @@ def _check_trial(row, plan, seed, method, differences, *, legacy):
         _require(arm['method'] == expected, 'unexpected method')
         integer(arm['wall_ns'], 1, 2**63 - 1, 'worker wall time')
         charged += arm['wall_ns']
-        if 'error' not in arm:
+        if 'error' in arm:
+            keys(arm, {'method', 'wall_ns', 'error'}, 'failed worker')
+            _require(isinstance(arm['error'], str) and 0 < len(arm['error']) <= 128, 'invalid failure')
+        else:
+            keys(arm, {'method', 'wall_ns', 'predictions', 'work_digest', 'setup_ns',
+                       'predict_ns', 'evaluate_ns', 'peak_bytes', 'correct', 'comparisons',
+                       'slices'}, 'measured worker')
             for field in ('setup_ns', 'predict_ns', 'evaluate_ns'):
                 integer(arm[field], 0, 2**63 - 1, field)
             _require(arm['setup_ns'] + arm['predict_ns'] <= arm['wall_ns'], 'truncated worker time')
