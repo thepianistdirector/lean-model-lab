@@ -11322,7 +11322,7 @@
   "direction": {
     "updatedDate": "2026-12-11",
     "whatChangesForUsers": "An outsider can replay a bounded study and tell where an idea costs more than it saves.",
-    "northStar": "Give one researcher with a laptop the tools to challenge a 10× efficiency claim. A second person should be able to find the losing cases, check the costs and repeat the test.",
+    "northStar": "By 2036, let a school or small company run useful AI locally that once required a data center. Seek a tenfold reduction in a named lifecycle resource at comparable quality. Disclose every tradeoff from training through deployment.",
     "firstUsers": "Independent researchers and ML/systems engineers who want to test efficiency and quality ideas without hype and reproduce studies on modest hardware (CPU or a single GPU).",
     "v1Proof": "An external contributor can clone the repository, run the full workflow (catalog -> proposal -> recipe -> evaluation/workbench) smoothly, and reproduce at least one bounded study with verifiable costs and quality.",
     "outOfScope": "Paid cloud or GPU spend, distributed multi-node clusters or training frontier-scale LLMs at this stage, and multi-user SaaS dashboards (100% local-first and offline-reproducible).",
@@ -11374,7 +11374,8 @@
         "observableOutcomes": [
           "Time a fresh clone walkthrough and target a model-free smoke check under 15 seconds.",
           "Replay one synthetic bundle offline. Reject altered costs, missing runs and mismatched work.",
-          "Prepare two ten-seed studies with prior rules and retain every failure."
+          "Prepare two ten-seed studies with prior rules and retain every failure.",
+          "Challenge a local agent recommendation on a 32 MiB CPU task. Reject a hidden language regression and preserve the correction."
         ]
       },
       {
@@ -11385,14 +11386,16 @@
         "userCanDo": "Move the same question from Python to one optional device and locate the first size where it loses or no longer fits.",
         "whatShips": [
           "Immutable training recipe contract and deterministic stdlib-only reference trainer (`src/lean_model_lab/training.py`) with SGD/AdamW, held-out loss, and explicit nonconvergence reporting.",
-          "Paired architecture and optimizer ablation harness (`training_ablation.py`) measuring time-to-target-loss and quality-at-fixed-compute across matched seeds.",
+          "Q-007 pairs tiny CPU runs at equal steps, targets, evaluation schedules and wall ceilings. Q-008 checks each ledger. Q-073 separately tests operation budgets. Matching tokens alone cannot establish equal compute.",
           "Independent training evaluator and adversarial falsifier suite (`training_evidence.py`) catching data leakage, dropped steps, hidden eval/compile time, and silent NaN recovery.",
-          "Optional single-GPU PyTorch/MLX training bridge scaling verified toy hypotheses to 1M-150M+ parameter models on commodity hardware."
+          "Plan a single-device bridge to PyTorch or MLX. A design for 1M to 150M parameters is not measured scaling evidence."
         ],
         "observableOutcomes": [
           "Check PyTorch and MLX against reference vectors before comparing costs. Record skips explicitly.",
-          "Plan 1M to 150M parameters, refuse unsafe sizes and compare at least three feasible sizes at equal tuning budgets.",
-          "Report time to a fixed loss, peak memory, operation estimates and failed attempts per arm."
+          "Design matched studies from 1M to 150M parameters. Label projections, refuse unsafe sizes and compare only within approved resources.",
+          "Report time to a fixed loss, peak memory, operation estimates and failed attempts per arm.",
+          "Use two compatible agent clients on one versioned contract. Count every tuning attempt, failure and seed before estimating savings.",
+          "Show loss, time to target or NOT_REACHED, full wall time, peak RSS or UNAVAILABLE and failures per seed. Test the paired interval on a null example (Q-076)."
         ]
       },
       {
@@ -11409,7 +11412,9 @@
         "observableOutcomes": [
           "Repeat one registered workload on two engines with identical requests, tokenizer and output policy.",
           "Reject a shortened output. Include startup, retries and evaluation. Report sensor boundaries or UNAVAILABLE.",
-          "Publish only after approval and include the worst latency and quality regression."
+          "Publish only after approval and include the worst latency and quality regression.",
+          "Switch agents midway. Restore the same study offline from a selective export and reject a stale proposal without losing manual edits.",
+          "Run the matched scaling plan only where approved. Report each measured size separately from extrapolations and skipped sizes."
         ]
       },
       {
@@ -11419,14 +11424,17 @@
         "status": "BLOCKED ON M1-M4 + OWNER APPROVAL",
         "userCanDo": "Give an independent lab a one-command replay and a reason to doubt the strongest claim.",
         "whatShips": [
-          "Expanded source-backed catalog covering 50+ training and inference technique families with explicit composition hazard rules and applicability envelopes.",
+          "Expand the catalog to 50+ techniques across training and inference. Document conflicting combinations and support limits.",
           "Automated hypothesis-to-falsifier-to-ablation research workflow compiling reproducible offline manuscripts and interactive HTML workbenches.",
           "Owner-authorized public v1.0+ release artifacts and native Tanduna roadmap/quests publication."
         ],
         "observableOutcomes": [
           "Cover 50+ techniques and propose a falsifier for each selected mechanism. Require human review before execution.",
-          "Target ten external reproductions. Count disagreements, failed attempts and distinct reviewers separately.",
-          "Attempt one independent confirmation or refutation of a proposed 10× gain. Require external evidence and owner sign-off for release."
+          "Target independent reruns of ten distinct studies. Count each study once with a linked report and matching inputs. Report agreements, disputes, blocked attempts and distinct reviewers separately. A blocked attempt cannot count toward ten.",
+          "Test a claimed time saving at a fixed loss. If a matched replay on a second supported CPU misses the target or fails the registered saving rule, the claim does not hold on both machines.",
+          "Attempt one independent confirmation or refutation of a proposed 10× gain. Require external evidence and owner sign-off for release.",
+          "An independent contributor extends one method through the agent interface and supplies a counterexample on a fresh workload.",
+          "Q-075 fixes the decision rule. Q-076 reports the paired interval and null cases. Q-085 reruns the bundle. Q-070 records the outside verdict with the study hash and machine fingerprint."
         ]
       }
     ],
@@ -11437,6 +11445,11 @@
           "heading": "Next 3 months · Six demos",
           "body": "**Wave 1 · Dec 8–21: Can a cheaper optimizer lose?**\n\nCompare two optimizers on identical examples. Trace a failed seed and distinguish wall time, memory and unavailable energy. Catalog and adapter work can proceed independently. Stop if a missing evaluation passes audit or an unfinished pair earns a win.\n\n**Wave 2 · Dec 22–Jan 4: Repeat the first run from a clean checkout**\n\nFollow the tutorial, inspect catalog support and recover from one bad input without downloading weights. Stop if a documented command fails or a missing source passes.\n\n**Wave 3 · Jan 5–18: Find the altered number in a study**\n\nCheck the demo offline, trace a cell to raw evidence and share a reproduction report. Stop if a changed row escapes detection or a table check counts as a model rerun.\n\n**Wave 4 · Jan 19–Feb 1: Change one training rule and replay it**\n\nTrain on a known-answer task, resume at a checkpoint and inspect the curve. Architecture and tokenization extensions use separate controls. Stop if resume changes the weights or tuning sees test text.\n\n**Wave 5 · Feb 2–15: Challenge a result before accepting it**\n\nRegister a comparison, account for all seeds and costs, then rerun its bundle with a deliberate defect. Stop if a missing seed passes, an interval hides failures or an edited bundle reruns.\n\n**Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses**\n\nPrepare ten-seed optimizer and normalization studies. Check optional engine parity and measure mechanism overhead separately before generalizing. Stop if a claim lacks a prior decision rule, a matched baseline or an approval for publication.",
           "inReadme": true
+        },
+        {
+          "heading": "School pilot · Six two-week acceptance tests",
+          "body": "The pilot follows the same six windows alongside the existing commitments. These are proposed exercises. The [quarter plan](tanduna/quarter-plan.json) includes first tests, scope limits and prospective verification commands. No native task is reassigned.\n\n**Set a floor for each language** · Reject 11/12 overall when Portuguese scores 1/2. Keep the 32 MiB ceiling fixed. Suggest a cheaper lookup and expose its mistaken answer. Related work includes Q-007, Q-008.\n\n**Recover the cost of a bad suggestion** · Retain rejected and failed attempts. Removing a trial must invalidate the total. Propose a correction without dropping the cost of the first choice. Related work includes Q-074, Q-084.\n\n**Rebuild a tiny reference** · Reconstruct identical answers and work IDs from the same versioned input. Explain the reference and reproduce one prediction offline. Related work includes Q-020, Q-065, Q-068.\n\n**Inspect each seed** · Match inputs, keep startup and evaluation, and report per-seed wall time, memory and missing sensors. Identify the worst language and trace it to one example. Related work includes Q-007, Q-011, Q-073.\n\n**Keep a null result** · Show the interval around zero and the failed seeds. Refuse a winner when the evidence is insufficient. Return a proposal that a human can preview, correct or reject. Related work includes Q-075, Q-076.\n\n**Try a second CPU** · Record an independent disagreement or a blocked run separately from a successful reproduction. Hand the inputs to another client without credentials and restore from a disconnected copy. Related work includes Q-070, Q-085.",
+          "inReadme": false
         }
       ]
     }

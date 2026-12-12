@@ -1,6 +1,8 @@
 # Lean Model Lab
 
-**Would a cheaper training rule still look good if it had to do the same work?** If you work independently, start on a laptop. Train a tiny character predictor on synthetic sentences, change one optimizer and check what the cheaper rule costs in prediction errors.
+**How much useful AI fits on the hardware you own?** A school has one CPU and a 32 MiB process budget for routing questions. It needs at least 90% accuracy in **each** language. A shortcut gets 11 of 12 right, yet misses one of two Portuguese questions. Reject it.
+
+That is the [design exercise](docs/SCHOOL-LAB.md). Today, start with a synthetic character predictor on your laptop. Change one training rule and check what the cheaper rule costs in errors.
 
 [Work through the comparison](docs/CPU-EXAMPLE.md) · [Find a quest](https://tanduna.com/projects/lean-model-lab) · [Check the evidence](PROGRESS.md)
 
@@ -30,9 +32,19 @@ One run checks the plumbing. It cannot establish a speedup, uncertainty across s
 - Inspect [three bounded CPU investigations](docs/release/FINDINGS-OVERVIEW.md), including a negative context-slicing result. Inference requires separately prepared weights and a pinned llama.cpp build. [Package instructions](docs/FIRST-RUN-V1.md) apply to the local candidate.
 - GPU training, automatic claim audits and one-command independent study replay are targets. Public release and external validation [remain open](BLOCKERS.md).
 
+### How a comparison can come up empty
+
+For each seed, match the data, updates, targets, evaluation schedule and wall ceiling. Keep failures. Report final loss, time to target, total wall time and peak memory when available. Estimate uncertainty across paired seeds. Equal work here does not guarantee equal operations.
+
+**Illustrative null result.** Give the [draft summary function](https://github.com/thepianistdirector/lean-model-lab/blob/b36769176ec35027a466f5273e3a985b82b92098/src/lean_model_lab/training_ablation.py) five synthetic loss differences (candidate minus baseline) of −0.02, −0.01, 0, +0.01 and +0.02. The mean is zero. The paired 95% bootstrap interval spans −0.012 to +0.012 with 2,000 draws and seed 20261211. This example shows no clear advantage and cannot establish equivalence. These are invented inputs for checking the summary.
+
+**What could an outsider disprove?** Suppose a rule claims to reach the same loss sooner on both supported CPUs. Repeat the registered comparison on the second machine with the same inputs and budgets. A valid run that misses the loss target or fails the promised saving under the original decision rule disproves that two-machine claim. Record a blocked run separately.
+
 ## Where this goes
 
-Give one researcher with a laptop the tools to challenge a 10× efficiency claim. A second person should be able to find the losing cases, check the costs and repeat the test.
+By 2036, let a school or small company run useful AI locally that once required a data center. Seek a tenfold reduction in a named lifecycle resource at comparable quality. Disclose every tradeoff from training through deployment.
+
+[Follow the six school pilot tests](ROADMAP.md#school-pilot--six-two-week-acceptance-tests) alongside the existing research commitments.
 
 ### Next 3 months · Six demos
 
@@ -60,7 +72,9 @@ Register a comparison, account for all seeds and costs, then rerun its bundle wi
 
 Prepare ten-seed optimizer and normalization studies. Check optional engine parity and measure mechanism overhead separately before generalizing. Stop if a claim lacks a prior decision rule, a matched baseline or an approval for publication.
 
-### Targets through November 2027
+### First twelve months from adoption
+
+The original dates below are planning windows. Each quarter has an exit test in the [roadmap](ROADMAP.md).
 
 | Quarter | What a researcher should be able to do |
 | --- | --- |
@@ -71,9 +85,9 @@ Prepare ten-seed optimizer and normalization studies. Check optional engine pari
 
 **12 months** · An outsider can replay a bounded study and tell where an idea costs more than it saves.
 
-**3 years** · Compare hundreds of rerunnable studies across hardware families, including contradictory results.
+**3 years** · By 2029, an open atlas predicts which combinations fit a device and a quality floor. Check predictions against new workloads and record where they fail.
 
-**5 years** · Trace a method from its first failed trial to adoption in an open tool.
+**5 years** · By 2031, an independent discovery or refutation changes an established training or inference stack. Trace the change to a reproducible study.
 
 See [success criteria](ROADMAP.md), [quest contracts](tanduna/quests.json) and the [release ledger](TASKS.md). The six demos group work across published plans. Always check live prerequisites.
 

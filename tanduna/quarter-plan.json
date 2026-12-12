@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectSlug": "lean-model-lab",
-  "purpose": "Six proposed demos for the 46 open quests. Dates are planning windows. Preserve the four published plans, original wave membership and all replacement links on Tanduna.",
+  "purpose": "Six existing delivery groups plus six proposed pilot tests in the same two-week windows. Keep the four published plans, dates, task identities and replacement history. Pilot commands apply once their implementations land.",
   "publishedPlans": [
     "tpub_c456877a50d6a3b14288ae598309d4f5",
     "tpub_eb4faa97b95c3d13d4cbc3793100239f",
@@ -46,7 +46,20 @@
         }
       ],
       "demo": "Compare two optimizers on identical examples. Trace a failed seed and distinguish wall time, memory and unavailable energy. Catalog and adapter work can proceed independently.",
-      "reject_if": "A missing evaluation passes audit or an unfinished pair earns a win."
+      "reject_if": "A missing evaluation passes audit or an unfinished pair earns a win.",
+      "pilot": {
+        "title": "Set a floor for each language",
+        "acceptance": "Reject 11/12 overall when Portuguese scores 1/2. Keep the 32 MiB ceiling fixed.",
+        "agent": "Suggest a cheaper lookup and expose its mistaken answer.",
+        "first_test": "Make a pooled-only scorer pass the wrong answer.",
+        "scope": "Synthetic school routing and two per-language scores",
+        "excludes": "External models or grading students",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school.py -v",
+        "related": [
+          "Q-007",
+          "Q-008"
+        ]
+      }
     },
     {
       "name": "Wave 2 · Dec 22–Jan 4: Repeat the first run from a clean checkout",
@@ -75,7 +88,20 @@
         }
       ],
       "demo": "Follow the tutorial, inspect catalog support and recover from one bad input without downloading weights.",
-      "reject_if": "A documented command fails or a missing source passes."
+      "reject_if": "A documented command fails or a missing source passes.",
+      "pilot": {
+        "title": "Recover the cost of a bad suggestion",
+        "acceptance": "Retain rejected and failed attempts. Removing a trial must invalidate the total.",
+        "agent": "Propose a correction without dropping the cost of the first choice.",
+        "first_test": "Delete the first trial from a synthetic log.",
+        "scope": "Search cost and retry accounting",
+        "excludes": "Changing the quality floor",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_cost.py -v",
+        "related": [
+          "Q-074",
+          "Q-084"
+        ]
+      }
     },
     {
       "name": "Wave 3 · Jan 5–18: Find the altered number in a study",
@@ -119,7 +145,21 @@
         }
       ],
       "demo": "Check the demo offline, trace a cell to raw evidence and share a reproduction report.",
-      "reject_if": "A changed row escapes detection or a table check counts as a model rerun."
+      "reject_if": "A changed row escapes detection or a table check counts as a model rerun.",
+      "pilot": {
+        "title": "Rebuild a tiny reference",
+        "acceptance": "Reconstruct identical answers and work IDs from the same versioned input.",
+        "agent": "Explain the reference and reproduce one prediction offline.",
+        "first_test": "Swap one input while keeping its identifier.",
+        "scope": "Reference replay and a manifest",
+        "excludes": "Weight downloads or live services",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school.py -v",
+        "related": [
+          "Q-020",
+          "Q-065",
+          "Q-068"
+        ]
+      }
     },
     {
       "name": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
@@ -178,7 +218,21 @@
         }
       ],
       "demo": "Train on a known-answer task, resume at a checkpoint and inspect the curve. Architecture and tokenization extensions use separate controls.",
-      "reject_if": "Resume changes the weights or tuning sees test text."
+      "reject_if": "Resume changes the weights or tuning sees test text.",
+      "pilot": {
+        "title": "Inspect each seed",
+        "acceptance": "Match inputs, keep startup and evaluation, and report per-seed wall time, memory and missing sensors.",
+        "agent": "Identify the worst language and trace it to one example.",
+        "first_test": "Alter a seed or remove an evaluation.",
+        "scope": "Paired development ledgers",
+        "excludes": "Comparisons across unequal work",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_cost.py -v",
+        "related": [
+          "Q-007",
+          "Q-011",
+          "Q-073"
+        ]
+      }
     },
     {
       "name": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
@@ -232,7 +286,20 @@
         }
       ],
       "demo": "Register a comparison, account for all seeds and costs, then rerun its bundle with a deliberate defect.",
-      "reject_if": "A missing seed passes, an interval hides failures or an edited bundle reruns."
+      "reject_if": "A missing seed passes, an interval hides failures or an edited bundle reruns.",
+      "pilot": {
+        "title": "Keep a null result",
+        "acceptance": "Show the interval around zero and the failed seeds. Refuse a winner when the evidence is insufficient.",
+        "agent": "Return a proposal that a human can preview, correct or reject.",
+        "first_test": "Supply tied loss differences and one incomplete pair.",
+        "scope": "Interpretation and portable review",
+        "excludes": "Moving a threshold after seeing results",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_exchange.py -v",
+        "related": [
+          "Q-075",
+          "Q-076"
+        ]
+      }
     },
     {
       "name": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
@@ -291,7 +358,20 @@
         }
       ],
       "demo": "Prepare ten-seed optimizer and normalization studies. Check optional engine parity and measure mechanism overhead separately before generalizing.",
-      "reject_if": "A claim lacks a prior decision rule, a matched baseline or an approval for publication."
+      "reject_if": "A claim lacks a prior decision rule, a matched baseline or an approval for publication.",
+      "pilot": {
+        "title": "Try a second CPU",
+        "acceptance": "Record an independent disagreement or a blocked run separately from a successful reproduction.",
+        "agent": "Hand the inputs to another client without credentials and restore from a disconnected copy.",
+        "first_test": "Change the workload hash before replay.",
+        "scope": "Reproduction report and counterexample",
+        "excludes": "Counting a same-host replay as external proof",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_replay.py -v",
+        "related": [
+          "Q-070",
+          "Q-085"
+        ]
+      }
     }
   ]
 }

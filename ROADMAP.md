@@ -35,17 +35,34 @@ Register a comparison, account for all seeds and costs, then rerun its bundle wi
 Prepare ten-seed optimizer and normalization studies. Check optional engine parity and measure mechanism overhead separately before generalizing. Stop if a claim lacks a prior decision rule, a matched baseline or an approval for publication.
 
 
+### School pilot · Six two-week acceptance tests
+
+The pilot follows the same six windows alongside the existing commitments. These are proposed exercises. The [quarter plan](tanduna/quarter-plan.json) includes first tests, scope limits and prospective verification commands. No native task is reassigned.
+
+**Set a floor for each language** · Reject 11/12 overall when Portuguese scores 1/2. Keep the 32 MiB ceiling fixed. Suggest a cheaper lookup and expose its mistaken answer. Related work includes Q-007, Q-008.
+
+**Recover the cost of a bad suggestion** · Retain rejected and failed attempts. Removing a trial must invalidate the total. Propose a correction without dropping the cost of the first choice. Related work includes Q-074, Q-084.
+
+**Rebuild a tiny reference** · Reconstruct identical answers and work IDs from the same versioned input. Explain the reference and reproduce one prediction offline. Related work includes Q-020, Q-065, Q-068.
+
+**Inspect each seed** · Match inputs, keep startup and evaluation, and report per-seed wall time, memory and missing sensors. Identify the worst language and trace it to one example. Related work includes Q-007, Q-011, Q-073.
+
+**Keep a null result** · Show the interval around zero and the failed seeds. Refuse a winner when the evidence is insufficient. Return a proposal that a human can preview, correct or reject. Related work includes Q-075, Q-076.
+
+**Try a second CPU** · Record an independent disagreement or a blocked run separately from a successful reproduction. Hand the inputs to another client without credentials and restore from a disconnected copy. Related work includes Q-070, Q-085.
+
+
 ## Long-term roadmap
 
 Generated from [tanduna/roadmap.json](tanduna/roadmap.json), the proposed public targets. Check live publication separately.
 
 
-Give one researcher with a laptop the tools to challenge a 10× efficiency claim. A second person should be able to find the losing cases, check the costs and repeat the test.
+By 2036, let a school or small company run useful AI locally that once required a data center. Seek a tenfold reduction in a named lifecycle resource at comparable quality. Disclose every tradeoff from training through deployment.
 
 
 ### In 5 years
 
-Trace a method from its first failed trial to adoption in an open tool.
+By 2031, an independent discovery or refutation changes an established training or inference stack. Trace the change to a reproducible study.
 
 
 - Target one downstream adoption with reproducible evidence and a documented limit.
@@ -56,7 +73,7 @@ Trace a method from its first failed trial to adoption in an open tool.
 
 ### In 3 years
 
-Compare hundreds of rerunnable studies across hardware families, including contradictory results.
+By 2029, an open atlas predicts which combinations fit a device and a quality floor. Check predictions against new workloads and record where they fail.
 
 
 - Index failed and confirmed studies under the same evidence rules.
@@ -89,6 +106,8 @@ Run a CPU comparison in ten minutes, then catch a missing seed in a shared repor
 
 - Prepare two ten-seed studies with prior rules and retain every failure.
 
+- Challenge a local agent recommendation on a 32 MiB CPU task. Reject a hidden language regression and preserve the correction.
+
 
 
 #### Q2 · Mar–May 2027 (next): Find where the idea stops working
@@ -98,9 +117,11 @@ Move the same question from Python to one optional device and locate the first s
 
 - Check PyTorch and MLX against reference vectors before comparing costs. Record skips explicitly.
 
-- Plan 1M to 150M parameters, refuse unsafe sizes and compare at least three feasible sizes at equal tuning budgets.
+- Design matched studies from 1M to 150M parameters. Label projections, refuse unsafe sizes and compare only within approved resources.
 
 - Report time to a fixed loss, peak memory, operation estimates and failed attempts per arm.
+
+- Use two compatible agent clients on one versioned contract. Count every tuning attempt, failure and seed before estimating savings.
 
 
 
@@ -115,6 +136,10 @@ Check whether the same serving change survives a second engine and a strict outp
 
 - Publish only after approval and include the worst latency and quality regression.
 
+- Switch agents midway. Restore the same study offline from a selective export and reject a stale proposal without losing manual edits.
+
+- Run the matched scaling plan only where approved. Report each measured size separately from extrapolations and skipped sizes.
+
 
 
 #### Q4 · Sep–Nov 2027 (later): Let outsiders challenge the result
@@ -124,9 +149,13 @@ Give an independent lab a one-command replay and a reason to doubt the strongest
 
 - Cover 50+ techniques and propose a falsifier for each selected mechanism. Require human review before execution.
 
-- Target ten external reproductions. Count disagreements, failed attempts and distinct reviewers separately.
+- Target independent reruns of ten distinct studies. Count each study once with a linked report and matching inputs. Report agreements, disputes, blocked attempts and distinct reviewers separately. A blocked attempt cannot count toward ten.
+
+- Test a claimed time saving at a fixed loss. If a matched replay on a second supported CPU misses the target or fails the registered saving rule, the claim does not hold on both machines.
 
 - Attempt one independent confirmation or refutation of a proposed 10× gain. Require external evidence and owner sign-off for release.
+
+- An independent contributor extends one method through the agent interface and supplies a counterexample on a fresh workload.
 
 
 
@@ -137,7 +166,7 @@ An outsider can replay a bounded study and tell where an idea costs more than it
 
 ### North Star Target (Month 12)
 
-Give one researcher with a laptop the tools to challenge a 10× efficiency claim. A second person should be able to find the losing cases, check the costs and repeat the test.
+By 2036, let a school or small company run useful AI locally that once required a data center. Seek a tenfold reduction in a named lifecycle resource at comparable quality. Disclose every tradeoff from training through deployment.
 
 
 - **Primary users & contributors:** Independent researchers and ML/systems engineers who want to test efficiency and quality ideas without hype and reproduce studies on modest hardware (CPU or a single GPU).
@@ -211,6 +240,8 @@ Give one researcher with a laptop the tools to challenge a 10× efficiency claim
 
   - Prepare two ten-seed studies with prior rules and retain every failure.
 
+  - Challenge a local agent recommendation on a 32 MiB CPU task. Reject a hidden language regression and preserve the correction.
+
 ### M3: Compare training rules on one machine (IN PROGRESS)
 
 - **Quarter / Horizon:** Q2 (Months 4-6)
@@ -221,19 +252,23 @@ Give one researcher with a laptop the tools to challenge a 10× efficiency claim
 
   - Immutable training recipe contract and deterministic stdlib-only reference trainer (`src/lean_model_lab/training.py`) with SGD/AdamW, held-out loss, and explicit nonconvergence reporting.
 
-  - Paired architecture and optimizer ablation harness (`training_ablation.py`) measuring time-to-target-loss and quality-at-fixed-compute across matched seeds.
+  - Q-007 pairs tiny CPU runs at equal steps, targets, evaluation schedules and wall ceilings. Q-008 checks each ledger. Q-073 separately tests operation budgets. Matching tokens alone cannot establish equal compute.
 
   - Independent training evaluator and adversarial falsifier suite (`training_evidence.py`) catching data leakage, dropped steps, hidden eval/compile time, and silent NaN recovery.
 
-  - Optional single-GPU PyTorch/MLX training bridge scaling verified toy hypotheses to 1M-150M+ parameter models on commodity hardware.
+  - Plan a single-device bridge to PyTorch or MLX. A design for 1M to 150M parameters is not measured scaling evidence.
 
 - **Observable outcomes:**
 
   - Check PyTorch and MLX against reference vectors before comparing costs. Record skips explicitly.
 
-  - Plan 1M to 150M parameters, refuse unsafe sizes and compare at least three feasible sizes at equal tuning budgets.
+  - Design matched studies from 1M to 150M parameters. Label projections, refuse unsafe sizes and compare only within approved resources.
 
   - Report time to a fixed loss, peak memory, operation estimates and failed attempts per arm.
+
+  - Use two compatible agent clients on one versioned contract. Count every tuning attempt, failure and seed before estimating savings.
+
+  - Show loss, time to target or NOT_REACHED, full wall time, peak RSS or UNAVAILABLE and failures per seed. Test the paired interval on a null example (Q-076).
 
 ### M4: Check serving costs across engines (PLANNED)
 
@@ -257,6 +292,10 @@ Give one researcher with a laptop the tools to challenge a 10× efficiency claim
 
   - Publish only after approval and include the worst latency and quality regression.
 
+  - Switch agents midway. Restore the same study offline from a selective export and reject a stale proposal without losing manual edits.
+
+  - Run the matched scaling plan only where approved. Report each measured size separately from extrapolations and skipped sizes.
+
 ### M5: Invite independent attempts to refute a result (BLOCKED ON M1-M4 + OWNER APPROVAL)
 
 - **Quarter / Horizon:** Q4 (Months 10-12)
@@ -265,7 +304,7 @@ Give one researcher with a laptop the tools to challenge a 10× efficiency claim
 
 - **What ships:**
 
-  - Expanded source-backed catalog covering 50+ training and inference technique families with explicit composition hazard rules and applicability envelopes.
+  - Expand the catalog to 50+ techniques across training and inference. Document conflicting combinations and support limits.
 
   - Automated hypothesis-to-falsifier-to-ablation research workflow compiling reproducible offline manuscripts and interactive HTML workbenches.
 
@@ -275,9 +314,15 @@ Give one researcher with a laptop the tools to challenge a 10× efficiency claim
 
   - Cover 50+ techniques and propose a falsifier for each selected mechanism. Require human review before execution.
 
-  - Target ten external reproductions. Count disagreements, failed attempts and distinct reviewers separately.
+  - Target independent reruns of ten distinct studies. Count each study once with a linked report and matching inputs. Report agreements, disputes, blocked attempts and distinct reviewers separately. A blocked attempt cannot count toward ten.
+
+  - Test a claimed time saving at a fixed loss. If a matched replay on a second supported CPU misses the target or fails the registered saving rule, the claim does not hold on both machines.
 
   - Attempt one independent confirmation or refutation of a proposed 10× gain. Require external evidence and owner sign-off for release.
+
+  - An independent contributor extends one method through the agent interface and supplies a counterexample on a fresh workload.
+
+  - Q-075 fixes the decision rule. Q-076 reports the paired interval and null cases. Q-085 reruns the bundle. Q-070 records the outside verdict with the study hash and machine fingerprint.
 
 
 ## Detailed Historical Wave Ledger
