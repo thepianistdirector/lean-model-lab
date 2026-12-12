@@ -5,194 +5,168 @@ Generated from [plan/tasks.json](plan/tasks.json); edit the canonical ledger, th
 
 ## The plan in plain words
 
-Lean Model Lab lets one person with an ordinary laptop, or a single gaming graphics card, test ideas for making AI language models cheaper, faster or smarter, and find out honestly whether those ideas work.
-
-Big claims about AI efficiency usually come from labs with huge budgets, and outsiders can rarely check them. Here, every experiment is compared fairly against a baseline, every cost is counted, failed attempts are kept, and every result is exported with its full evidence. A one-command re-check that anyone can run is planned for January. Free and open source (AGPL-3.0), and everything runs on your own machine.
+Start with the [CPU example](README.md). These are proposed demos. The [quarter plan](tanduna/quarter-plan.json) groups the [quest contracts](tanduna/quests.json). The detailed release ledger below has a separate history.
 
 
-### What this changes for you
+### Next 3 months · Six demos
 
-Today, if you have an idea for training or running language models more efficiently, you need a large budget to test it, and if someone else claims a breakthrough you usually cannot verify it. With Lean Model Lab you can try your idea on the computer you already own, see a fair side-by-side comparison with everything counted (start-up time, evaluation time, retries and failures), and hand other people a sealed package of your evidence that they can re-check in minutes. Ideas that do not work get recorded too, so nobody has to waste time on them again.
+**Wave 1 · Dec 8–21: Can a cheaper optimizer lose?**
 
+Compare two optimizers on identical examples. Trace a failed seed and distinguish wall time, memory and unavailable energy. Catalog and adapter work can proceed independently. Stop if a missing evaluation passes audit or an unfinished pair earns a win.
 
-### Who it is for
+**Wave 2 · Dec 22–Jan 4: Repeat the first run from a clean checkout**
 
-Independent researchers, students and software engineers who want to test ideas about how language models are trained or run, without a data centre and without hype. You need Python and a normal computer; a single graphics card helps for larger experiments later but is not required to start.
+Follow the tutorial, inspect catalog support and recover from one bad input without downloading weights. Stop if a documented command fails or a missing source passes.
 
+**Wave 3 · Jan 5–18: Find the altered number in a study**
 
-### What works today
+Check the demo offline, trace a cell to raw evidence and share a reproduction report. Stop if a changed row escapes detection or a table check counts as a model rerun.
 
-- A machine check that tells you in seconds whether your computer is ready.
-- A catalog of 40 known efficiency techniques, each with its published sources and the known ways they conflict with each other.
-- A way to write down an experiment plan and seal it, so it cannot be quietly changed after you see the results.
-- Fair comparisons of a small open model running on your own processor, with every cost counted and an offline report you open in a browser.
-- Crash-safe runs: an interrupted experiment can be recovered without losing or inventing data.
-- A tiny language-model trainer written in plain Python, for trying training ideas in seconds on a laptop.
+**Wave 4 · Jan 19–Feb 1: Change one training rule and replay it**
 
+Train on a known-answer task, resume at a checkpoint and inspect the curve. Architecture and tokenization extensions use separate controls. Stop if resume changes the weights or tuning sees test text.
 
-### What does not exist yet
+**Wave 5 · Feb 2–15: Challenge a result before accepting it**
 
-- Training on a graphics card, and running models on engines other than the one supported today.
-- Measured energy use.
-- A one-command check of someone else's published study.
-- Many-seed training comparisons with automatic checks for cherry-picking.
-- Any independently confirmed breakthrough. That is the point of the project, and the roadmap below is how we get there.
-- A public release package. The current version is a release candidate.
+Register a comparison, account for all seeds and costs, then rerun its bundle with a deliberate defect. Stop if a missing seed passes, an interval hides failures or an edited bundle reruns.
+
+**Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses**
+
+Prepare ten-seed optimizer and normalization studies. Check optional engine parity and measure mechanism overhead separately before generalizing. Stop if a claim lacks a prior decision rule, a matched baseline or an approval for publication.
 
 
-### How you can help
+### School pilot · Six two-week acceptance tests
 
-Pick a quest. Each quest is a small, clearly defined piece of work with a goal, step-by-step instructions, a checklist and one test command that tells you when you are done. Most need only Python and a laptop, and many are marked as good first issues. Re-checking someone else's result, or reporting that an idea did not work, counts as much as writing code. Read the contributing guide on GitHub, claim a quest here or on GitHub, and open one focused pull request.
+The pilot follows the same six windows alongside the existing commitments. These are proposed exercises. The [quarter plan](tanduna/quarter-plan.json) includes first tests, scope limits and prospective verification commands. No native task is reassigned.
 
+**Set a floor for each language** · Reject 11/12 overall when Portuguese scores 1/2. Keep the 32 MiB ceiling fixed. Suggest a cheaper lookup and expose its mistaken answer. Related work includes Q-007, Q-008.
 
-### Next 3 months (December 2026 to February 2027)
+**Recover the cost of a bad suggestion** · Retain rejected and failed attempts. Removing a trial must invalidate the total. Propose a correction without dropping the cost of the first choice. Related work includes Q-074, Q-084.
 
-**Month 1, December: open the doors.** The first wave, *The everyday tools contributors asked for first* (Dec 8 to 21), brings a faster resource monitor that no longer skews timings, paired training comparisons on equal seeds and budgets, audits that reject gamed training results, measured energy (or a plain `UNAVAILABLE`), more catalog entries, and one engine interface that runs inference on llama.cpp or, when installed, PyTorch. The second wave, *A newcomer is running in five minutes* (Dec 22 to Jan 4), makes the first visit painless: a one-command install checked on every supported Python from 3.12 to 3.14, a tested ten-minute tutorial with a glossary in plain words, errors and help screens that say what to do next, and a catalog that is easy to browse and safe to add to. When it is done, a stranger can go from download to a first result without asking anyone.
+**Rebuild a tiny reference** · Reconstruct identical answers and work IDs from the same versioned input. Explain the reference and reproduce one prediction offline. Related work includes Q-020, Q-065, Q-068.
 
-**Month 2, January: make results checkable.** *Anyone can re-check a published study* (Jan 5 to 18) adds a small demonstration study, a one-command offline `reproduce` that detects tampering, side-by-side study comparison with a reproduction report you can post, a check that tells a reproducer what their machine is missing, exports that are byte-identical on every machine, a view of where every number came from, and a guide and checked public list for outside reproductions. *The tiny trainer becomes a real lab bench* (Jan 19 to Feb 1) adds the standard training settings (learning-rate schedules, normalization, gradient clipping that fails loudly), exact resume after interruption, practice datasets with known answers, a readable report for every run, a sealed test split that tuning never sees, training on your own text and on subword tokens, a tiny GPT next to the MLP, and plug-in layers and optimizer rules.
+**Inspect each seed** · Match inputs, keep startup and evaluation, and report per-seed wall time, memory and missing sensors. Identify the worst language and trace it to one example. Related work includes Q-007, Q-011, Q-073.
 
-**Month 3, February: make claims honest and portable.** *Training claims get audited* (Feb 2 to 15) adds comparisons only on equal budgets counted in operations as well as seconds, many-seed runs kept in a tamper-evident log, success decided before running with cherry-picked claims rejected and negative results kept, honest error bars and plain summaries, sealed evidence bundles that re-run with one command, time-to-quality comparisons, equal tuning for both sides, and a small scaling sweep. *One recipe, two engines, and efficiency ideas to test* (Feb 16 to Mar 1) trains the same recipe on PyTorch with results that match the reference trainer, adds an MLX parity check for Macs and a graphics-card run planner, opens tests of low precision, distillation, pruning, speculative decoding and mixture-of-experts with honest accounting, and publishes the first two pre-registered community studies (SGD versus AdamW, and RMSNorm versus LayerNorm), whatever the outcome.
+**Keep a null result** · Show the interval around zero and the failed seeds. Refuse a winner when the evidence is insufficient. Return a proposal that a human can preview, correct or reject. Related work includes Q-075, Q-076.
 
-
-### Ground rules
-
-- No tricks: no gains from dropping requests, shortening answers, changing how text is split into tokens, peeking at test data, skipping steps or hiding any cost.
-- Failed and negative results stay in the permanent record, as visible as successes.
-- Listing a technique in the catalog never means the lab can run it; anything not built or not measured is labelled as such.
-- Everything runs locally and offline. There is no paid cloud or GPU spend, no clusters and no hosted dashboards at this stage.
+**Try a second CPU** · Record an independent disagreement or a blocked run separately from a successful reproduction. Hand the inputs to another client without credentials and restore from a disconnected copy. Related work includes Q-070, Q-085.
 
 
 ## Long-term roadmap
 
-Generated from [tanduna/roadmap.json](tanduna/roadmap.json), the same long-term roadmap shown on the Tanduna project page.
+Generated from [tanduna/roadmap.json](tanduna/roadmap.json), the proposed public targets. Check live publication separately.
 
 
-One person with a laptop or a single gaming graphics card can find, prove or refute a big leap in how language models are trained or run, and anyone else can check that result in minutes. Efficiency claims no longer depend on who owns the biggest cluster or makes the loudest announcement: every claim ships as a sealed package that re-runs with one command, failed attempts stay on the public record next to the successes, and a result is trusted because it held up on many different machines, not because of who published it. Models trained and served with recipes proven in the lab run on ordinary laptops at a quality that today needs a data centre.
+By 2036, let a school or small company run useful AI locally that once required a data center. Seek a tenfold reduction in a named lifecycle resource at comparable quality. Disclose every tradeoff from training through deployment.
 
 
 ### In 5 years
 
-Making capable language models cheaper and better is no longer something only big labs can do or judge. The lab's public record is where the field checks what really works. At least one major efficiency method found or confirmed by independent contributors is in everyday use. Models trained with lab-proven recipes run on ordinary laptops at a quality that today needs a data centre. A claim of a ten-fold leap comes with a package anyone can re-run, or it is not taken seriously.
+By 2031, an independent discovery or refutation changes an established training or inference stack. Trace the change to a reproducible study.
 
 
-- The lab's public record of re-runnable studies, confirmed and refuted, is where the field checks an efficiency claim before believing it.
+- Target one downstream adoption with reproducible evidence and a documented limit.
 
-- At least one major efficiency method found or confirmed by independent contributors is in everyday use in open-source model tools.
-
-- Recipes proven in the lab let a model trained on one consumer graphics card match the held-out quality of models several times its size today.
-
-- Any claim of a ten-fold leap comes with a one-command package; a claim without one is not taken seriously.
-
-- People in more than 50 countries run the lab on their own hardware, and their combined runs settle disputes about what really works.
+- Track participation across 50 countries and audit disputed results on ordinary hardware.
 
 
 
 ### In 3 years
 
-Lean Model Lab becomes the open proving ground where efficiency claims about language models get tested before people believe them. Hundreds of studies, both confirmed and refuted, sit in a public record, and each one can be re-run with a single command. Many people run the same recipe on their own machines and compare, so a result is trusted because it held up on very different hardware, not because of who published it. A researcher with a laptop and one graphics card can find, prove and publish a two- to ten-fold efficiency gain that holds across engines, and papers cite lab packages as their evidence.
+By 2029, an open atlas predicts which combinations fit a device and a quality floor. Check predictions against new workloads and record where they fail.
 
 
-- Hundreds of studies sit in the public record, each re-runnable with one command and re-checked on at least three different machines.
+- Index failed and confirmed studies under the same evidence rules.
 
-- The same recipe runs on laptop processors, Apple chips and NVIDIA or AMD cards across several engines, with matching results checked automatically.
-
-- Researchers train and compare models of up to one billion parameters on one consumer graphics card, judged by time to reach a quality target.
-
-- A researcher with a laptop and one graphics card finds and publishes a two- to ten-fold efficiency gain that holds across engines.
-
-- Papers and blog posts cite lab packages as their evidence.
+- Recheck a proposed 2× to 10× change on two engines and explain disagreements.
 
 
 
 ### In 12 months
 
-By November 2027 you can point the lab at a question and get a bounded, honest answer on your own machine. It checks more than 50 catalogued techniques and their known conflicts, drafts the tests that could prove the idea wrong, runs a confirmation, and exports a sealed package anyone can re-run. Training and serving experiments run on a laptop or one graphics card, with energy measured, and at least ten community studies have been re-checked by people outside the project.
+An outsider can replay a bounded study and tell where an idea costs more than it saves.
 
 
-- Go from download to a first result in ten minutes, following a tutorial that CI keeps working.
+- Require recipe hashes, per-seed quality, uncertainty and full cost for each comparison.
 
-- Re-check any published study with one command, offline.
-
-- Train models of 1 to 150 million parameters on one graphics card and compare architectures and optimizers by time to quality.
-
-- Compare ways of serving models across several engines with worst-case response times, memory use and measured energy.
-
-- More than 50 catalogued techniques, and at least ten community studies re-checked outside the project.
-
-- A public 1.0 release once the owner approves it.
+- Track ten independent reproductions and keep null results discoverable.
 
 
 
 ### Quarter by quarter
 
-#### Q1 · Dec 2026–Feb 2027 (now): Open the doors: easy first runs, studies anyone can re-check, audited training
+#### Q1 · Dec 2026–Feb 2027 (now): Reproduce a small failure
 
-By the end, you can go from download to a first result in ten minutes, re-check any published study with one command, and run a training comparison across many seeds that is pre-registered and audited for cherry-picking. Today none of that is possible without reading the code.
+Run a CPU comparison in ten minutes, then catch a missing seed in a shared report.
 
 
-- A ten-minute tutorial that CI runs on every change.
+- Time a fresh clone walkthrough and target a model-free smoke check under 15 seconds.
 
-- A `reproduce` command that re-checks any study offline and catches tampering.
+- Replay one synthetic bundle offline. Reject altered costs, missing runs and mismatched work.
 
-- Many-seed training runs with sealed pre-registration and a cherry-picking check.
+- Prepare two ten-seed studies with prior rules and retain every failure.
 
-- The same training recipe on plain Python and PyTorch, with matching results checked automatically.
-
-- The first pre-registered community study published, whatever the outcome.
+- Challenge a local agent recommendation on a 32 MiB CPU task. Reject a hidden language regression and preserve the correction.
 
 
 
-#### Q2 · Mar–May 2027 (next): From laptop toy to one graphics card
+#### Q2 · Mar–May 2027 (next): Find where the idea stops working
 
-By the end, you can take an idea proven on the tiny laptop trainer and run the same recipe on one graphics card with models of 1 to 150 million parameters, using PyTorch or Apple's MLX, and compare architectures and optimizers by time-to-quality. Today you can only train a toy model in plain Python.
-
-
-- Train models of 1 to 150 million parameters with PyTorch or MLX on one graphics card.
-
-- Compare architectures and optimizers by time to reach a quality target, across many seeds.
-
-- Export every training study as a sealed package that re-runs with one command.
-
-- First outside reproductions of training studies.
+Move the same question from Python to one optional device and locate the first size where it loses or no longer fits.
 
 
+- Check PyTorch and MLX against reference vectors before comparing costs. Record skips explicitly.
 
-#### Q3 · Jun–Aug 2027 (later): Fair serving comparisons across engines, with energy measured
+- Design matched studies from 1M to 150M parameters. Label projections, refuse unsafe sizes and compare only within approved resources.
 
-By the end, you can compare ways of running models (compression, speculative decoding, memory-saving caches) across several engines through one common interface, with true worst-case response times, memory use and measured energy. Today only one engine is supported and energy is not measured.
+- Report time to a fixed loss, peak memory, operation estimates and failed attempts per arm.
 
-
-- One common interface across llama.cpp, PyTorch, MLX and vLLM.
-
-- Compression, speculative decoding and memory-saving caches compared at matched quality.
-
-- Worst-case response time, memory use and sensor-measured energy in every report.
+- Use two compatible agent clients on one versioned contract. Count every tuning attempt, failure and seed before estimating savings.
 
 
 
-#### Q4 · Sep–Nov 2027 (later): Point the lab at a question and get an honest answer
+#### Q3 · Jun–Aug 2027 (later): Test portability under load
 
-By the end, you can point the lab at a question. It checks more than 50 catalogued techniques and their known conflicts, drafts the tests that could prove the idea wrong, runs a bounded confirmation on your machine, and exports a self-contained discovery package. At least ten community studies will have been re-checked by people outside the project, and a public 1.0 release will be available once the owner approves it.
+Check whether the same serving change survives a second engine and a strict output budget.
 
 
-- More than 50 catalogued techniques with their known conflicts.
+- Repeat one registered workload on two engines with identical requests, tokenizer and output policy.
 
-- The lab drafts the tests that could refute an idea and runs a bounded confirmation on your machine.
+- Reject a shortened output. Include startup, retries and evaluation. Report sensor boundaries or UNAVAILABLE.
 
-- Self-contained discovery packages anyone can re-run.
+- Publish only after approval and include the worst latency and quality regression.
 
-- At least ten community studies re-checked outside the project, and a public 1.0 release after owner approval.
+- Switch agents midway. Restore the same study offline from a selective export and reject a stale proposal without losing manual edits.
+
+- Run the matched scaling plan only where approved. Report each measured size separately from extrapolations and skipped sizes.
+
+
+
+#### Q4 · Sep–Nov 2027 (later): Let outsiders challenge the result
+
+Give an independent lab a one-command replay and a reason to doubt the strongest claim.
+
+
+- Cover 50+ techniques and propose a falsifier for each selected mechanism. Require human review before execution.
+
+- Target independent reruns of ten distinct studies. Count each study once with a linked report and matching inputs. Report agreements, disputes, blocked attempts and distinct reviewers separately. A blocked attempt cannot count toward ten.
+
+- Test a claimed time saving at a fixed loss. If a matched replay on a second supported CPU misses the target or fails the registered saving rule, the claim does not hold on both machines.
+
+- Attempt one independent confirmation or refutation of a proposed 10× gain. Require external evidence and owner sign-off for release.
+
+- An independent contributor extends one method through the agent interface and supplies a counterexample on a fresh workload.
 
 
 
 ## 12-Month Vision: What Changes for Users
 
-Today, breakthroughs in LLM architectures, optimizers, and inference mechanisms are locked behind $10M+ frontier clusters and polluted by irreproducible hype—papers cherry-pick benchmarks, hide compilation/warmup/eval costs, and leave independent researchers unable to verify or compete with claims of 10x gains. In 12 months, Lean Model Lab changes the game: a single independent researcher or ML/systems engineer on a laptop or one consumer GPU can propose a radical architecture, optimizer, or serving mechanism, falsify weak assumptions in seconds, run matched local training or inference experiments with zero hidden costs, and publish an auditable discovery bundle that any skeptic can reproduce in one command.
+An outsider can replay a bounded study and tell where an idea costs more than it saves.
 
 
 ### North Star Target (Month 12)
 
-Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10x frontier leap in LLM training or inference—combining an open, anti-gaming research platform (50+ cataloged techniques, immutable recipes, automated falsifiers, offline workbenches) with a local-first model-training lab (small-to-any-size scaling ladder for new architectures and optimization rules), culminating in 10+ independently reproduced community studies and at least one independently confirmed mechanism that beats the strongest known baseline combination by >=2x efficiency at matched quality or statistically significant held-out quality gain at fixed compute.
+By 2036, let a school or small company run useful AI locally that once required a data center. Seek a tenfold reduction in a named lifecycle resource at comparable quality. Disclose every tradeoff from training through deployment.
 
 
 - **Primary users & contributors:** Independent researchers and ML/systems engineers who want to test efficiency and quality ideas without hype and reproduce studies on modest hardware (CPU or a single GPU).
@@ -204,15 +178,15 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
 ### What Must Be True to Hit This
 
-- Zero-friction onboarding: a fresh clone verifies environment, plan lineage, and the full model-free workflow in under 15 seconds, and reproduces a frozen study in one command.
+- Time a fresh clone walkthrough and target a model-free smoke check under 15 seconds.
 
-- One immutable contract spans scale: an architecture or optimizer idea proven on a 100K-param pure-Python CPU toy runs unmodified on a 10M-150M+ single-GPU PyTorch/MLX model, and scales cleanly whenever external contributors bring larger hardware.
+- Check PyTorch and MLX against reference vectors before comparing costs. Record skips explicitly.
 
-- Ironclad anti-gaming evaluators guard both training (rejecting train/val leakage, dropped steps, hidden eval/compile time, silent NaN recovery, seed cherry-picking) and inference (rejecting dropped requests, shortened outputs, tokenizer drift, hidden warmup costs).
+- Repeat one registered workload on two engines with identical requests, tokenizer and output policy.
 
-- Multi-backend parity: llama.cpp, PyTorch, MLX, and vLLM/SGLang sit behind one BackendAdapter contract so discoveries are never artifacts of a single runtime.
+- Cover 50+ techniques and propose a falsifier for each selected mechanism. Require human review before execution.
 
-- Negative results and refutations publish with the same visibility and rigor as breakthroughs, building an open scientific record that beats benchmark hype.
+- Keep negative and inconclusive studies as easy to find as positive ones.
 
 
 - **Owner direction references:** `2026-12-08-lean-model-lab-lean-model-lab-north-star-839751, 2026-12-08-lean-model-lab-lean-model-lab-first-users-06bac1, 2026-12-08-lean-model-lab-lean-model-lab-v1-proof-49c437, 2026-12-08-lean-model-lab-lean-model-lab-out-of-scope-bfc872, 2026-12-08-lean-model-lab-lean-model-lab-ambition-direct-b571c1, 2026-12-08-lean-model-lab-lean-model-lab-ci-runner-and-t-377569`
@@ -220,7 +194,7 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
 ## 12-Month Quarterly Roadmap & Milestones
 
-### M1: Contributor-Ready Open-Source Foundation (DONE)
+### M1: Open the repository to contributors (DONE)
 
 - **Quarter / Horizon:** Q1 (Months 1-3, Launch Wave)
 
@@ -242,11 +216,11 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
   - 12 well-scoped quests ladder directly to M2-M5 and pass automated schema validation.
 
-### M2: Zero-Friction External v1.0 Quickstart & Reproduction (IN PROGRESS)
+### M2: Repeat a study outside the lab (IN PROGRESS)
 
 - **Quarter / Horizon:** Q1 (Months 1-3)
 
-- **What a user can do at this stage:** Run `lean-model-lab doctor` and a <15s end-to-end model-free smoke test on a fresh clone, inspect the technique catalog as JSON/tables, diff any two exported studies side-by-side, and reproduce a frozen llama.cpp CPU study without hitting setup friction or monitor overhead confounds.
+- **What a user can do at this stage:** Run a CPU comparison in ten minutes, then catch a missing seed in a shared report.
 
 - **What ships:**
 
@@ -260,41 +234,47 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
 - **Observable outcomes:**
 
-  - A fresh clone completes `doctor` plus `catalog -> propose -> validate -> freeze -> verify -> evaluate` in under 15 seconds in CI.
+  - Time a fresh clone walkthrough and target a model-free smoke check under 15 seconds.
 
-  - Side-by-side study diffs preserve quality failures, parity mismatches, and explicit UNAVAILABLE markers.
+  - Replay one synthetic bundle offline. Reject altered costs, missing runs and mismatched work.
 
-  - At least one external researcher completes an independent v1.0 reproduction with verifiable cost and quality receipts.
+  - Prepare two ten-seed studies with prior rules and retain every failure.
 
-### M3: Local-First Model-Training Lab (Small to Any-Size Ladder) (IN PROGRESS)
+  - Challenge a local agent recommendation on a 32 MiB CPU task. Reject a hidden language regression and preserve the correction.
+
+### M3: Compare training rules on one machine (IN PROGRESS)
 
 - **Quarter / Horizon:** Q2 (Months 4-6)
 
-- **What a user can do at this stage:** Define a new neural layer, attention/state-space block, or optimizer rule, run a deterministic pure-Python CPU toy training loop in seconds, scale the exact same recipe to a single-GPU PyTorch/MLX model (1M-150M params), and run paired multi-seed ablations guarded by adversarial anti-gaming training falsifiers.
+- **What a user can do at this stage:** Move the same question from Python to one optional device and locate the first size where it loses or no longer fits.
 
 - **What ships:**
 
   - Immutable training recipe contract and deterministic stdlib-only reference trainer (`src/lean_model_lab/training.py`) with SGD/AdamW, held-out loss, and explicit nonconvergence reporting.
 
-  - Paired architecture and optimizer ablation harness (`training_ablation.py`) measuring time-to-target-loss and quality-at-fixed-compute across matched seeds.
+  - Q-007 pairs tiny CPU runs at equal steps, targets, evaluation schedules and wall ceilings. Q-008 checks each ledger. Q-073 separately tests operation budgets. Matching tokens alone cannot establish equal compute.
 
   - Independent training evaluator and adversarial falsifier suite (`training_evidence.py`) catching data leakage, dropped steps, hidden eval/compile time, and silent NaN recovery.
 
-  - Optional single-GPU PyTorch/MLX training bridge scaling verified toy hypotheses to 1M-150M+ parameter models on commodity hardware.
+  - Plan a single-device bridge to PyTorch or MLX. A design for 1M to 150M parameters is not measured scaling evidence.
 
 - **Observable outcomes:**
 
-  - Repeated runs with identical seeds reproduce bit-for-bit loss curves on CPU and deterministic bounded variance on single GPU.
+  - Check PyTorch and MLX against reference vectors before comparing costs. Record skips explicitly.
 
-  - At least 3 paired architecture/optimizer ablation studies (including at least one falsified/negative mechanism) publish complete raw step ledgers and wall-time accounting.
+  - Design matched studies from 1M to 150M parameters. Label projections, refuse unsafe sizes and compare only within approved resources.
 
-  - All adversarial training defect fixtures fail validation with specific ContractError diagnostics.
+  - Report time to a fixed loss, peak memory, operation estimates and failed attempts per arm.
 
-### M4: Universal Multi-Backend Inference & Serving Foundry (PLANNED)
+  - Use two compatible agent clients on one versioned contract. Count every tuning attempt, failure and seed before estimating savings.
+
+  - Show loss, time to target or NOT_REACHED, full wall time, peak RSS or UNAVAILABLE and failures per seed. Test the paired interval on a null example (Q-076).
+
+### M4: Check serving costs across engines (PLANNED)
 
 - **Quarter / Horizon:** Q3 (Months 7-9)
 
-- **What a user can do at this stage:** Run the same frozen inference or serving comparison across llama.cpp, PyTorch, MLX, and vLLM/SGLang on local CPU or single GPU—evaluating quantization, speculative decoding, KV-cache eviction/compression, and adaptive routing with true tail latency, memory, and sensor-measured energy.
+- **What a user can do at this stage:** Check whether the same serving change survives a second engine and a strict output budget.
 
 - **What ships:**
 
@@ -306,21 +286,25 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
 - **Observable outcomes:**
 
-  - Identical frozen recipes execute across at least 3 distinct local runtimes with verified tokenizer/output parity and full-cost reconciliation.
+  - Repeat one registered workload on two engines with identical requests, tokenizer and output policy.
 
-  - At least 2 cross-backend quantization/speculation/KV-cache studies expose workloads where each optimization helps and where it regresses.
+  - Reject a shortened output. Include startup, retries and evaluation. Report sensor boundaries or UNAVAILABLE.
 
-  - Missing energy sensors remain explicitly UNAVAILABLE; measured runs carry raw sensor provenance and uncertainty.
+  - Publish only after approval and include the worst latency and quality regression.
 
-### M5: Autonomous Research Loop & Community Frontier Discoveries (BLOCKED ON M1-M4 + OWNER APPROVAL)
+  - Switch agents midway. Restore the same study offline from a selective export and reject a stale proposal without losing manual edits.
+
+  - Run the matched scaling plan only where approved. Report each measured size separately from extrapolations and skipped sizes.
+
+### M5: Invite independent attempts to refute a result (BLOCKED ON M1-M4 + OWNER APPROVAL)
 
 - **Quarter / Horizon:** Q4 (Months 10-12)
 
-- **What a user can do at this stage:** Point Lean Model Lab at a bottleneck hypothesis, let it cross-check 50+ cataloged techniques and composition hazards, synthesize falsifiers and ablations, execute bounded local training or inference confirmation, and export a self-contained offline discovery manuscript + workbench that any independent researcher can verify in one command.
+- **What a user can do at this stage:** Give an independent lab a one-command replay and a reason to doubt the strongest claim.
 
 - **What ships:**
 
-  - Expanded source-backed catalog covering 50+ training and inference technique families with explicit composition hazard rules and applicability envelopes.
+  - Expand the catalog to 50+ techniques across training and inference. Document conflicting combinations and support limits.
 
   - Automated hypothesis-to-falsifier-to-ablation research workflow compiling reproducible offline manuscripts and interactive HTML workbenches.
 
@@ -328,11 +312,17 @@ Make a single independent researcher on a laptop or one consumer GPU capable of 
 
 - **Observable outcomes:**
 
-  - At least 10 frozen training and inference studies independently reproduced by external researchers on commodity hardware with raw receipts.
+  - Cover 50+ techniques and propose a falsifier for each selected mechanism. Require human review before execution.
 
-  - At least 1 independently confirmed community mechanism beats the strongest known baseline combination by >=2x efficiency at matched quality or statistically significant held-out quality gain at fixed compute budget.
+  - Target independent reruns of ten distinct studies. Count each study once with a linked report and matching inputs. Report agreements, disputes, blocked attempts and distinct reviewers separately. A blocked attempt cannot count toward ten.
 
-  - Public release and native Tanduna publication completed with explicit owner authorization.
+  - Test a claimed time saving at a fixed loss. If a matched replay on a second supported CPU misses the target or fails the registered saving rule, the claim does not hold on both machines.
+
+  - Attempt one independent confirmation or refutation of a proposed 10× gain. Require external evidence and owner sign-off for release.
+
+  - An independent contributor extends one method through the agent interface and supplies a counterexample on a fresh workload.
+
+  - Q-075 fixes the decision rule. Q-076 reports the paired interval and null cases. Q-085 reruns the bundle. Q-070 records the outside verdict with the study hash and machine fingerprint.
 
 
 ## Detailed Historical Wave Ledger
@@ -1297,7 +1287,7 @@ The original 27 task records, 71 edges, original Waves 0–8 and eight scientifi
 
 Native publication status: **NOT PUBLISHED**. 0.1 IS NOT YET RELEASED. Publication must replace this status with the verified versioned public artifact and exact obtain → verify → preflight → run both arms → evaluate → inspect → recover steps. Current supported source instructions are in README.md; no external completion is claimed. The owner-authorized 0.2/0.3/0.4 continuation targets useful local candidates only; no new public artifact or native platform publication has been authorized.
 
-Current project page: 2026-12-09: the native task plan above (legacy project prj_9fed8235f17a02a46fb64411f806a2bc) stays NOT PUBLISHED. The current Tanduna project (prj_59713681936cfeb5562040977615fdca) carries the 12-month roadmap story, has the GitHub repository linked, and holds four PUBLISHED task plans: wave 1 (tpub_c456877a50d6a3b14288ae598309d4f5), the quarter plan (tpub_eb4faa97b95c3d13d4cbc3793100239f), Q-044 to Q-062 (tpub_8946a19b047c67f1d994033a609a88c5) and the quality re-plan (tpub_4cdd069ee087bb506771a79cfb3f0fe1). The re-plan merged 44 small quests into 16 larger ones and added 14, so the project now has 46 open quests in six two-week waves, grouped in tanduna/quarter-plan.json; the 44 superseded tasks are cancelled on Tanduna with a link to the re-plan and stay in tanduna/quests.json as SUPERSEDED. Where a published task still has earlier wording, tanduna/quests.json wins.
+Current project page: 2026-12-09: the native task plan above (legacy project prj_9fed8235f17a02a46fb64411f806a2bc) stays NOT PUBLISHED. The current Tanduna project (prj_59713681936cfeb5562040977615fdca) carries the 12-month roadmap story, has the GitHub repository linked, and holds four PUBLISHED task plans: wave 1 (tpub_c456877a50d6a3b14288ae598309d4f5), the quarter plan (tpub_eb4faa97b95c3d13d4cbc3793100239f), Q-044 to Q-062 (tpub_8946a19b047c67f1d994033a609a88c5) and the quality re-plan (tpub_4cdd069ee087bb506771a79cfb3f0fe1). The re-plan merged 44 small quests into 16 larger ones and added 14, leaving 46 active quests. The public page on 2026-12-11 showed 17 wave groups and 0 of 46 completed. The six demos in tanduna/quarter-plan.json are a repository grouping. Check current prerequisites, claims and revision before starting.
 
 
-Required destinations: [public roadmap](https://tanduna.com/projects/lean-model-lab/roadmap), [native tasks](https://tanduna.com/p/lean-model-lab/tasks). A prepared export or DISCUSSION proposal is not published or accepted work.
+Required destinations: [project and quests](https://tanduna.com/projects/lean-model-lab). A prepared export or DISCUSSION proposal is not published or accepted work.

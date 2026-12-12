@@ -148,8 +148,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/8",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_66e729f7ca22402dea70cec82943378a"
+      "wave": "Wave 1 · Dec 8–21: Can a cheaper optimizer lose?",
+      "tanduna_task_id": "tsk_66e729f7ca22402dea70cec82943378a",
+      "first_test": "Time a seeded tree twice, then add a symlink and require refusal.",
+      "excludes": "Relaxing disk or deadline enforcement.",
+      "max_changed_lines": 600,
+      "depends_on": [],
+      "work_steps": [
+        "Time a seeded tree twice, then add a symlink and require refusal.",
+        "Adds `tools/bench_resources.py`, a stdlib-only microbenchmark (`PYTHONPATH=src python3 tools/bench_resources.py --files 10000`) that builds a seeded synthetic directory tree under `.cache/` and prints the median and p95 scan time over at least 20 repetitions as JSON.",
+        "Run the listed test command and attach the failure and passing output."
+      ]
     },
     {
       "id": "Q-006",
@@ -203,8 +212,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/10",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_7516dc5ab44d3054dd313bc5ba627a6d"
+      "wave": "Wave 1 · Dec 8–21: Can a cheaper optimizer lose?",
+      "tanduna_task_id": "tsk_7516dc5ab44d3054dd313bc5ba627a6d",
+      "first_test": "Give one arm one extra step and require rejection before either arm runs.",
+      "excludes": "Hyperparameter search, operation parity or a winner from incomplete pairs.",
+      "max_changed_lines": 700,
+      "depends_on": [],
+      "work_steps": [
+        "Give one arm one extra step and require rejection before either arm runs.",
+        "Executes baseline and candidate training configurations across a predeclared list of seeds on identical deterministic data splits.",
+        "Run the listed test command and attach the failure and passing output."
+      ]
     },
     {
       "id": "Q-008",
@@ -229,8 +247,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/11",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_dc3b34aa9eb90b496acb10cfa82365fc"
+      "wave": "Wave 1 · Dec 8–21: Can a cheaper optimizer lose?",
+      "tanduna_task_id": "tsk_dc3b34aa9eb90b496acb10cfa82365fc",
+      "first_test": "Delete one evaluation time from a valid tiny ledger and expect ContractError.",
+      "excludes": "Changing the trainer or accepting repaired evidence.",
+      "max_changed_lines": 700,
+      "depends_on": [],
+      "work_steps": [
+        "Delete one evaluation time from a valid tiny ledger and expect ContractError.",
+        "Independent evaluator checks training run logs and rejects: train/validation data leakage, skipped/dropped steps, omitted evaluation wall time, mismatched token budgets between arms, and silent NaN/Inf recovery.",
+        "Run the listed test command and attach the failure and passing output."
+      ]
     },
     {
       "id": "Q-009",
@@ -315,8 +342,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/15",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_046d38c3f839c3fad31d06a2d20ec9b4"
+      "wave": "Wave 1 · Dec 8–21: Can a cheaper optimizer lose?",
+      "tanduna_task_id": "tsk_046d38c3f839c3fad31d06a2d20ec9b4",
+      "first_test": "Simulate an unreadable sensor and assert UNAVAILABLE.",
+      "excludes": "Estimating energy from rated power.",
+      "max_changed_lines": 500,
+      "depends_on": [],
+      "work_steps": [
+        "Simulate an unreadable sensor and assert UNAVAILABLE.",
+        "Implements `src/lean_model_lab/energy.py` with explicit boundary metadata, raw counter deltas, sensor provenance, and uncertainty notes.",
+        "Run the listed test command and attach the failure and passing output."
+      ]
     },
     {
       "id": "Q-012",
@@ -343,8 +379,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/16",
       "status": "OPEN",
-      "wave": "First contributor quests (2026-12-08 to 2026-12-21)",
-      "tanduna_task_id": "tsk_2fec75aa749864642216df14cda19cac"
+      "wave": "Wave 1 · Dec 8–21: Can a cheaper optimizer lose?",
+      "tanduna_task_id": "tsk_2fec75aa749864642216df14cda19cac",
+      "first_test": "Draft one mechanism with a missing source and require catalog rejection.",
+      "excludes": "Enabling an execution backend.",
+      "max_changed_lines": 600,
+      "depends_on": [],
+      "work_steps": [
+        "Draft one mechanism with a missing source and require catalog rejection.",
+        "Adds at least 8 new source-backed technique entries (training, architecture or inference families) and matching unauthenticated HTTPS source records to `src/lean_model_lab/research_catalog.py`.",
+        "Run the listed test command and attach the failure and passing output."
+      ]
     },
     {
       "id": "Q-013",
@@ -637,10 +682,13 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/29",
       "status": "OPEN",
-      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "wave": "Wave 3 · Jan 5–18: Find the altered number in a study",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_18ff051343d86295fc766011002f39b8"
+      "tanduna_task_id": "tsk_18ff051343d86295fc766011002f39b8",
+      "first_test": "Generate two demo exports and compare the inventories after changing one byte.",
+      "excludes": "Real inference or claims about timing.",
+      "max_changed_lines": 500
     },
     {
       "id": "Q-021",
@@ -962,12 +1010,15 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/38",
       "status": "OPEN",
-      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [
         "Q-071"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_8bca6fea72860092fabd7c45e2a06979"
+      "tanduna_task_id": "tsk_8bca6fea72860092fabd7c45e2a06979",
+      "first_test": "Interrupt just before an evaluation and compare resumed weights to an uninterrupted run.",
+      "excludes": "Replacing the original ledger.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-030",
@@ -1033,10 +1084,13 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/40",
       "status": "OPEN",
-      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_b64ee7d9c5bf1491d91f523357d96b61"
+      "tanduna_task_id": "tsk_b64ee7d9c5bf1491d91f523357d96b61",
+      "first_test": "Generate the same copy task twice and test an overlapping split.",
+      "excludes": "External corpora or new tokenizers.",
+      "max_changed_lines": 500
     },
     {
       "id": "Q-032",
@@ -1138,12 +1192,15 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/43",
       "status": "OPEN",
-      "wave": "Training claims get audited (2027-02-02 to 2027-02-15)",
+      "wave": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "depends_on": [
         "Q-072"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_0ea6b79c444addfa447ccfb4c4cbeeab"
+      "tanduna_task_id": "tsk_0ea6b79c444addfa447ccfb4c4cbeeab",
+      "first_test": "Extract a tiny bundle and detect a changed ledger against its manifest.",
+      "excludes": "Rerunning the bundle or publishing it.",
+      "max_changed_lines": 500
     },
     {
       "id": "Q-035",
@@ -1465,16 +1522,22 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/52",
       "status": "OPEN",
-      "wave": "First community study (2027-03-02 to 2027-03-07)",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [
+        "Q-008",
         "Q-031",
         "Q-034",
+        "Q-073",
         "Q-074",
         "Q-075",
-        "Q-076"
+        "Q-076",
+        "Q-085"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_268c9bf03b11684b89082e621b3d9537"
+      "tanduna_task_id": "tsk_268c9bf03b11684b89082e621b3d9537",
+      "first_test": "Validate a scratch study missing seed ten before registering any runs.",
+      "excludes": "Tuning on outcomes or publishing without approval.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-044",
@@ -1619,12 +1682,15 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/58",
       "status": "OPEN",
-      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "wave": "Wave 3 · Jan 5–18: Find the altered number in a study",
       "depends_on": [
         "Q-020"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_ecc449b588e82e32eaecb4078567a37f"
+      "tanduna_task_id": "tsk_ecc449b588e82e32eaecb4078567a37f",
+      "first_test": "Remove a model from a synthetic inventory and check the reported remedy.",
+      "excludes": "Automatic acquisition.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-048",
@@ -1659,12 +1725,15 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/59",
       "status": "OPEN",
-      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "wave": "Wave 3 · Jan 5–18: Find the altered number in a study",
       "depends_on": [
         "Q-020"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_44c50075e8f7fb7220f54bf84740e1d3"
+      "tanduna_task_id": "tsk_44c50075e8f7fb7220f54bf84740e1d3",
+      "first_test": "Export one fixture under two time zones and compare the declared bytes.",
+      "excludes": "Discarding a result field to force equality.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-049",
@@ -1696,10 +1765,13 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/60",
       "status": "OPEN",
-      "wave": "Anyone can re-check a published study (2027-01-05 to 2027-01-18)",
+      "wave": "Wave 3 · Jan 5–18: Find the altered number in a study",
       "depends_on": [],
       "size": "M",
-      "tanduna_task_id": "tsk_49db6fa1f234b8e71deba5a7f8291bbf"
+      "tanduna_task_id": "tsk_49db6fa1f234b8e71deba5a7f8291bbf",
+      "first_test": "Follow one displayed number back to a fixture and break its reference.",
+      "excludes": "Changing the scoring rule.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-050",
@@ -1807,10 +1879,13 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/63",
       "status": "OPEN",
-      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [],
       "size": "L",
-      "tanduna_task_id": "tsk_ecbd35c913ea573ec9e3805719eabec9"
+      "tanduna_task_id": "tsk_ecbd35c913ea573ec9e3805719eabec9",
+      "first_test": "Check a tiny attention gradient and change a future token to test causality.",
+      "excludes": "Stacked transformer blocks.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-053",
@@ -1819,7 +1894,7 @@
       "work_steps": [
         "Let a training recipe declare a `test` range disjoint from the train and validation ranges; validation rejects any overlap.",
         "Keep `train run` blind to the test split: it never evaluates it, and the ledger records only the hash of the test text.",
-        "Add `train score-test --recipe R --weights W --output O --confirm-single-opening`, using the saved weights from Q-054: it scores the test split once, writes an opening record with the recipe digest, test hash, weights digest and time, and refuses any later opening of the same test hash, whatever the recipe or weights.",
+        "Add `train score-test --recipe R --weights W --output O --confirm-single-opening`, using the saved weights from Q-072: it scores the test split once, writes an opening record with the recipe digest, test hash, weights digest and time, and refuses any later opening of the same test hash, whatever the recipe or weights.",
         "Add `tests/test_training_test_split.py` that checks overlap rejection, that `train run` never scores the test split, that the first opening succeeds, that a second opening is refused both with the same recipe and with a different recipe on the same test split, and that recipes without a test range give the same losses, weights digest and status as before."
       ],
       "acceptance_criteria": [
@@ -1843,12 +1918,15 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/64",
       "status": "OPEN",
-      "wave": "The tiny trainer becomes a real lab bench (2027-01-19 to 2027-02-01)",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [
         "Q-072"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_cf433cc4909bcf98dc8f16d59d35466e"
+      "tanduna_task_id": "tsk_cf433cc4909bcf98dc8f16d59d35466e",
+      "first_test": "Reject intersecting synthetic ranges before testing any opening logic.",
+      "excludes": "Access to real sealed data or existing holdouts.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-054",
@@ -2117,12 +2195,15 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/71",
       "status": "OPEN",
-      "wave": "One recipe, two engines (2027-02-16 to 2027-03-01)",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [
         "Q-077"
       ],
       "size": "M",
-      "tanduna_task_id": "tsk_6e3374ddbbf74e2825c91d65aba7f05d"
+      "tanduna_task_id": "tsk_6e3374ddbbf74e2825c91d65aba7f05d",
+      "first_test": "Run an import test with MLX absent, then compare a fixed forward vector where available.",
+      "excludes": "Claiming device parity on a skip.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-061",
@@ -2236,14 +2317,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/75",
       "status": "OPEN",
-      "wave": "Wave 1 · Dec 8–21: The everyday tools contributors asked for first",
+      "wave": "Wave 1 · Dec 8–21: Can a cheaper optimizer lose?",
       "depends_on": [],
       "size": "L",
       "replaces": [
         "Q-009",
         "Q-010"
       ],
-      "tanduna_task_id": "tsk_ce96e7798388304c04a5c11b4ac05f39"
+      "tanduna_task_id": "tsk_ce96e7798388304c04a5c11b4ac05f39",
+      "first_test": "Make the echo backend fail its health check and assert bounded cleanup.",
+      "excludes": "Training adapters or model downloads.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-064",
@@ -2287,7 +2371,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/76",
       "status": "OPEN",
-      "wave": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "wave": "Wave 2 · Dec 22–Jan 4: Repeat the first run from a clean checkout",
       "depends_on": [],
       "size": "L",
       "replaces": [
@@ -2296,7 +2380,10 @@
         "Q-044",
         "Q-046"
       ],
-      "tanduna_task_id": "tsk_343bdae151815a4eecc570cf58cb4aa3"
+      "tanduna_task_id": "tsk_343bdae151815a4eecc570cf58cb4aa3",
+      "first_test": "Build from a clean tree and check the CLI from outside the checkout.",
+      "excludes": "Mandatory runtime packages.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-065",
@@ -2338,7 +2425,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/77",
       "status": "OPEN",
-      "wave": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "wave": "Wave 2 · Dec 22–Jan 4: Repeat the first run from a clean checkout",
       "depends_on": [],
       "size": "M",
       "replaces": [
@@ -2346,7 +2433,10 @@
         "Q-014",
         "Q-016"
       ],
-      "tanduna_task_id": "tsk_485ebfb0b151a892fef0b4d62677a4db"
+      "tanduna_task_id": "tsk_485ebfb0b151a892fef0b4d62677a4db",
+      "first_test": "Break a relative link in a temporary tutorial and require its file and line.",
+      "excludes": "Checking external sites or editing lineage.",
+      "max_changed_lines": 900
     },
     {
       "id": "Q-066",
@@ -2381,7 +2471,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/78",
       "status": "OPEN",
-      "wave": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "wave": "Wave 2 · Dec 22–Jan 4: Repeat the first run from a clean checkout",
       "depends_on": [],
       "size": "M",
       "replaces": [
@@ -2389,7 +2479,10 @@
         "Q-017",
         "Q-045"
       ],
-      "tanduna_task_id": "tsk_6cdefab721f0d6e6ca83ce3a82ec037c"
+      "tanduna_task_id": "tsk_6cdefab721f0d6e6ca83ce3a82ec037c",
+      "first_test": "Trigger an invalid workspace and check the recovery instruction.",
+      "excludes": "Silencing nonzero exits.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-067",
@@ -2399,7 +2492,7 @@
         "Add `--format table` (aligned id, domain, family and local support status, honouring `--domain` and `--available-only`) and `--pretty` (sorted, indented JSON) to `research catalog` and `research mechanisms`; keep the default compact JSON unchanged.",
         "Write `docs/CATALOG-CONTRIBUTING.md` explaining every field of a technique entry and source record with one complete example.",
         "Add `research catalog --check-entry <file.json>` that validates one draft technique and its sources with the built-in catalog rules and prints every problem.",
-        "Add `tools/check_catalog_sources.py`: offline it requires HTTPS with no credentials, query or fragment and no duplicates; `--online` adds opt-in HEAD requests that are never run in CI or tests. Run the offline check in the CI `verify` job.",
+        "Integrate the source check from PR #53 once reviewed. Keep one implementation in `tools/check_catalog_sources.py`: offline it requires HTTPS with no credentials, query or fragment and no duplicates; `--online` adds opt-in HEAD requests that are never run in CI or tests. Run the offline check in the CI `verify` job.",
         "Add tests for table and pretty output, a valid draft and drafts missing a source, using a non-HTTPS source and claiming execution support, and each offline source rule."
       ],
       "acceptance_criteria": [
@@ -2429,7 +2522,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/79",
       "status": "OPEN",
-      "wave": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "wave": "Wave 2 · Dec 22–Jan 4: Repeat the first run from a clean checkout",
       "depends_on": [],
       "size": "M",
       "replaces": [
@@ -2437,7 +2530,10 @@
         "Q-041",
         "Q-042"
       ],
-      "tanduna_task_id": "tsk_34ecb24187d5f0b1c6bdd736a52d6fa4"
+      "tanduna_task_id": "tsk_34ecb24187d5f0b1c6bdd736a52d6fa4",
+      "first_test": "Reject a draft with no source. Review PR #53 before changing its checker.",
+      "excludes": "Duplicating the checker in #53 or running network checks in CI.",
+      "max_changed_lines": 900
     },
     {
       "id": "Q-068",
@@ -2475,7 +2571,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/80",
       "status": "OPEN",
-      "wave": "Wave 3 · Jan 5–18: Anyone can re-check a published study",
+      "wave": "Wave 3 · Jan 5–18: Find the altered number in a study",
       "depends_on": [
         "Q-020"
       ],
@@ -2485,7 +2581,10 @@
         "Q-022",
         "Q-024"
       ],
-      "tanduna_task_id": "tsk_e094f072e0bb42d74b1b77778e9b50b2"
+      "tanduna_task_id": "tsk_e094f072e0bb42d74b1b77778e9b50b2",
+      "first_test": "Change a demo table without touching the raw rows and require a mismatch.",
+      "excludes": "Rerunning the model.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-069",
@@ -2520,7 +2619,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/81",
       "status": "OPEN",
-      "wave": "Wave 3 · Jan 5–18: Anyone can re-check a published study",
+      "wave": "Wave 3 · Jan 5–18: Find the altered number in a study",
       "depends_on": [
         "Q-068"
       ],
@@ -2529,7 +2628,10 @@
         "Q-004",
         "Q-023"
       ],
-      "tanduna_task_id": "tsk_c4e24fb715a1b5c43a9a96dfb9b08465"
+      "tanduna_task_id": "tsk_c4e24fb715a1b5c43a9a96dfb9b08465",
+      "first_test": "Change one metric in a copy of the demo and assert the signed difference.",
+      "excludes": "Pooling different workloads.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-070",
@@ -2571,7 +2673,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/82",
       "status": "OPEN",
-      "wave": "Wave 3 · Jan 5–18: Anyone can re-check a published study",
+      "wave": "Wave 3 · Jan 5–18: Find the altered number in a study",
       "depends_on": [
         "Q-065",
         "Q-069"
@@ -2582,7 +2684,10 @@
         "Q-025",
         "Q-050"
       ],
-      "tanduna_task_id": "tsk_77521b12f2bcd30e42f94282790e3140"
+      "tanduna_task_id": "tsk_77521b12f2bcd30e42f94282790e3140",
+      "first_test": "Reject a reproduction record without an evidence reference.",
+      "excludes": "Counting author reruns as external confirmation.",
+      "max_changed_lines": 800
     },
     {
       "id": "Q-071",
@@ -2617,7 +2722,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/83",
       "status": "OPEN",
-      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [],
       "size": "L",
       "replaces": [
@@ -2625,7 +2730,10 @@
         "Q-027",
         "Q-028"
       ],
-      "tanduna_task_id": "tsk_4bb29448fd14c52fbf7f008be6d488d8"
+      "tanduna_task_id": "tsk_4bb29448fd14c52fbf7f008be6d488d8",
+      "first_test": "Test the first and final learning rates and inject a nonfinite gradient.",
+      "excludes": "Changing the legacy default curve.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-072",
@@ -2661,14 +2769,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/84",
       "status": "OPEN",
-      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [],
       "size": "M",
       "replaces": [
         "Q-030",
         "Q-054"
       ],
-      "tanduna_task_id": "tsk_349305bd8b1268ac793b6e58d360ac68"
+      "tanduna_task_id": "tsk_349305bd8b1268ac793b6e58d360ac68",
+      "first_test": "Change a saved weight and require a digest mismatch before sampling.",
+      "excludes": "Treating sample text as a quality score.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-073",
@@ -2703,14 +2814,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/85",
       "status": "OPEN",
-      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "wave": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "depends_on": [],
       "size": "M",
       "replaces": [
         "Q-051",
         "Q-057"
       ],
-      "tanduna_task_id": "tsk_4c79e446a70b4f169d780a588578838a"
+      "tanduna_task_id": "tsk_4c79e446a70b4f169d780a588578838a",
+      "first_test": "Count a two-step example by hand and reject a missing token.",
+      "excludes": "Equating operation estimates with elapsed time.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-074",
@@ -2748,14 +2862,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/86",
       "status": "OPEN",
-      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "wave": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "depends_on": [],
       "size": "M",
       "replaces": [
         "Q-032",
         "Q-059"
       ],
-      "tanduna_task_id": "tsk_c9632a17444ed485fedbc989481ca4e6"
+      "tanduna_task_id": "tsk_c9632a17444ed485fedbc989481ca4e6",
+      "first_test": "Fail the middle seed and check its entry survives a replay.",
+      "excludes": "Selecting only successful seeds.",
+      "max_changed_lines": 800
     },
     {
       "id": "Q-075",
@@ -2795,8 +2912,9 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/87",
       "status": "OPEN",
-      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "wave": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "depends_on": [
+        "Q-008",
         "Q-074"
       ],
       "size": "M",
@@ -2805,7 +2923,10 @@
         "Q-035",
         "Q-036"
       ],
-      "tanduna_task_id": "tsk_978cfd4058a785602d4dc69d2ecb75d8"
+      "tanduna_task_id": "tsk_978cfd4058a785602d4dc69d2ecb75d8",
+      "first_test": "Remove one registered seed from a fabricated claim and require rejection.",
+      "excludes": "Moving a threshold after seeing outcomes.",
+      "max_changed_lines": 1000
     },
     {
       "id": "Q-076",
@@ -2844,7 +2965,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/88",
       "status": "OPEN",
-      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "wave": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "depends_on": [
         "Q-074",
         "Q-075",
@@ -2856,7 +2977,10 @@
         "Q-056",
         "Q-058"
       ],
-      "tanduna_task_id": "tsk_f818eae101be36cd271e3977e10f25bd"
+      "tanduna_task_id": "tsk_f818eae101be36cd271e3977e10f25bd",
+      "first_test": "Feed four complete pairs and one failure and require INSUFFICIENT.",
+      "excludes": "Changing the registered decision rule.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-077",
@@ -2893,7 +3017,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/89",
       "status": "OPEN",
-      "wave": "Wave 6 · Feb 16–Mar 1: One recipe, two engines, and efficiency ideas to test",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [],
       "size": "L",
       "replaces": [
@@ -2901,7 +3025,10 @@
         "Q-038",
         "Q-039"
       ],
-      "tanduna_task_id": "tsk_517b3c4d6f86bc2bd0a1542be3215d39"
+      "tanduna_task_id": "tsk_517b3c4d6f86bc2bd0a1542be3215d39",
+      "first_test": "Compare one seeded forward pass against Python and test the missing dependency path.",
+      "excludes": "Requiring PyTorch for core tests.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-078",
@@ -2939,7 +3066,7 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/90",
       "status": "OPEN",
-      "wave": "Wave 6 · Feb 16–Mar 1: One recipe, two engines, and efficiency ideas to test",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [],
       "size": "M",
       "replaces": [
@@ -2947,7 +3074,10 @@
         "Q-061",
         "Q-062"
       ],
-      "tanduna_task_id": "tsk_44b471f34fedefe760e011039de7aa33"
+      "tanduna_task_id": "tsk_44b471f34fedefe760e011039de7aa33",
+      "first_test": "Set mock free memory just below the estimate and require refusal.",
+      "excludes": "Starting a device job to check fit.",
+      "max_changed_lines": 800
     },
     {
       "id": "Q-079",
@@ -2981,11 +3111,14 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/91",
       "status": "OPEN",
-      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_68dc57c9b267cbc1c13a8a2984f672d8"
+      "tanduna_task_id": "tsk_68dc57c9b267cbc1c13a8a2984f672d8",
+      "first_test": "Alter one byte in a pinned synthetic file and require a hash error.",
+      "excludes": "Unlicensed text or publishing raw inputs.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-080",
@@ -3019,11 +3152,14 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/92",
       "status": "OPEN",
-      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_874c73d21b94ba030a267c63f3667d0e"
+      "tanduna_task_id": "tsk_874c73d21b94ba030a267c63f3667d0e",
+      "first_test": "Insert a held-out-only pair and verify it never becomes a merge.",
+      "excludes": "Learning the vocabulary on validation text.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-081",
@@ -3056,13 +3192,16 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/93",
       "status": "OPEN",
-      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [
         "Q-052"
       ],
       "size": "L",
       "replaces": [],
-      "tanduna_task_id": "tsk_aaa277068362bb1aa5e1607eb13c4af6"
+      "tanduna_task_id": "tsk_aaa277068362bb1aa5e1607eb13c4af6",
+      "first_test": "Perturb a future token and assert earlier logits are unchanged in two layers.",
+      "excludes": "Large training runs.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-082",
@@ -3099,13 +3238,16 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/94",
       "status": "OPEN",
-      "wave": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "wave": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "depends_on": [
         "Q-071"
       ],
       "size": "L",
       "replaces": [],
-      "tanduna_task_id": "tsk_09eb8efc162ea02be23b5e0f66ffecb3"
+      "tanduna_task_id": "tsk_09eb8efc162ea02be23b5e0f66ffecb3",
+      "first_test": "Reject an unknown rule before the first optimizer step.",
+      "excludes": "Loading arbitrary code from a recipe.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-083",
@@ -3139,13 +3281,16 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/95",
       "status": "OPEN",
-      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "wave": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "depends_on": [
         "Q-073"
       ],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_4fe40ab21e0d26d2188f69c319f1c4db"
+      "tanduna_task_id": "tsk_4fe40ab21e0d26d2188f69c319f1c4db",
+      "first_test": "Set an unreachable goal and check the full elapsed cost is retained.",
+      "excludes": "Interpolating a faster time between evaluations.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-084",
@@ -3178,13 +3323,16 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/96",
       "status": "OPEN",
-      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "wave": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "depends_on": [
         "Q-074"
       ],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_ef9a9e264a7fe96a978689f2b4a51d88"
+      "tanduna_task_id": "tsk_ef9a9e264a7fe96a978689f2b4a51d88",
+      "first_test": "Remove one trial from one arm and require a budget error.",
+      "excludes": "Choosing a grid after inspecting test data.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-085",
@@ -3217,14 +3365,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/97",
       "status": "OPEN",
-      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "wave": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "depends_on": [
         "Q-074",
         "Q-034"
       ],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_f0ada35b36dee38022370ae71933c4eb"
+      "tanduna_task_id": "tsk_f0ada35b36dee38022370ae71933c4eb",
+      "first_test": "Flip a manifest byte and require refusal before the first rerun.",
+      "excludes": "Overwriting source evidence.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-086",
@@ -3257,14 +3408,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/98",
       "status": "OPEN",
-      "wave": "Wave 5 · Feb 2–15: Training claims get audited",
+      "wave": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "depends_on": [
         "Q-073",
         "Q-074"
       ],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_5a65fac7608fa869e6676e3bd59ec1a8"
+      "tanduna_task_id": "tsk_5a65fac7608fa869e6676e3bd59ec1a8",
+      "first_test": "Omit one size from one arm and reject the sweep summary.",
+      "excludes": "Extrapolating beyond measured sizes.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-087",
@@ -3298,13 +3452,16 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/99",
       "status": "OPEN",
-      "wave": "Wave 6 · Feb 16–Mar 1: One recipe, two engines, and efficiency ideas to test",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [
         "Q-072"
       ],
       "size": "L",
       "replaces": [],
-      "tanduna_task_id": "tsk_83e6a3690087061665e9f4aaaa8b721b"
+      "tanduna_task_id": "tsk_83e6a3690087061665e9f4aaaa8b721b",
+      "first_test": "Round a halfway value and check the exact bit pattern.",
+      "excludes": "Hardware throughput claims from emulation.",
+      "max_changed_lines": 1200
     },
     {
       "id": "Q-088",
@@ -3337,13 +3494,16 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/100",
       "status": "OPEN",
-      "wave": "Wave 6 · Feb 16–Mar 1: One recipe, two engines, and efficiency ideas to test",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [
         "Q-072"
       ],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_a1937577506e8374f8087d68288acb3c"
+      "tanduna_task_id": "tsk_a1937577506e8374f8087d68288acb3c",
+      "first_test": "Reject a teacher file whose digest differs by one character.",
+      "excludes": "Online teachers or free teacher compute.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-089",
@@ -3376,13 +3536,17 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/101",
       "status": "OPEN",
-      "wave": "Wave 6 · Feb 16–Mar 1: One recipe, two engines, and efficiency ideas to test",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [
+        "Q-072",
         "Q-073"
       ],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_c996370489a6fd22610e0b337925427b"
+      "tanduna_task_id": "tsk_c996370489a6fd22610e0b337925427b",
+      "first_test": "Zero half a dense matrix and assert dense operation cost is unchanged.",
+      "excludes": "Equating zeros with actual acceleration.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-090",
@@ -3415,13 +3579,16 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/102",
       "status": "OPEN",
-      "wave": "Wave 6 · Feb 16–Mar 1: One recipe, two engines, and efficiency ideas to test",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [
         "Q-072"
       ],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_fc266972e0d1061e0eff58a28b498508"
+      "tanduna_task_id": "tsk_fc266972e0d1061e0eff58a28b498508",
+      "first_test": "Force a rejected draft token and compare the full output to target-only decoding.",
+      "excludes": "Shortening output to reduce cost.",
+      "max_changed_lines": 600
     },
     {
       "id": "Q-091",
@@ -3454,13 +3621,16 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/103",
       "status": "OPEN",
-      "wave": "Wave 6 · Feb 16–Mar 1: One recipe, two engines, and efficiency ideas to test",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [
         "Q-073"
       ],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_f02305fa6214fa9dc4afd0d43dc65333"
+      "tanduna_task_id": "tsk_f02305fa6214fa9dc4afd0d43dc65333",
+      "first_test": "Route all tokens to one expert and count routing and imbalance costs.",
+      "excludes": "Ignoring routing overhead.",
+      "max_changed_lines": 800
     },
     {
       "id": "Q-092",
@@ -3491,17 +3661,25 @@
       ],
       "github_issue": "https://github.com/thepianistdirector/lean-model-lab/issues/104",
       "status": "OPEN",
-      "wave": "Wave 6 · Feb 16–Mar 1: One recipe, two engines, and efficiency ideas to test",
+      "wave": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "depends_on": [
+        "Q-008",
+        "Q-031",
+        "Q-034",
         "Q-071",
+        "Q-073",
         "Q-074",
         "Q-075",
-        "Q-076"
+        "Q-076",
+        "Q-085"
       ],
       "size": "M",
       "replaces": [],
-      "tanduna_task_id": "tsk_7e232860e0bc58f38878661f400982fd"
+      "tanduna_task_id": "tsk_7e232860e0bc58f38878661f400982fd",
+      "first_test": "Validate a mock result missing its margin before registering the study.",
+      "excludes": "Changing the margin or publishing without approval.",
+      "max_changed_lines": 600
     }
   ],
-  "vision_summary": "Make a single independent researcher on a laptop or one consumer GPU capable of discovering, proving, or refuting a 10x frontier leap in LLM training or inference—and shipping an auditable discovery bundle any skeptic can reproduce in one command."
+  "vision_summary": "By 2036, let a school or small company run useful AI locally that once required a data center. Seek a tenfold reduction in a named lifecycle resource at comparable quality. Disclose every tradeoff from training through deployment."
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "projectSlug": "lean-model-lab",
-  "purpose": "The six-wave grouping of this quarter's open quests. The quality re-plan (tpub_4cdd069ee087bb506771a79cfb3f0fe1) merged 44 small quests into 16 larger ones and added 14; the 44 stay in tanduna/quests.json as SUPERSEDED with superseded_by.",
+  "purpose": "Six existing delivery groups plus six proposed pilot tests in the same two-week windows. Keep the four published plans, dates, task identities and replacement history. Pilot commands apply once their implementations land.",
   "publishedPlans": [
     "tpub_c456877a50d6a3b14288ae598309d4f5",
     "tpub_eb4faa97b95c3d13d4cbc3793100239f",
@@ -10,15 +10,10 @@
   ],
   "waves": [
     {
-      "name": "Wave 1 · Dec 8–21: The everyday tools contributors asked for first",
+      "name": "Wave 1 · Dec 8–21: Can a cheaper optimizer lose?",
       "start": "2026-12-08",
       "end": "2026-12-21",
       "quests": [
-        {
-          "id": "Q-005",
-          "taskId": "tsk_66e729f7ca22402dea70cec82943378a",
-          "title": "Measure and bound workspace resource-monitor traversal overhead (`resources.py`)"
-        },
         {
           "id": "Q-007",
           "taskId": "tsk_7516dc5ab44d3054dd313bc5ba627a6d",
@@ -28,6 +23,11 @@
           "id": "Q-008",
           "taskId": "tsk_dc3b34aa9eb90b496acb10cfa82365fc",
           "title": "Add adversarial anti-gaming evaluator falsifiers for training runs"
+        },
+        {
+          "id": "Q-005",
+          "taskId": "tsk_66e729f7ca22402dea70cec82943378a",
+          "title": "Measure and bound workspace resource-monitor traversal overhead (`resources.py`)"
         },
         {
           "id": "Q-011",
@@ -44,10 +44,25 @@
           "taskId": "tsk_ce96e7798388304c04a5c11b4ac05f39",
           "title": "Run inference on PyTorch as well as llama.cpp, behind one engine interface"
         }
-      ]
+      ],
+      "demo": "Compare two optimizers on identical examples. Trace a failed seed and distinguish wall time, memory and unavailable energy. Catalog and adapter work can proceed independently.",
+      "reject_if": "A missing evaluation passes audit or an unfinished pair earns a win.",
+      "pilot": {
+        "title": "Set a floor for each language",
+        "acceptance": "Reject 11/12 overall when Portuguese scores 1/2. Keep the 32 MiB ceiling fixed.",
+        "agent": "Suggest a cheaper lookup and expose its mistaken answer.",
+        "first_test": "Make a pooled-only scorer pass the wrong answer.",
+        "scope": "Synthetic school routing and two per-language scores",
+        "excludes": "External models or grading students",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school.py -v",
+        "related": [
+          "Q-007",
+          "Q-008"
+        ]
+      }
     },
     {
-      "name": "Wave 2 · Dec 22–Jan 4: A newcomer is running in five minutes",
+      "name": "Wave 2 · Dec 22–Jan 4: Repeat the first run from a clean checkout",
       "start": "2026-12-22",
       "end": "2027-01-04",
       "quests": [
@@ -71,10 +86,25 @@
           "taskId": "tsk_34ecb24187d5f0b1c6bdd736a52d6fa4",
           "title": "Browse the technique catalog easily and add to it safely"
         }
-      ]
+      ],
+      "demo": "Follow the tutorial, inspect catalog support and recover from one bad input without downloading weights.",
+      "reject_if": "A documented command fails or a missing source passes.",
+      "pilot": {
+        "title": "Recover the cost of a bad suggestion",
+        "acceptance": "Retain rejected and failed attempts. Removing a trial must invalidate the total.",
+        "agent": "Propose a correction without dropping the cost of the first choice.",
+        "first_test": "Delete the first trial from a synthetic log.",
+        "scope": "Search cost and retry accounting",
+        "excludes": "Changing the quality floor",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_cost.py -v",
+        "related": [
+          "Q-074",
+          "Q-084"
+        ]
+      }
     },
     {
-      "name": "Wave 3 · Jan 5–18: Anyone can re-check a published study",
+      "name": "Wave 3 · Jan 5–18: Find the altered number in a study",
       "start": "2027-01-05",
       "end": "2027-01-18",
       "quests": [
@@ -113,10 +143,26 @@
           "taskId": "tsk_77521b12f2bcd30e42f94282790e3140",
           "title": "Welcome outside reproducers: a guide, templates and a checked public list of reproductions"
         }
-      ]
+      ],
+      "demo": "Check the demo offline, trace a cell to raw evidence and share a reproduction report.",
+      "reject_if": "A changed row escapes detection or a table check counts as a model rerun.",
+      "pilot": {
+        "title": "Rebuild a tiny reference",
+        "acceptance": "Reconstruct identical answers and work IDs from the same versioned input.",
+        "agent": "Explain the reference and reproduce one prediction offline.",
+        "first_test": "Swap one input while keeping its identifier.",
+        "scope": "Reference replay and a manifest",
+        "excludes": "Weight downloads or live services",
+        "command": "PYTHONPATH=src python3 -m unittest tests.test_school.SchoolTests.test_same_identifier_with_changed_input_breaks_work_identity -v",
+        "related": [
+          "Q-020",
+          "Q-065",
+          "Q-068"
+        ]
+      }
     },
     {
-      "name": "Wave 4 · Jan 19–Feb 1: The tiny trainer becomes a real lab bench",
+      "name": "Wave 4 · Jan 19–Feb 1: Change one training rule and replay it",
       "start": "2027-01-19",
       "end": "2027-02-01",
       "quests": [
@@ -124,11 +170,6 @@
           "id": "Q-031",
           "taskId": "tsk_b64ee7d9c5bf1491d91f523357d96b61",
           "title": "Add practice datasets with known answers"
-        },
-        {
-          "id": "Q-052",
-          "taskId": "tsk_ecbd35c913ea573ec9e3805719eabec9",
-          "title": "Add a tiny attention model next to the MLP"
         },
         {
           "id": "Q-071",
@@ -151,6 +192,11 @@
           "title": "Keep a sealed test split that tuning never sees"
         },
         {
+          "id": "Q-052",
+          "taskId": "tsk_ecbd35c913ea573ec9e3805719eabec9",
+          "title": "Add a tiny attention model next to the MLP"
+        },
+        {
           "id": "Q-079",
           "taskId": "tsk_68dc57c9b267cbc1c13a8a2984f672d8",
           "title": "Train on your own text with a pinned corpus file and a leakage report"
@@ -170,10 +216,26 @@
           "taskId": "tsk_09eb8efc162ea02be23b5e0f66ffecb3",
           "title": "Bring your own layer or optimizer rule as a plug-in, without editing the trainer"
         }
-      ]
+      ],
+      "demo": "Train on a known-answer task, resume at a checkpoint and inspect the curve. Architecture and tokenization extensions use separate controls.",
+      "reject_if": "Resume changes the weights or tuning sees test text.",
+      "pilot": {
+        "title": "Inspect each seed",
+        "acceptance": "Match inputs, keep startup and evaluation, and report per-seed wall time, memory and missing sensors.",
+        "agent": "Identify the worst language and trace it to one example.",
+        "first_test": "Alter a seed or remove an evaluation.",
+        "scope": "Paired development ledgers",
+        "excludes": "Comparisons across unequal work",
+        "command": "PYTHONPATH=src python3 -m unittest tests.test_school_cost.AccountingTests.test_seed_and_telemetry_cannot_be_hidden -v",
+        "related": [
+          "Q-007",
+          "Q-011",
+          "Q-073"
+        ]
+      }
     },
     {
-      "name": "Wave 5 · Feb 2–15: Training claims get audited",
+      "name": "Wave 5 · Feb 2–15: Challenge a result before accepting it",
       "start": "2027-02-02",
       "end": "2027-02-15",
       "quests": [
@@ -222,18 +284,28 @@
           "taskId": "tsk_5a65fac7608fa869e6676e3bd59ec1a8",
           "title": "Check whether an idea holds as models grow: a small scaling sweep"
         }
-      ]
+      ],
+      "demo": "Register a comparison, account for all seeds and costs, then rerun its bundle with a deliberate defect.",
+      "reject_if": "A missing seed passes, an interval hides failures or an edited bundle reruns.",
+      "pilot": {
+        "title": "Keep a null result",
+        "acceptance": "Show the interval around zero and the failed seeds. Refuse a winner when the evidence is insufficient.",
+        "agent": "Return a proposal that a human can preview, correct or reject.",
+        "first_test": "Supply tied loss differences and one incomplete pair.",
+        "scope": "Interpretation and portable review",
+        "excludes": "Moving a threshold after seeing results",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_cost.py tests/test_school_exchange.py -v",
+        "related": [
+          "Q-075",
+          "Q-076"
+        ]
+      }
     },
     {
-      "name": "Wave 6 · Feb 16–Mar 1: One recipe, two engines, and efficiency ideas to test",
+      "name": "Wave 6 · Feb 16–Mar 1: Try to disprove two community hypotheses",
       "start": "2027-02-16",
       "end": "2027-03-01",
       "quests": [
-        {
-          "id": "Q-043",
-          "taskId": "tsk_268c9bf03b11684b89082e621b3d9537",
-          "title": "Publish the first community study: SGD versus AdamW on the tiny trainer"
-        },
         {
           "id": "Q-077",
           "taskId": "tsk_517b3c4d6f86bc2bd0a1542be3215d39",
@@ -275,11 +347,31 @@
           "title": "Test mixture-of-experts layers with honest compute accounting"
         },
         {
+          "id": "Q-043",
+          "taskId": "tsk_268c9bf03b11684b89082e621b3d9537",
+          "title": "Publish the first community study: SGD versus AdamW on the tiny trainer"
+        },
+        {
           "id": "Q-092",
           "taskId": "tsk_7e232860e0bc58f38878661f400982fd",
           "title": "Publish a second community study: does RMSNorm match LayerNorm on the tiny trainer?"
         }
-      ]
+      ],
+      "demo": "Prepare ten-seed optimizer and normalization studies. Check optional engine parity and measure mechanism overhead separately before generalizing.",
+      "reject_if": "A claim lacks a prior decision rule, a matched baseline or an approval for publication.",
+      "pilot": {
+        "title": "Try a second CPU",
+        "acceptance": "Record an independent disagreement or a blocked run separately from a successful reproduction.",
+        "agent": "Hand the inputs to another client without credentials and restore from a disconnected copy.",
+        "first_test": "Change the workload hash before replay.",
+        "scope": "Reproduction report and counterexample",
+        "excludes": "Counting a same-host replay as external proof",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_replay.py -v",
+        "related": [
+          "Q-070",
+          "Q-085"
+        ]
+      }
     }
   ]
 }

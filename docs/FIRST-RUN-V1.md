@@ -1,5 +1,7 @@
 # First run from a prepared v1 package
 
+Working from a clone? Start with the [offline CPU example](CPU-EXAMPLE.md).
+
 This guide describes the local review candidate. Public v1 download, external-person use and independent human review remain unverified until recorded in the final release evidence. The repository is [thepianistdirector/lean-model-lab](https://github.com/thepianistdirector/lean-model-lab); project coordination is [Lean Model Lab on Tanduna](https://tanduna.com/projects/lean-model-lab).
 
 ## Inspect without inference
