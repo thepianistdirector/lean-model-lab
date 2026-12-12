@@ -39,8 +39,8 @@ class OperationsTests(unittest.TestCase):
                                          'clientInfo': {'name': 'local fixture', 'version': '1'}}),
                '{"jsonrpc":"2.0","method":"notifications/initialized"}',
                message(2, 'tools/list', {}), '{', 'x' * 18000,
-               message(3, 'tools/call', {'name': 'quality.compare', 'arguments': {'output': 'x'}}),
-               message(4, 'tools/call', {'name': 'quality.compare', 'arguments': {'seed': 7}}),
+               message(3, 'tools/call', {'name': 'quality_compare', 'arguments': {'output': 'x'}}),
+               message(4, 'tools/call', {'name': 'quality_compare', 'arguments': {'seed': 7}}),
                message(5, 'tools/call', {'name': 'review.apply', 'arguments': {}})]
         proc = subprocess.run([sys.executable, '-m', 'lean_model_lab', 'school', 'mcp'],
                               input='\n'.join(seq)+'\n', text=True, capture_output=True, timeout=20)
@@ -57,3 +57,23 @@ class OperationsTests(unittest.TestCase):
         self.assertTrue(rows[4]['result']['isError'])
         self.assertEqual(json.loads(rows[5]['result']['content'][0]['text'])['status'], 'REJECTED')
         self.assertIn('error', rows[6])
+
+    def test_invalid_initialization_does_not_establish_a_session(self):
+        from io import BytesIO, StringIO
+        from lean_model_lab.school_operations import serve
+        good = dict(protocolVersion='2025-06-18', capabilities={},
+                    clientInfo={'name': 'local test', 'version': '1'})
+        for bad in [{}, dict(good, capabilities=[]), dict(good, clientInfo={}),
+                    dict(good, protocolVersion=None)]:
+            init = dict(jsonrpc='2.0', id=1, method='initialize', params=bad)
+            ready = dict(jsonrpc='2.0', method='notifications/initialized')
+            listing = dict(jsonrpc='2.0', id=2, method='tools/list')
+            messages = [init, ready, listing, dict(init, params=good), ready, listing]
+            output = StringIO()
+            serve(BytesIO(('\n'.join(map(json.dumps, messages))+'\n').encode()), output)
+            result = list(map(json.loads, output.getvalue().splitlines()))
+            self.assertEqual(result[0]['error']['code'], -32602)
+            self.assertIn('error', result[1])
+            self.assertEqual(len(result[3]['result']['tools']), 5)
+            for tool in result[3]['result']['tools']:
+                self.assertRegex(tool['name'], r'^[a-z_]+$')
