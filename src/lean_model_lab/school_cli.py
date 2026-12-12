@@ -50,6 +50,7 @@ def execute(args):
         verdict = cli_result(report)
         print(json.dumps(verdict))
         return 0 if (verdict['predictions'] == 'AGREES'
+                     and set(verdict['reference_fit'].values()) == {'FITS'}
                      and set(verdict['correction_fit']) == {'AGREES'}
                      and verdict['new_workload'] == 'NO_COUNTEREXAMPLE') else 3
     if args.operation == 'study':
