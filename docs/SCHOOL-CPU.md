@@ -116,3 +116,15 @@ For a compatible local MCP client, build a fresh zipapp with `python3 tools/buil
 | review.propose | Suggest a new method against a revision from manifest.json |
 
 Only share a revision and the desired method with the proposal operation. It cannot read files, apply an edit or approve its own suggestion. Use the local preview and apply steps above. Stdio support is tested at the protocol boundary. Compatibility with any specific third-party client remains unverified.
+
+## Should the school keep the change?
+
+Check the reviewed choice against the original study, four fresh examples and an expected lifetime of 1,000 twelve-request batches. Try this on the edited review from the exchange example.
+
+```sh
+python3 -m lean_model_lab school decide --input "$out/study.json" --review "$out/new.json" --batches 1000 --output "$out/decision.json"
+```
+
+Inspect the saved result even on exit 3. An indexed correction can pass the original fixture and still lose `es-21`. A cheaper estimate cannot override that rejection. A choice absent from the study stays untested. Missing reference telemetry blocks automatic fallback advice. When the reference fits, the optional `recovery` object offers a return to the full scan. Save just that object as a proposal and run preview before approving. The decision never edits a review.
+
+The decision charges the entire recorded study time once, including analysis and failed attempts. It applies a stricter check than the exploratory per-arm estimate. Only a method with no observed loss, eligible complete pairs and a positive 95% interval for mean prediction savings can show projected net savings. Multiply the median paired saving by the requested batch count and subtract the charge. This assumes repeated warm use. New setup, independent replay and decision time are outside the model. Energy remains unknown. A favorable estimate still requires replay.

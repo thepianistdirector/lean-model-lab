@@ -9,7 +9,7 @@ import statistics
 import time
 
 from . import school
-from .contracts import ContractError, digest, integer
+from .contracts import ContractError, digest, integer, keys
 
 DRAWS = 2000
 RESAMPLE_SEED = 20261211
@@ -105,7 +105,13 @@ def _check_trial(row, plan, seed, method):
         _require(arm['method'] == expected, 'unexpected method')
         integer(arm['wall_ns'], 1, 2**63 - 1, 'worker wall time')
         charged += arm['wall_ns']
-        if 'error' not in arm:
+        if 'error' in arm:
+            keys(arm, {'method', 'wall_ns', 'error'}, 'failed worker')
+            _require(isinstance(arm['error'], str) and 0 < len(arm['error']) <= 128, 'invalid failure')
+        else:
+            keys(arm, {'method', 'wall_ns', 'predictions', 'work_digest', 'setup_ns',
+                       'predict_ns', 'evaluate_ns', 'peak_bytes', 'correct', 'comparisons',
+                       'slices'}, 'measured worker')
             for field in ('setup_ns', 'predict_ns', 'evaluate_ns'):
                 integer(arm[field], 0, 2**63 - 1, field)
             _require(arm['setup_ns'] + arm['predict_ns'] <= arm['wall_ns'], 'truncated worker time')
@@ -128,6 +134,11 @@ def _check_trial(row, plan, seed, method):
 def verify(record):
     """Verify every planned row and reproduce predictions without trusting summaries."""
     try:
+        keys(record, {'version', 'plan', 'plan_digest', 'machine', 'trials', 'summary',
+                      'total_ns', 'digest'}, 'study')
+        keys(record['machine'], {'os', 'arch', 'python'}, 'machine')
+        _require(all(isinstance(v, str) and len(v) <= 128 for v in record['machine'].values()),
+                 'invalid machine descriptor')
         _require(record['version'] == VERSION, 'unknown study version')
         _require(digest({k: v for k, v in record.items() if k != 'digest'}) == record['digest'],
                  'study digest mismatch')
