@@ -62,7 +62,7 @@ def _summary(plan, trials):
         eligible = all(r['status'] == 'ELIGIBLE' for r in rows)
         # Charge both sides of the entire search, including the rejected shortcut.
         projection = None
-        if eligible and not failed and len(saving) >= 5:
+        if method != 'full' and eligible and not failed and len(saving) >= 5:
             projection = crossover(attempt_ns, statistics.median(saving))
         arms[method] = {
             'eligible': eligible, 'failed_seeds': [r['seed'] for r in rows if r['status'] == 'FAILED'],
@@ -97,7 +97,7 @@ def _require(condition, error):
         raise ContractError(error)
 
 
-def _check_trial(row, plan, seed, method):
+def _check_trial(row, plan, seed, method, differences):
     arms = {}
     charged = 0
     for name, expected in (('baseline', 'full'), ('candidate', method)):
@@ -118,9 +118,21 @@ def _check_trial(row, plan, seed, method):
             charged += arm['evaluate_ns']
             if arm['peak_bytes'] is not None:
                 integer(arm['peak_bytes'], 1, 2**63 - 1, 'worker peak')
-            replay = school._run(expected, seed)
-            for field in ('predictions', 'work_digest'):
-                _require(digest(arm[field]) == digest(replay[field]), 'prediction or work mismatch')
+            original = arm['predictions']
+            work = school._work(seed)
+            _require(arm['work_digest'] == digest(work), 'work mismatch')
+            _require(isinstance(original, list) and len(original) == len(work), 'missing predictions')
+            for pred, (uid, _, _) in zip(original, work, strict=True):
+                _require(isinstance(pred, dict) and set(pred) == {'id', 'label', 'comparisons'}
+                         and pred['id'] == uid, 'invalid prediction row')
+                labels = [label for lang, _, label in school.REFERENCES if lang == uid[:2]]
+                _require(pred['label'] in labels, 'invalid prediction label')
+                integer(pred['comparisons'], 1, len(labels), 'comparisons')
+            local = school._run(expected, seed)
+            _require(local['work_digest'] == arm['work_digest'], 'local work mismatch')
+            if digest(original) != digest(local['predictions']):
+                differences.append({'method': method, 'seed': seed, 'arm': name,
+                                    'saved': digest(original), 'local': digest(local['predictions'])})
         arms[name] = arm
     integer(row['total_ns'], charged, 2**63 - 1, 'trial wall time')
     rebuilt = school._assess(plan['profile'], method, seed, arms, time.perf_counter_ns())
@@ -128,11 +140,23 @@ def _check_trial(row, plan, seed, method):
     for name, arm in arms.items():
         if 'error' not in arm:
             arm['evaluate_ns'] = row[name]['evaluate_ns']
+    if row['reasons'] != rebuilt['reasons']:
+        # Read historical v1/v2 floor labels only when every other field agrees.
+        rebuilt['reasons'] = [s.split(' ', 1)[1] if s.endswith(': below floor') else s
+                              for s in rebuilt['reasons']]
     _require(digest(row) == digest(rebuilt), 'trial verdict or work mismatch')
 
 
 def verify(record):
     """Verify every planned row and reproduce predictions without trusting summaries."""
+    summary, differences = check_for_replay(record)
+    _require(not differences, 'prediction or work mismatch')
+    return summary
+
+
+def check_for_replay(record):
+    """Verify the original ledger fully and separate local prediction differences."""
+    differences = []
     try:
         keys(record, {'version', 'plan', 'plan_digest', 'machine', 'trials', 'summary',
                       'total_ns', 'digest'}, 'study')
@@ -149,10 +173,10 @@ def verify(record):
         trials = record['trials']
         _require(len(trials) == len(schedule), 'missing or extra trial')
         for row, (method, seed) in zip(trials, schedule):
-            _check_trial(row, plan, seed, method)
+            _check_trial(row, plan, seed, method, differences)
         summary = _summary(plan, trials)
         _require(digest(record['summary']) == digest(summary), 'summary mismatch')
         integer(record['total_ns'], summary['attempt_ns'], 2**63 - 1, 'total time')
-        return summary
+        return summary, differences
     except (KeyError, IndexError, TypeError, AttributeError) as exc:
         raise ContractError('malformed study') from exc

@@ -26,16 +26,18 @@ def _reference(record):
     plan = record['plan']['profile']
     unknown = False
     for row in record['trials']:
-        arm = row['baseline']
-        if 'error' in arm:
-            unknown = True
-            continue
-        if any(100 * s['correct'] < plan['floor_percent'] * s['count'] for s in arm['slices'].values()):
-            return 'OUTSIDE_LIMITS'
-        if arm['peak_bytes'] is None:
-            unknown = True
-        elif arm['peak_bytes'] > plan['memory_mib'] * 1024**2:
-            return 'OUTSIDE_LIMITS'
+        for arm in (row['baseline'], row['candidate']):
+            if arm['method'] != 'full':
+                continue
+            if 'error' in arm:
+                unknown = True
+                continue
+            if any(100 * s['correct'] < plan['floor_percent'] * s['count'] for s in arm['slices'].values()):
+                return 'OUTSIDE_LIMITS'
+            if arm['peak_bytes'] is None:
+                unknown = True
+            elif arm['peak_bytes'] > plan['memory_mib'] * 1024**2:
+                return 'OUTSIDE_LIMITS'
     return 'UNKNOWN' if unknown else 'FITS'
 
 
@@ -53,7 +55,8 @@ def decide(record, state, batches):
     lost = sorted({e['id'] for r in rows for e in r['regressions']})
     projection = None
     if method == 'full':
-        decision = 'KEEP_REFERENCE' if reference == 'FITS' else 'STOP'
+        decision = {'FITS': 'KEEP_REFERENCE', 'UNKNOWN': 'UNRESOLVED',
+                    'OUTSIDE_LIMITS': 'STOP'}[reference]
     elif not rows:
         decision = 'UNTESTED'
     elif lost or challenge_result['lost'] or any(r['status'] == 'REJECTED' for r in rows):

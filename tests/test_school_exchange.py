@@ -68,7 +68,21 @@ class ExchangeTests(unittest.TestCase):
             cmd = [sys.executable, '-m', 'lean_model_lab', 'school']
             subprocess.run(cmd + ['review', '--input', source, '--output', path], check=True, capture_output=True)
             old = path.read_bytes()
-            result = subprocess.run(cmd + ['apply', '--input', path, '--proposal', source],
-                                    capture_output=True)
-            self.assertEqual(result.returncode, 2)
+            change, dest = Path(tmp) / 'proposal.json', Path(tmp) / 'next.json'
+            with ZipFile(io.BytesIO(export(self.record, json.loads(old), []))) as z:
+                proposal = json.loads(z.read('proposal.json'))
+            proposal['candidate'] = 'indexed'
+            change.write_text(json.dumps(proposal))
+            args = ['--input', path, '--proposal', change]
+            receipt = json.loads(subprocess.check_output(cmd + ['preview', *args]))
+            apply_cmd = cmd + ['apply', *args, '--output', dest]
+            for approval in [[], ['--approve', '0' * 64]]:
+                result = subprocess.run(apply_cmd + approval, capture_output=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(b'approval does not match preview', result.stderr)
+                self.assertFalse(dest.exists())
+                self.assertEqual(path.read_bytes(), old)
+            subprocess.run(apply_cmd + ['--approve', receipt['approval_digest']],
+                           capture_output=True, check=True)
+            self.assertEqual(json.loads(dest.read_bytes())['candidate'], 'indexed')
             self.assertEqual(path.read_bytes(), old)
