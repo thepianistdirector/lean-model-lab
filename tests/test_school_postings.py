@@ -97,3 +97,41 @@ class PostingsTests(unittest.TestCase):
         self.assertIsNone(result['recovery'])
         self.assertEqual(set(result['issues']), {'NOT_FRESH', 'FAILED_TRIAL',
                                                 'REFERENCE_UNKNOWN', 'CANDIDATE_PEAK_UNKNOWN'})
+
+    def test_early_postings_study_and_wrong_version(self):
+        import json
+        from pathlib import Path
+        # Producer 001bac6, postings, seeds 1 and 2. Synthetic clock and
+        # peaks match the v1 fixture. The early v2 floor labels lack arm names.
+        path = Path(__file__).parent / 'fixtures' / 'school-study-v2.json'
+        old = json.loads(path.read_text())
+        self.assertEqual(old['version'], 'school-study-v2')
+        self.assertIn('pt: below floor', old['trials'][0]['reasons'])
+        self.assertEqual(verify(old), old['summary'])
+        old['version'] = 'school-study-v1'
+        old['digest'] = digest({k: v for k, v in old.items() if k != 'digest'})
+        with self.assertRaisesRegex(ContractError, 'study version'):
+            verify(old)
+
+    def test_postings_needs_its_own_review_and_proposal(self):
+        from pathlib import Path
+        from lean_model_lab.school_decision import decide
+        from lean_model_lab.school_exchange import apply, preview, proposal, review
+
+        import json
+        fixtures = Path(__file__).parent / 'fixtures'
+        previous = review(json.loads((fixtures / 'school-study-v1.json').read_text()))
+        record = json.loads((fixtures / 'school-study-v2.json').read_text())
+        fresh = review(record)
+        with self.assertRaisesRegex(ContractError, 'another study'):
+            decide(record, previous, 1000)
+        with self.assertRaisesRegex(ContractError, 'stale'):
+            preview(fresh, proposal(previous, 'postings'))
+        change = proposal(fresh, 'postings')
+        updated = apply(fresh, change, preview(fresh, change)['approval_digest'])
+        self.assertEqual(decide(record, updated, 1000)['decision'], 'UNRESOLVED')
+        guide = (Path(__file__).parents[1] / 'docs/SCHOOL-CPU.md').read_text()
+        steps = guide.split('## Try a different index')[1]
+        for op in ('review', 'export', 'preview', 'apply', 'decide'):
+            self.assertIn('school ' + op + ' ', steps)
+        self.assertIn('school decide --input "$postings_dir/all.json" --review "$postings_dir/chosen.json"', steps)

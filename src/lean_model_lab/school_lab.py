@@ -156,7 +156,10 @@ median prediction saving and require an interval above zero for the saving.</p>"
     lines.append(f"""<h2>Try to refute this result</h2>
 <p>Independent reproduction remains open. On a second CPU, use the same source and the
 complete study. A selective review ZIP cannot reproduce the measurements.</p>
-<p><code>PYTHONPATH=src python3 -m lean_model_lab school replay --input study.json --output replay.json</code></p>
+<p>On the receiving machine, save the original study as <code>school-run/study.json</code>
+inside the checkout. Run this from the checkout root with a fresh output path.
+Exit 3 retains a disagreement or unresolved evidence for inspection.</p>
+<p><code>PYTHONPATH=src python3 -m lean_model_lab school replay --input school-run/study.json --output school-run/replay.json</code></p>
 <p>Study SHA-256 &nbsp; <code>{record['digest']}</code></p>
 </main></body></html>""")
     return '\n'.join(lines)

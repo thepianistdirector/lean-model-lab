@@ -33,6 +33,8 @@ class LabTests(unittest.TestCase):
             for term in ('pt-02', 'es-21', '11/12', '1/2', '90%', '256 MiB', 'NULL',
                          '1,000', '15 pairs', 'Worker wall', 'Energy', 'Independent', body['digest']):
                 self.assertIn(term.encode(), saved, term)
+            self.assertIn(b'from the checkout root', saved)
+            self.assertIn(b'--input school-run/study.json --output school-run/replay.json', saved)
             self.assertNotIn(b'<script', saved)
             self.assertNotIn(b'https://', saved)
             self.assertEqual(json.loads((out / 'review.json').read_bytes())['candidate'], 'first')
