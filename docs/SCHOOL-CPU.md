@@ -36,6 +36,46 @@ python3 -m lean_model_lab school study --seeds 1,2,3,4,5 --output "$out/study.js
 python3 -m lean_model_lab school verify --input "$out/study.json"
 ```
 
+See [Study costs and uncertainty](#study-costs-and-uncertainty) for the accounting boundaries, legacy records and the limits of the exploratory projection.
+
+## A second reviewer without an agent connection
+
+Keep the study and local notes private. Build a versioned review copy from the previous example.
+
+```sh
+python3 -m lean_model_lab school review --input "$out/study.json" --output "$out/local.json"
+python3 -m lean_model_lab school export --input "$out/study.json" --review "$out/local.json" --output "$out/review.zip"
+```
+
+Inspect the archive before sharing it. It contains a short Markdown brief, a profile, an aggregate quality summary, a manifest and an editable method proposal. The default excludes timings, individual regression examples, notes and machine details. Add `--include costs` or `--include regressions` only when appropriate. Manifest hashes identify the original contents. They do not identify the sender.
+
+Have the reviewer change only `candidate` in a copy of proposal.json from `first` to `indexed`. For an entirely local walkthrough, produce the returned file yourself.
+
+```sh
+python3 - "$out" <<'PY'
+from pathlib import Path
+import json, sys, zipfile
+root = Path(sys.argv[1])
+with zipfile.ZipFile(root / 'review.zip') as archive:
+    change = json.loads(archive.read('proposal.json'))
+change['candidate'] = 'indexed'
+with (root / 'returned.json').open('x') as stream:
+    json.dump(change, stream)
+PY
+python3 -m lean_model_lab school preview --input "$out/local.json" --proposal "$out/returned.json"
+```
+
+Inspect both methods, then set the shell variable `approval` to the displayed `approval_digest` if you agree. Keep the original file. The digest binds the diff to this revision and provides no authentication. Only the local operator decides whether to write a new review.
+
+```sh
+python3 -m lean_model_lab school apply --input "$out/local.json" --proposal "$out/returned.json" --approve "$approval" --output "$out/new.json"
+python3 -m lean_model_lab school restore --input "$out/new.json" --review "$out/local.json" --output "$out/recovered.json"
+```
+
+A change to local notes after export makes the proposal stale. Export again from the edited revision. Applying a proposal changes the method selection for review only. It never modifies measured evidence. To evaluate a new choice, run a fresh comparison.
+
+## Study costs and uncertainty
+
 Read every trial, including failed workers. Each records the order, predictions, comparison counts, setup, elapsed wall time, evaluation, peak memory and any rejection. The CLI returns 3 if the correction is ineligible or a worker fails. Verification checks the schedule, reproduces predictions and recomputes verdicts and summaries. It cannot authenticate the producer or independently measure a previous clock reading.
 
 New studies use `school-study-v3`. Verification checks older summaries under their original rules and reports the completed count from the trials. It never projects a payoff for comparing the full scan with itself. Preserve the original ledger and digest.
