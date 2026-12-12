@@ -25,8 +25,15 @@ class RepoHygieneTests(unittest.TestCase):
         models = data.get('models')
         self.assertIsInstance(models, dict, '.github/review-models.json must contain a "models" object')
         self.assertEqual(models.get('claude-opus-5-5'), 'anthropic')
-        self.assertEqual(models.get('gpt-6.2-astra'), 'openai')
-        self.assertEqual(models.get('gemini-4-neon'), 'google')
+        self.assertEqual(models.get('gpt-6.3-astra'), 'openai')
+        self.assertEqual({k for k, v in models.items() if v == 'openai'}, {'gpt-6.3-astra'})
+        for legacy in ('gpt-6.2-astra', 'gpt', 'gpt-6.3', 'GPT-6.3-Astra'):
+            with self.subTest(model=legacy):
+                self.assertNotIn(legacy, models)
+        # Cross-family consumers compare these exact family values.
+        self.assertNotEqual(models['gpt-6.3-astra'], models['claude-opus-5-5'])
+        for suffix in ('', '-high', '-medium'):
+            self.assertEqual(models['gemini-4-neon' + suffix], 'google')
 
 
 if __name__ == '__main__':
