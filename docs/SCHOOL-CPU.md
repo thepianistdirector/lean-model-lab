@@ -36,13 +36,7 @@ python3 -m lean_model_lab school study --seeds 1,2,3,4,5 --output "$out/study.js
 python3 -m lean_model_lab school verify --input "$out/study.json"
 ```
 
-Read every trial, including failed workers. Each records the order, predictions, comparison counts, setup, elapsed wall time, evaluation, peak memory and any rejection. The CLI returns 3 if the correction is ineligible or a worker fails. Verification checks the schedule, reproduces predictions and recomputes verdicts and summaries. It cannot authenticate the producer or independently measure a previous clock reading.
-
-New studies use `school-study-v3`. Verification checks older summaries under their original rules and reports the completed count from the trials. It never projects a payoff for comparing the full scan with itself. Preserve the original ledger and digest.
-
-- `total_ns` covers study entry through analysis, excluding final hashing, serialization and file writing. `attempt_ns` sums all trial durations including baseline, failed suggestions and evaluation. Worker times are nested within each trial. Do not add them again.
-- Positive candidate-minus-baseline errors or elapsed deltas favor the reference. The 95% paired bootstrap resamples seed pairs. Fewer than five complete pairs or any missing worker yields `INSUFFICIENT`. The pair count still reports every completed pair. A zero-spanning interval gives `NULL`. Shuffled orders share examples. Their agreement gives no independent replication or population uncertainty.
-- The projected break-even count charges the complete experiment against the median prediction time saved per repeated batch. This illustrative warm-use model excludes future startup, hardware drift and new data. A null field means no positive saving or insufficient eligible evidence. Never infer measured savings from that projection.
+See [Study costs and uncertainty](#study-costs-and-uncertainty) for the accounting boundaries, legacy records and the limits of the exploratory projection.
 
 ## A second reviewer without an agent connection
 
@@ -79,3 +73,13 @@ python3 -m lean_model_lab school restore --input "$out/new.json" --review "$out/
 ```
 
 A change to local notes after export makes the proposal stale. Export again from the edited revision. Applying a proposal changes the method selection for review only. It never modifies measured evidence. To evaluate a new choice, run a fresh comparison.
+
+## Study costs and uncertainty
+
+Read every trial, including failed workers. Each records the order, predictions, comparison counts, setup, elapsed wall time, evaluation, peak memory and any rejection. The CLI returns 3 if the correction is ineligible or a worker fails. Verification checks the schedule, reproduces predictions and recomputes verdicts and summaries. It cannot authenticate the producer or independently measure a previous clock reading.
+
+New studies use `school-study-v3`. Verification checks older summaries under their original rules and reports the completed count from the trials. It never projects a payoff for comparing the full scan with itself. Preserve the original ledger and digest.
+
+- `total_ns` covers study entry through analysis, excluding final hashing, serialization and file writing. `attempt_ns` sums all trial durations including baseline, failed suggestions and evaluation. Worker times are nested within each trial. Do not add them again.
+- Positive candidate-minus-baseline errors or elapsed deltas favor the reference. The 95% paired bootstrap resamples seed pairs. Fewer than five complete pairs or any missing worker yields `INSUFFICIENT`. The pair count still reports every completed pair. A zero-spanning interval gives `NULL`. Shuffled orders share examples. Their agreement gives no independent replication or population uncertainty.
+- The exploratory break-even count charges `attempt_ns` against median prediction time saved per batch. It excludes study-level analysis. For example, 100 ms of trials and a 1 ms saving per batch give 100 batches, even if `total_ns` is 120 ms. This illustrative warm-use model excludes future startup, hardware drift and new data. A null field means no positive saving or insufficient eligible evidence. Never infer measured savings from that projection.
