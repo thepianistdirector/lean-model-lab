@@ -100,6 +100,72 @@ def comments(api, n, owner):
     return rows
 
 
+def removed_record(api, event):
+    """Capture a destructive event even if the original vote never reached a run."""
+    if event.get("action") not in ("edited", "deleted"):
+        return False
+    item = event["comment"]
+    owner = api("")["owner"]
+    if item["user"]["id"] != owner["id"]:
+        return False
+    if event["action"] == "deleted":
+        previous = item["body"]
+    else:
+        # A missing previous body cannot establish that the edit was harmless.
+        previous = event.get("changes", {}).get("body", {}).get("from")
+    return not isinstance(previous, str) or previous.strip().startswith(MARKER)
+
+
+def compact_hash(value):
+    # Keep both full SHA-256 digests within GitHub's 140-character description.
+    raw = bytes.fromhex(rb.fingerprint(value))
+    return base64.urlsafe_b64encode(raw).decode().rstrip("=")
+
+
+def receipt(binding, rows, result):
+    reason = result or ("Correction pending" if result == "" else MISSING)
+    prefix = (f"rb1:{binding['pull_number']}:{len(rows)}:"
+              f"{compact_hash(list(rows.items()))}:{compact_hash(binding)} ")
+    require(len(prefix) < 140)
+    return (prefix + reason)[:140]
+
+
+def history(api, binding, rows):
+    """Old statuses can veto a pass, never supply a vote or a missing record."""
+    head = binding["head_sha"]
+    prefix = f"rb1:{binding['pull_number']}:"
+    path = f"commits/{head}/statuses?per_page=100"
+    entries = list(rows.items())
+    latest = None
+    checked = {}
+    for index in range(1, 101):
+        batch = api(path if index == 1 else f"{path}&page={index}")
+        require(type(batch) is list)
+        for status in batch:
+            if status["context"] != "review-bound":
+                continue
+            if latest is None:
+                latest = status
+            description = status["description"]
+            require(status["creator"]["login"] == "github-actions[bot]"
+                    and description.startswith(prefix), "Unknown review history")
+            # A failed read is not proof of a deletion. It still blocks preflight
+            # as the latest status until a complete new read succeeds.
+            if description == prefix + "unavailable" and status["state"] == "failure":
+                continue
+            checkpoint = re.fullmatch(r"(\d+):([\w-]{43}):[\w-]{43} .*",
+                                      description[len(prefix):], re.ASCII)
+            require(checkpoint, "Owner record removed or history unavailable")
+            count = int(checkpoint[1])
+            require(count <= len(entries), "Missing owner records")
+            if count not in checked:
+                checked[count] = compact_hash(entries[:count])
+            require(checked[count] == checkpoint[2], "Owner record changed")
+        if len(batch) < 100:
+            return latest
+    raise ValueError("Incomplete status history")
+
+
 def snapshot(api, n, revision, expected):
     repo = api("")
     require(repo["full_name"] == REPO and repo["default_branch"] == rb.DEFAULT
@@ -233,7 +299,16 @@ def historical(api, rows, binding, record):
             require(bound(rows[key], binding) and rows[key]["evidence_sha256"] == pinned["digest"])
         return "Verified archived Opus approval and supplemental Astra clearance"
     require(record["verdict"] == "BUILDER_FIXED" and pinned["astra"] in ("FINDINGS", "CLEAR"))
-    prior = policy()["priorRounds"][str(n)]
+    trusted = policy()
+    # Pairwise agreement cannot authenticate a past description. Only an
+    # independently pinned per-round hash can bind both original comments.
+    bodies = trusted.get("reviewedBodies", {}).get(str(n), {})
+    rb.fields(bodies, "1 2 3")
+    for step in steps:
+        expected = digest(bodies[str(step["round"])])
+        for role in ("technical", "supplementary"):
+            require(rows[step[role]]["pr_body_sha256"] == expected, "Wrong reviewed body")
+    prior = trusted["priorRounds"][str(n)]
     require([[s["head_sha"], rows[s["technical"]]["verdict"], rows[s["supplementary"]]["verdict"]]
              for s in steps[:-1]] == prior)
     correction(api, rows, binding, record, registry)
@@ -296,22 +371,30 @@ def consume(api, event, revision, run_id):
     if pr["state"] != "open" or pr["merged"] or trigger and trigger != head:
         return
     success = False
+    description = f"rb1:{n}:removed"
     try:
+        require(not removed_record(api, event), "Original record removed")
+        description = f"rb1:{n}:unavailable"
         policy()
         initial = snapshot(api, n, revision, head)
+        binding, rows = initial[0], initial[2]
         require(open_heads(api, head) == [n])
+        history(api, binding, rows)
+        description = receipt(binding, rows, "Invalid evidence")
         result = decide(api, initial)
         require(snapshot(api, n, revision, head) == initial)
+        history(api, binding, rows)
+        description = receipt(binding, rows, result)
         success = bool(result)
-        description = result or ("BUILDER_FIXED pending approvals" if result == "" else MISSING)
-        description += " " + rb.fingerprint(initial[0])
     except INVALID:
-        description = "Review evidence missing, invalid, revoked or stale"
+        success = False
     current = api(f"pulls/{n}")
     if current["state"] != "open" or current["merged"] or current["head"]["sha"] != head:
         return
     if any(current[key] != pr[key] for key in ("body", "user", "base")):
-        success, description = False, "PR changed during verification"
+        success = False
+        if description != f"rb1:{n}:removed":
+            description = f"rb1:{n}:unavailable"
     api("statuses/" + head, dict(context="review-bound", state="success" if success else "failure",
                                  description=description[:140], target_url=rb.RUN_URL + str(run_id)))
     return success
@@ -342,8 +425,7 @@ def preflight(api, n, roles, user_id, *, verify=False):
     require(len(families) == 3)
     workflow = api("actions/workflows/review-bound.yml")
     require(workflow["state"] == "active" and workflow["path"] == rb.WORKFLOW)
-    statuses = api(f"commits/{head}/statuses?per_page=100")
-    match = next((s for s in statuses if s["context"] == "review-bound"), None)
+    match = history(api, binding, rows)
     result = decide(api, original)
     if verify:
         require(result)
@@ -351,7 +433,7 @@ def preflight(api, n, roles, user_id, *, verify=False):
         require(result is None)
     require(match and match["state"] == ("success" if verify else "failure")
             and match["creator"]["login"] == "github-actions[bot]"
-            and match["description"] == (result or MISSING) + " " + rb.fingerprint(binding))
+            and match["description"] == receipt(binding, rows, result))
     link = re.fullmatch(re.escape(rb.RUN_URL) + r"([1-9][0-9]*)", match["target_url"])
     require(link)
     run = api("actions/runs/" + link[1])
@@ -359,6 +441,7 @@ def preflight(api, n, roles, user_id, *, verify=False):
             and run["event"] in ("workflow_run", "issue_comment") and run["head_sha"] == revision
             and run["status"] == "completed" and run["conclusion"] == match["state"])
     require(snapshot(api, n, revision, head) == original and not api(f"pulls/{n}")["locked"])
+    require(history(api, binding, rows) == match)
     return head
 
 

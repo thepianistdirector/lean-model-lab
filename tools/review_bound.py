@@ -124,7 +124,7 @@ def preflight(api, plan, models):
 
 def evidence(record, seen):
     key = record["evidence"]
-    require(type(key) is str and re.fullmatch(r"[a-f0-9]{16}(?:[a-f0-9]{48})?", key)
+    require(type(key) is str and re.fullmatch(r"[a-f0-9]{64}", key)
             and key not in seen, "Missing or reused evidence digest")
     seen.add(key)
 

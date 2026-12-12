@@ -61,6 +61,18 @@ attestations and their bindings and never runs commands from evidence.
 - A normal `BUILDER_FIXED` record retains the correction proof below without
   outage fields. It needs the two ordinary current votes to pass.
 
+### Withdrawal history
+
+The existing status context stores a checkpoint for the PR and head. Each
+`rb1` checkpoint includes the number of owner records and two full SHA-256
+digests encoded as unpadded base64url. One binds the ordered comment IDs and
+records, the other binds the live revision. The reader checks all pages of
+prior statuses. Each recorded sequence must still be an unchanged prefix.
+Statuses can block a decision but cannot supply a vote. A recorded deletion
+or edit of marked owner evidence blocks that head even if the original record
+is gone. Preserve objections and append any later reapproval. An incomplete
+read blocks verification.
+
 ## Closed historical exception
 
 The [trusted registry](../.github/review-models.json) contains a fixed
@@ -86,12 +98,18 @@ use the corresponding full provider hashes as `review_id`.
    `verdict` equal to `BUILDER_FIXED`. Supply exactly three ordered
    `rounds`. Each contains `round`, `head_sha`, `base_sha`, `technical`
    and `supplementary`. Preserve the actual outcomes in each source pair.
-   The two earlier rounds also match `priorRounds`. The final reviewed
+   The two earlier rounds also match `priorRounds`. Both source records for
+   each round must match that round's archived description digest in the
+   trusted registry's `reviewedBodies` map, keyed by decimal PR number and
+   then by round ("1", "2", "3"). Use SHA-256 of the original trimmed UTF-8
+   description. The current archive lacks these pins, so all four historical
+   corrections remain blocked. Never infer them from matching comments or
+   the current description. The final reviewed
    parent needs an actual Opus approval. Unverified findings block recovery.
 3. Include one `fixes` entry per finding with `id`, `finding`,
    `correction`, `test`, `before` and `after`. This lab requires structured
    test proof instead of free text. Each observation has `head`, `result`
-   and a distinct `evidence` digest. Use `FAIL` on a reporting revision
+   and a distinct 64-character lowercase hex `evidence` digest. Use `FAIL` on a reporting revision
    and `PASS` on the corrected head. Retain actual results privately.
 4. Bind `reviewed_parent` to the sole parent of the candidate. Supply
    nonempty `checks` and integer `check_run_id` (the Actions workflow
