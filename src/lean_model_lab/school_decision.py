@@ -42,6 +42,8 @@ def decide(record, state, batches):
         decision = 'UNTESTED'
     elif lost or challenge_result['lost'] or any(r['status'] == 'REJECTED' for r in rows):
         decision = 'REJECT'
+    elif challenge_result['status'] == 'NOT_FRESH':
+        decision = 'UNRESOLVED'
     elif summary['failed_trials'] or reference != 'FITS' or not summary['arms'][method]['eligible']:
         decision = 'UNRESOLVED'
     else:
@@ -56,7 +58,31 @@ def decide(record, state, batches):
             'study_digest': record['digest'], 'revision': digest(state), 'reference': reference,
             'search_ns': record['total_ns'], 'lost': lost, 'challenge': challenge_result,
             'batches': batches, 'projection': projection, 'recovery': recovery,
+            'issues': _issues(record, rows, summary, reference, challenge_result),
             'failed_trials': summary['failed_trials'], 'rejected_trials': summary['rejected_trials'],
             'scope': 'Synthetic development. Warm prediction savings charge study wall time once. '
                      'Future setup, decision analysis, energy and independent replay are excluded. '
                      'A projection cannot establish savings or authorize deployment.'}
+
+
+def _issues(record, rows, summary, reference, challenge_result):
+    """Keep concurrent blockers visible even when one already prevents adoption."""
+    issues = []
+    if challenge_result['development_informed']:
+        issues.append('NOT_FRESH')
+    if summary['failed_trials']:
+        issues.append('FAILED_TRIAL')
+    if reference != 'FITS':
+        issues.append('REFERENCE_' + reference)
+    if any('error' not in row['candidate'] and row['candidate']['peak_bytes'] is None
+           for row in rows):
+        issues.append('CANDIDATE_PEAK_UNKNOWN')
+    if any('error' not in row['candidate'] and row['candidate']['peak_bytes'] is not None
+           and row['candidate']['peak_bytes'] > record['plan']['profile']['memory_mib'] * 1024**2
+           for row in rows):
+        issues.append('CANDIDATE_OVER_BUDGET')
+    if any(row['regressions'] for row in rows):
+        issues.append('LOST_ANSWER')
+    if challenge_result['lost']:
+        issues.append('COUNTEREXAMPLE')
+    return issues

@@ -92,7 +92,8 @@ def export(study, state, include):
         'Compare candidate minus baseline errors across shuffled seeds. NULL does not prove parity. '
         'Fit requires both worker peaks and the floor for each language.\n\n'
         'Edit only candidate in a copy of proposal.json. Options are full (reference), '
-        'first (shortcut) or indexed (score prefix collisions). Return only that copy. '
+        'first (shortcut), indexed (prefix collisions) or postings (all matching words). '
+        'Return only that copy. '
         'The owner previews the revision and decides whether to create a new local review. '
         'Changing a proposed method never changes a recorded result.\n').encode()
     content['manifest.json'] = canonical_bytes({

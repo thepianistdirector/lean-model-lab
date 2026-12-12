@@ -42,10 +42,12 @@ def _plan(profile, seeds, correction):
         integer(seed, 0, 2**32 - 1, 'seed')
     if len(set(seeds)) != len(seeds):
         raise ContractError('duplicate seed')
-    if correction not in ('indexed', 'full'):
-        raise ContractError('choose indexed or full for the correction')
-    return {'profile': copy.deepcopy(profile), 'seeds': seeds[:],
-            'methods': [school.suggest(profile)['candidate'], correction]}
+    if correction not in ('indexed', 'full', 'postings'):
+        raise ContractError('choose indexed, postings or full for the correction')
+    methods = [school.suggest(profile)['candidate']]
+    if correction == 'postings':
+        methods.append('indexed')
+    return {'profile': copy.deepcopy(profile), 'seeds': seeds[:], 'methods': methods + [correction]}
 
 
 def _summary(plan, trials):

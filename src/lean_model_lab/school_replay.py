@@ -26,7 +26,9 @@ def challenge(method):
         rows.append({'id': uid, 'expected': expected, 'baseline': left, 'candidate': right})
     lost = [r['id'] for r in rows if r['candidate'] != r['expected'] == r['baseline']]
     return {'digest': digest(CHALLENGE), 'method': method, 'examples': rows,
-            'lost': lost, 'status': 'COUNTEREXAMPLE' if lost else 'NO_COUNTEREXAMPLE'}
+            'lost': lost, 'development_informed': method == 'postings',
+            'status': ('COUNTEREXAMPLE' if lost else
+                       'NOT_FRESH' if method == 'postings' else 'NO_COUNTEREXAMPLE')}
 
 
 def assess_portability(before, after):
@@ -65,7 +67,7 @@ def replay(source):
     _, differences = check_for_replay(source)
     mismatched = {(d['seed'], d['method']) for d in differences}
     plan = source['plan']
-    correction = plan['methods'][1]
+    correction = plan['methods'][-1]
     current = study(plan['profile'], plan['seeds'], correction)
     checks = []
     for old, new in zip(source['trials'], current['trials'], strict=True):
@@ -91,12 +93,12 @@ def replay(source):
             'original_machine': source['machine'], 'rerun': current, 'checks': checks,
             'predictions': overall, 'new_workload': challenge(correction),
             'independence_verified': False, 'total_ns': time.perf_counter_ns() - start,
-            'limits': 'Device descriptors cannot establish independence. The fresh development '
+            'limits': 'Device descriptors cannot establish independence. The development '
                       'challenge checks behavior only. It does not measure resource fit or speed.'}
 
 
 def cli_result(report):
-    correction = report['rerun']['plan']['methods'][1]
+    correction = report['rerun']['plan']['methods'][-1]
     return {'predictions': report['predictions'],
             'reference_fit': report['reference_fit'],
             'correction_fit': [r['fit'] for r in report['checks'] if r['method'] == correction],

@@ -29,7 +29,7 @@ TOOLS = {t['name']: t for t in [
     _tool('quality.compare', 'Run two bounded CPU workers on 12 synthetic cases. Check eligibility.',
           {**_DEVICE, 'candidate': _METHOD, 'seed': {'type': 'integer', 'minimum': 0,
                                                     'maximum': 2**32 - 1, 'default': 1}}),
-    _tool('quality.challenge', 'Check a candidate on four different development requests.',
+    _tool('quality.challenge', 'Check a candidate on four development requests, including known repair cases.',
           {'candidate': _METHOD}, ('candidate',)),
     _tool('review.propose', 'Return an editable suggestion for a revision. Never writes or approves.',
           {'revision': {'type': 'string', 'pattern': '^[0-9a-f]{64}$'}, 'candidate': _METHOD},

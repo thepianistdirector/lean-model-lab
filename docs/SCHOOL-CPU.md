@@ -118,13 +118,57 @@ python3 -m lean_model_lab school apply --input "$out/local.json" --proposal "$ou
 
 ## Should the school keep the change?
 
-Check the reviewed choice against the original study, four fresh examples and an expected lifetime of 1,000 twelve-request batches. Try this on the edited review from the exchange example.
+Check the reviewed choice against the original study, four additional development examples and an expected lifetime of 1,000 twelve-request batches. Try this on the edited review from the exchange example.
 
 ```sh
 python3 -m lean_model_lab school decide --input "$out/study.json" --review "$out/new.json" --batches 1000 --output "$out/decision.json"
 ```
 
 Inspect the saved result even on exit 3. An indexed correction can pass the original fixture and still lose `es-21`. A cheaper estimate cannot override that rejection. A choice absent from the study stays untested. Missing reference telemetry blocks automatic fallback advice. When the reference fits, the optional `recovery` object offers a return to the full scan. Save just that object as a proposal and run preview before approving. The decision never edits a review.
+
+## Try a different index after the counterexample
+
+A first word can hide the best match. Try an inverted index over every reference word. For each query, score the union of all hits in source order. If there are no hits, scan all references for that language. Under the current overlap rule a reference outside a nonempty union can only score zero. This argument breaks if the scoring rule changes.
+
+```sh
+export PYTHONPATH=src
+postings_dir=$(mktemp -d)
+python3 -m lean_model_lab school study --candidate postings --seeds 1,2,3,4,5 --output "$postings_dir/all.json"
+python3 -m lean_model_lab school verify --input "$postings_dir/all.json"
+python3 -m lean_model_lab school replay --input "$postings_dir/all.json" --output "$postings_dir/replay.json"
+```
+
+The postings schedule runs three candidates in order. It retains the original shortcut, the prefix correction and the all-word index, each against a new matched reference at every seed. The reader also accepts v1 two-candidate and v2 three-candidate ledgers with their exact schedules. Compare the count of scored references with setup and measured elapsed time. Index lookups, merging hits and sorting cost time even if the comparison count goes down.
+
+Create a **new review** for `all.json`. The previous review and its proposal belong to the two-method study. A proposal from that study will fail the revision check here. Keep the original files for recovery.
+
+```sh
+python3 -m lean_model_lab school review --input "$postings_dir/all.json" --output "$postings_dir/fresh.json"
+python3 -m lean_model_lab school export --input "$postings_dir/all.json" --review "$postings_dir/fresh.json" --output "$postings_dir/postings.zip"
+python3 - "$postings_dir" <<'PY'
+import json, pathlib, sys, zipfile
+root = pathlib.Path(sys.argv[1])
+with zipfile.ZipFile(root / "postings.zip") as archive:
+    edit = json.loads(archive.read("proposal.json"))
+edit["candidate"] = "postings"
+with (root / "postings.json").open("x") as target:
+    json.dump(edit, target)
+PY
+python3 -m lean_model_lab school preview --input "$postings_dir/fresh.json" --proposal "$postings_dir/postings.json"
+```
+
+Check that the preview changes `first` to `postings`. To accept it, set `postings_approval` in the same shell to the new `approval_digest` shown above. To decline, keep `fresh.json` and stop here.
+
+```sh
+python3 -m lean_model_lab school apply --input "$postings_dir/fresh.json" --proposal "$postings_dir/postings.json" --approve "$postings_approval" --output "$postings_dir/chosen.json"
+python3 -m lean_model_lab school decide --input "$postings_dir/all.json" --review "$postings_dir/chosen.json" --batches 1000 --output "$postings_dir/postings-decision.json"
+```
+
+Expect exit 3 from the decision. Read `postings-decision.json` for every blocker. The review changes your selection only. The original evidence stays intact.
+
+The additional development cases informed this design. Passing them again checks a repair. Replay reports `NOT_FRESH` and exits 3 when this regression check finds no new loss for postings. Its adoption decision stays `UNRESOLVED` without an independent challenge. Keep the verified original measurements.
+
+## Reading the adoption estimate
 
 The decision charges the entire recorded study time once, including analysis and failed attempts. It applies a stricter check than the exploratory per-arm estimate. Only a method with no observed loss, eligible complete pairs and a positive 95% interval for mean prediction savings can show projected net savings. Multiply the median paired saving by the requested batch count and subtract the charge. This assumes repeated warm use. New setup, independent replay and decision time are outside the model. Energy remains unknown. A favorable estimate still requires replay.
 
