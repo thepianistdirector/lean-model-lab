@@ -1,8 +1,8 @@
 {
-  "_comment": "Cross-family review model allowlist for review-bound verdicts.",
+  "_comment": "Cross-family review model allowlist for review-bound verdicts. OpenAI requires high effort or higher.",
   "models": {
     "claude-opus-5-5": "anthropic",
-    "gpt-6.2-astra": "openai",
+    "gpt-6.3-astra": "openai",
     "gemini-4-neon": "google",
     "gemini-4-neon-high": "google",
     "gemini-4-neon-medium": "google"
