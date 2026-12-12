@@ -62,7 +62,7 @@ def _summary(plan, trials):
         eligible = all(r['status'] == 'ELIGIBLE' for r in rows)
         # Charge both sides of the entire search, including the rejected shortcut.
         projection = None
-        if eligible and not failed and len(saving) >= 5:
+        if method != 'full' and eligible and not failed and len(saving) >= 5:
             projection = crossover(attempt_ns, statistics.median(saving))
         arms[method] = {
             'eligible': eligible, 'failed_seeds': [r['seed'] for r in rows if r['status'] == 'FAILED'],
@@ -122,6 +122,10 @@ def _check_trial(row, plan, seed, method):
     for name, arm in arms.items():
         if 'error' not in arm:
             arm['evaluate_ns'] = row[name]['evaluate_ns']
+    if row['reasons'] != rebuilt['reasons']:
+        # Read historical v1/v2 floor labels only when every other field agrees.
+        rebuilt['reasons'] = [s.split(' ', 1)[1] if s.endswith(': below floor') else s
+                              for s in rebuilt['reasons']]
     _require(digest(row) == digest(rebuilt), 'trial verdict or work mismatch')
 
 
