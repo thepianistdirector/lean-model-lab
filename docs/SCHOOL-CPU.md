@@ -1,6 +1,35 @@
 # Can a local shortcut fit the school budget?
 
-Use Python 3.12+ from the repository root. These commands run a tiny nearest-neighbor classifier on twelve synthetic Spanish and Portuguese school requests. There is no external model, network, training or protected data.
+Use Python 3.12+ from the repository root. Linux provides the worker memory measurement. These commands run a tiny nearest-neighbor classifier on twelve synthetic Spanish and Portuguese school requests. There is no external model, network, training or protected data.
+
+## Start with the complete experiment
+
+Give each worker 32 MiB, require 90% correct in **each** language and plan for 1,000 batches over the device's life. Run one local experiment in a fresh directory.
+
+```sh
+PYTHONPATH=src python3 -m lean_model_lab school lab --memory-mib 32 --floor 90 --batches 1000 --output school-run
+```
+
+Open `school-run/report.html` locally. Check Portuguese first. Read the extra Spanish challenge before you trust a correction. The table retains all 15 pairs, even when measurements fail. The report makes no assumption about how much time a smaller index saves.
+
+| File | What to do with it |
+| --- | --- |
+| study.json | Keep the full evidence for verification and independent replay |
+| report.html | Inspect the decisions and all attempts without scripts or a server |
+| review.json | Keep this editable local selection and any notes private |
+| review.zip | Inspect the minimal selection before sharing it with a reviewer |
+
+The command reports a hypothetical decision for the all-word method. `NO_COST_CASE` means this run offers no supported positive net saving. `REPLAY_REQUIRED` needs outside verification. Both finish with exit 0. Exit 3 keeps adverse or incomplete evidence. Exit 2 means invalid input or an output problem. The saved selection starts at the original shortcut until a person changes it.
+
+Rebuild a report from the same ledger to ask whether **ten** batches would change the cost case. This does not repeat the measurements or change the original report.
+
+```sh
+PYTHONPATH=src python3 -m lean_model_lab school report --input school-run/study.json --batches 10 --output school-run/ten.html
+```
+
+For a useful first test, try an unknown word or a tie in [the index tests](../tests/test_school_postings.py). Can you make the two methods disagree without changing the scoring rule?
+
+## Inspect the suggestion one step at a time
 
 ```sh
 export PYTHONPATH=src
