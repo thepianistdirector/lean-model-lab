@@ -91,3 +91,28 @@ PYTHONPATH=src python3 -m lean_model_lab school replay --input "$out/study.json"
 3. Challenge the correction on four different synthetic examples. A request about applying for lunch aid starts with a meal word. The index can exclude the aid office before scoring. A counterexample here challenges generalization even when the original predictions agree.
 
 Review `checks`, `new_workload.lost` and all fresh ledgers under `rerun`. An adverse or unresolved result returns 3. This tool never attests to the reviewer's identity, and a rerun on the same host cannot count toward independent reproductions.
+
+## Use the same operations from an assistant
+
+The built-in assistant is a deterministic prefix heuristic. Its suggestion is deliberately falsifiable. No generative model or paid provider runs here. A caller can also drive the same classifier and challenge from local Python or a single JSON request on stdin.
+
+```sh
+export PYTHONPATH=src
+python3 -c 'from lean_model_lab.school_operations import call; print(call("method.compose", {}))'
+echo '{"name":"quality.compare","arguments":{"candidate":"first","seed":1}}' | python3 -m lean_model_lab school call
+echo '{"name":"quality.challenge","arguments":{"candidate":"indexed"}}' | python3 -m lean_model_lab school call
+```
+
+For the JSON API, inspect the returned status. A successful request can return a rejected hypothesis. The ordinary `school compare` command also reflects rejection in its exit status.
+
+For a compatible local MCP client, build a fresh zipapp with `python3 tools/build_archive.py --output "$out/school.pyz"`. Configure a stdio process with executable `python3` and arguments `-I`, the absolute path to that archive, `school`, `mcp`. No URL, account or token is needed. The adapter accepts one JSON-RPC message per line up to 16 KiB. After initialize and notifications/initialized, call tools/list to see the input schemas.
+
+| Operation | What an assistant can do |
+| --- | --- |
+| workload.profile | Check a proposed memory ceiling and language floor |
+| method.compose | Inspect a hypothesis based on reference phrases |
+| quality.compare | Run two local workers and read their measurements |
+| quality.challenge | Look for lost answers in four fresh examples |
+| review.propose | Suggest a new method against a revision from manifest.json |
+
+Only share a revision and the desired method with the proposal operation. It cannot read files, apply an edit or approve its own suggestion. Use the local preview and apply steps above. Stdio support is tested at the protocol boundary. Compatibility with any specific third-party client remains unverified.
