@@ -152,6 +152,15 @@ def parser() -> argparse.ArgumentParser:
     train_sub=train.add_subparsers(dest='action',required=True)
     train_sub.add_parser('create-recipe',help='write the default tiny training recipe').add_argument('--output',type=Path,required=True)
     train_sub.add_parser('validate-recipe',help='validate a training recipe').add_argument('path',type=Path)
+    comparison=train_sub.add_parser('compare',help='pair CPU runs on synthetic data with matched batches',
+        description='Compare AdamW to SGD by default. Example: train compare --output pairs.json. '
+                    'Lower loss is better. The paired-v1 sampler differs from train run. '
+                    'Custom inputs must be tiny development recipes. Both corpora are saved.')
+    comparison.add_argument('--baseline',type=Path)
+    comparison.add_argument('--candidate',type=Path)
+    comparison.add_argument('--seeds',default='1,2,3,4,5',help='2 to 64 distinct integers, in order')
+    comparison.add_argument('--target-loss',type=float,default=2.0)
+    comparison.add_argument('--output',type=Path,required=True)
     train_run=train_sub.add_parser('run',help='train a recipe and write its complete step/evaluation ledger')
     train_run.add_argument('--recipe',type=Path,required=True)
     train_run.add_argument('--output',type=Path,required=True)
@@ -230,6 +239,9 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(result,ensure_ascii=False))
         elif args.command=='train':
             from .training import make_training_recipe,run_training,validate_training_recipe
+            if args.action=='compare':
+                from .training_ablation import run_comparison_cli
+                return run_comparison_cli(args)
             if args.action=='create-recipe':
                 result=make_training_recipe();write_json_new(args.output,result)
                 print(json.dumps({'recipe_digest':digest(result)}))
