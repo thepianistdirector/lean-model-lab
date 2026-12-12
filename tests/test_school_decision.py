@@ -82,3 +82,18 @@ class DecisionTests(unittest.TestCase):
             record['digest'] = digest({k: v for k, v in record.items() if k != 'digest'})
             with self.assertRaises(ContractError):
                 verify(record)
+
+    def test_control_candidates_also_bound_reference_fit(self):
+        for peak, expected in [(300 * 2**20, 'OUTSIDE_LIMITS'), (None, 'UNKNOWN')]:
+            calls = 0
+            def sample(method, seed):
+                nonlocal calls
+                calls += 1
+                # The final pair has even seed, so the candidate runs first.
+                return dict(measured(method, seed), peak_bytes=peak if calls == 7 else 2**20)
+            with patch.object(school, 'measure', side_effect=sample):
+                record = study(school.profile(256), [1, 2], 'full')
+            decision = decide(record, choose(review(record), 'full'), 1000)
+            self.assertEqual(decision['reference'], expected)
+            self.assertEqual(decision['decision'], 'STOP' if expected == 'OUTSIDE_LIMITS' else 'UNRESOLVED')
+            self.assertIsNone(decide(record, review(record), 10)['recovery'])

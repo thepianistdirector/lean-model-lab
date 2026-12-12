@@ -63,3 +63,43 @@ class AccountingTests(unittest.TestCase):
         self.assertEqual(crossover(101, 10), 11)
         self.assertIsNone(crossover(101, 0))
         self.assertIsNone(crossover(101, -1))
+
+    def test_identity_control_measures_noise_without_projecting_adoption(self):
+        from lean_model_lab.school_cost import _summary
+        record = study(school.profile(256), [1, 2, 3, 4, 5], 'full')
+        for row in record['trials']:
+            if row['candidate']['method'] == 'full':
+                row['status'] = 'ELIGIBLE'
+                row['candidate'].update(predict_ns=10, wall_ns=50)
+                row['baseline'].update(predict_ns=20, wall_ns=60)
+        control = _summary(record['plan'], record['trials'])['arms']['full']
+        self.assertEqual(control['worker_wall_delta_ns']['interval'], [-10, -10])
+        self.assertIsNone(control['projected_break_even_batches'])
+
+    def test_seed_and_telemetry_cannot_be_hidden(self):
+        trial = self.record['trials'][0]
+        for name in ['baseline', 'candidate']:
+            self.assertTrue({'setup_ns', 'wall_ns', 'peak_bytes', 'evaluate_ns'} <= trial[name].keys())
+        self.assertEqual(trial['energy'], 'UNAVAILABLE')
+        for key in ['seed', 'evaluate_ns']:
+            record = copy.deepcopy(self.record)
+            if key == 'seed':
+                record['trials'][0]['seed'] += 1
+            else:
+                del record['trials'][0]['candidate'][key]
+            record['digest'] = digest({k: v for k, v in record.items() if k != 'digest'})
+            with self.assertRaises(ContractError):
+                verify(record)
+
+    def test_ties_with_one_missing_arm_do_not_establish_a_winner(self):
+        original = school.measure
+        def interrupted(method, seed):
+            if method == 'indexed' and seed == 3:
+                return dict(method=method, error='interrupted', wall_ns=1)
+            return original(method, seed)
+        with patch.object(school, 'measure', side_effect=interrupted):
+            report = study(school.profile(256), [1, 2, 3, 4, 5, 6])
+        arm = verify(report)['arms']['indexed']
+        self.assertEqual(arm['failed_seeds'], [3])
+        self.assertEqual(arm['quality_delta']['result'], 'INSUFFICIENT')
+        self.assertIsNone(arm['projected_break_even_batches'])

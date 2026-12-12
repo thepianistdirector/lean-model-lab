@@ -88,7 +88,7 @@ The local review stays unchanged.</p>"""]
     for method, arm in summary['arms'].items():
         result = decide(record, dict(state, candidate=method), batches)
         lost = result['lost']
-        fresh = result['challenge']['lost']
+        additional = result['challenge']['lost']
         projection = result['projection']
         cost = ('No supported cost projection.' if projection is None else
                 f"Projected net saving {projection['net_saving_ns']/1e6:+.3f} ms. "
@@ -96,7 +96,9 @@ The local review stays unchanged.</p>"""]
         outcome = result['decision']
         reason = {
             'REJECT': 'A measured constraint or a correct answer was lost.',
-            'UNRESOLVED': 'A worker failed or a measurement is missing.',
+            'UNRESOLVED': ('NOT_FRESH. The repair used these examples. Test a new workload.'
+                           if result['challenge']['development_informed'] else
+                           'A worker failed or a measurement is missing.'),
             'NO_COST_CASE': 'The study does not support a net saving at this use count.',
             'REPLAY_REQUIRED': 'Test this estimate independently before drawing a conclusion.',
             'KEEP_REFERENCE': 'The reference fits the recorded limits.',
@@ -106,13 +108,14 @@ The local review stays unchanged.</p>"""]
         lines.append(f"""<section class="{style}"><h3>{escape(method)} · {escape(outcome)}</h3>
 <p>{reason}</p>
 <p>Lost on the original task &nbsp; <b>{escape(', '.join(lost) or 'none recorded')}</b><br>
-Lost on four extra development cases &nbsp; <b>{escape(', '.join(fresh) or 'none recorded')}</b></p>
+Lost on four extra development cases &nbsp; <b>{escape(', '.join(additional) or 'none recorded')}</b></p>
 <p>{cost} Reference fit &nbsp; {result['reference']}.</p></section>""")
         deltas.append([method, _delta(arm['quality_delta']),
                        _delta(arm['worker_wall_delta_ns'], 1e6)])
-    lines.append("""<p>Check <b>pt-02</b> for a lunch request sent to the library by the first-word
-shortcut. Check <b>es-21</b> for meal aid missed by prefix filtering. The all-word repair
-used these examples during development. The extra cases carry no resource measurements.</p>
+    if any(e['id'] == 'pt-02' and e['observed'] == 'library'
+           for t in trials if t['status'] != 'FAILED' for e in t['regressions']):
+        lines.append('<p>The shortcut sent the pt-02 lunch request to the library.</p>')
+    lines.append("""<p>Additional cases test routing only. They carry no resource measurements.</p>
 <h2>How uncertain is the difference?</h2>""")
     lines.append(_table('Candidate minus matched full scan · paired 95% intervals',
                         ['Method', 'Extra errors per batch', 'Worker wall difference (ms)'], deltas))

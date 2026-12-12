@@ -23,7 +23,8 @@ class LabTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / 'lab'
             result = cli('lab', '--memory-mib', '256', '--batches', '1000', '--output', out)
-            self.assertIn(result.returncode, (0, 3), result.stderr)
+            self.assertEqual(result.returncode, 3, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['decision'], 'UNRESOLVED')
             study_path = out / 'study.json'
             body = json.loads(study_path.read_bytes())
             self.assertEqual(verify(body)['rejected_trials'], 5)
@@ -38,7 +39,11 @@ class LabTests(unittest.TestCase):
             with ZipFile(out / 'review.zip') as z:
                 self.assertNotIn('costs.json', z.namelist())
                 self.assertNotIn('regressions.json', z.namelist())
-            self.assertEqual(cli('lab', '--output', out).returncode, 2)
+            before = {f.name: f.read_bytes() for f in out.iterdir()}
+            again = cli('lab', '--batches', '1000', '--output', out)
+            self.assertEqual(again.returncode, 2)
+            self.assertIn('choose a fresh output path', again.stderr)
+            self.assertEqual(before, {f.name: f.read_bytes() for f in out.iterdir()})
             target = out / 'copy.html'
             rebuilt = cli('report', '--input', study_path, '--output', target, '--batches', '1000')
             self.assertEqual(rebuilt.returncode, 0, rebuilt.stderr)
@@ -50,6 +55,7 @@ class LabTests(unittest.TestCase):
         with patch.object(school, 'measure', side_effect=failed):
             record = study(school.profile(), [1, 2])
         page = render(record, 10)
+        self.assertNotIn('pt-02', page)
         self.assertNotIn('private', page)
         self.assertIn('FAILED', page)
         self.assertIn('INSUFFICIENT', page)
