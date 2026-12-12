@@ -77,3 +77,17 @@ python3 -m lean_model_lab school restore --input "$out/new.json" --review "$out/
 ```
 
 A change to local notes after export makes the proposal stale. Export again from the edited revision. Applying a proposal changes the method selection for review only. It never modifies measured evidence. To evaluate a new choice, run a fresh comparison.
+
+## Try to refute the result on a second CPU
+
+Use the same source revision or zipapp and a reviewed copy of the **complete synthetic study**, separate from the selective review ZIP. Run the following in the receiving checkout. Keep its output even on exit 3.
+
+```sh
+PYTHONPATH=src python3 -m lean_model_lab school replay --input "$out/study.json" --output "$out/replay.json"
+```
+
+1. Check the old plan, every cost and the input hashes before launching any worker. Rerun all arms with the same seeds. A prediction mismatch challenges repeatability.
+2. Compare the corrected method's fit, including the matched reference. A valid second run outside the original memory or quality gate refutes fit across both devices. Missing telemetry or a blocked worker leaves the question open. The small study makes no speed claim.
+3. Challenge the correction on four different synthetic examples. A request about applying for lunch aid starts with a meal word. The index can exclude the aid office before scoring. A counterexample here challenges generalization even when the original predictions agree.
+
+Review `checks`, `new_workload.lost` and all fresh ledgers under `rerun`. An adverse or unresolved result returns 3. This tool never attests to the reviewer's identity, and a rerun on the same host cannot count toward independent reproductions.
