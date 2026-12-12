@@ -72,8 +72,8 @@ python3 tools/validate_plan.py --self-test
 
 ### Review preflight
 
-Before launching any audit, use the trusted default branch and run
-`python3 -I tools/review_bound.py preflight /path/to/plan.json` with the exact
-[owner plan](docs/REVIEW-BOUND.md). Stop on failure, unknown model, missing
-receipt path or a completed third round. Keep the PR in draft. A correction
-record never replaces independent approvals or ordinary CI.
+Before spending review effort, run the [read-only preflight](docs/REVIEW-BOUND.md)
+from trusted main with the exact PR, author and two independent reviewers.
+Stop on missing consumer, unsupported identity, unavailable owner receipt path
+or a completed third round. Recheck with `verify` before integration.
+Only the pinned historical archive can use the documented exception.

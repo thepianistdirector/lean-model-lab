@@ -6,5 +6,114 @@
     "gemini-4-neon": "google",
     "gemini-4-neon-high": "google",
     "gemini-4-neon-medium": "google"
+  },
+  "historicalModels": {
+    "gpt-6.2-astra": "openai"
+  },
+  "groupedReviews": {
+    "repository": "thepianistdirector/lean-model-lab",
+    "pulls": {
+      "110": {
+        "reviewed": "129ae9563603038df06f4c7a53b0518552a9c507",
+        "base": "2e68c479f1b488febb666df3982cc25c497975a4",
+        "digest": "675d85eaafeb84feb169b9f92a99198704bebdfec50005290737a81f84c50e4e",
+        "opus": "APPROVE",
+        "astra": "FINDINGS",
+        "round": 3,
+        "candidate": "1efd5ec268dda0463b9de7bd378433e390006ca1"
+      },
+      "111": {
+        "reviewed": "cf7a407cbd901149cb5f9130904b797e05f81502",
+        "base": "94c6a0a70c5d7c0cb969e6e9007c70b5b9369e24",
+        "digest": "b686990f88f39d14abd2e8fc3126a140ee92bfa42c462e82dc7275fcf42455f4",
+        "opus": "APPROVE",
+        "astra": "FINDINGS",
+        "round": 3,
+        "candidate": "2ad67051bf15971fe3e2ba1ee7b364adfbabab30"
+      },
+      "116": {
+        "reviewed": "68df4e2d5e609e4541469f1d651f64cb34324ff5",
+        "base": "592e98dee745beaa4b33fe00fcc384cc26b2b79c",
+        "digest": "55da5cfb0f68865a7bc336c0b6c8935f197e1ee6e3c344620e15b8480309b520",
+        "opus": "APPROVE",
+        "astra": "FINDINGS",
+        "round": 3,
+        "candidate": "67340607884ee5e6fddf84eb685557f2ac0d0a7d"
+      },
+      "117": {
+        "reviewed": "9cd6712ec2b1094938d7e57ee4f024108445c9c2",
+        "base": "001bac6f61551624351c8942e1169e7d99effb65",
+        "digest": "22137112252919453914056d9f78a263a5ee0486886fa4f5be9b790552e647ea",
+        "opus": "APPROVE",
+        "astra": "FINDINGS",
+        "round": 3,
+        "candidate": "7613a0c4cf20b27243186e436211c2c1d6b2594d"
+      }
+    },
+    "sources": {
+      "1": {
+        "opus": "dae9f3e1d447526aa3b7268da63f3e5234ad9b97a037ca1affdd7d3796f69ed7",
+        "astra": "23a4f921dc93903f9861e4429d737da1661fb257d43106665239fca6cdfe445e"
+      },
+      "2": {
+        "opus": "1cda7ffe6af86c1891e8627d5c554520b0b77684fbb4d8abdf12c928e051f380",
+        "astra": "319b71e673db88a063a7c6eb20c98c3a1a5c0bfc3099a01558811365b9702c6d"
+      },
+      "3": {
+        "opus": "4d971e953fed5be7c58cb3cb647873a5b9feb77d3fd031671cdadcd66279e793",
+        "astra": "02c537f6855f2fb673c5867879433a771e538b09300eee1adbf6b063802ab3f0"
+      }
+    },
+    "quotaEvidence": "318b494cddb735abd7b139f60b50ae4f143233beec88ee5442ec89c7924f4ab1"
+  },
+  "priorRounds": {
+    "110": [
+      [
+        "94c6a0a70c5d7c0cb969e6e9007c70b5b9369e24",
+        "APPROVE",
+        "FINDINGS"
+      ],
+      [
+        "129ae9563603038df06f4c7a53b0518552a9c507",
+        "APPROVE",
+        "CLEAR"
+      ]
+    ],
+    "111": [
+      [
+        "c9cb74b3d9d0f57c771f8fe5fb3f6a19386688e7",
+        "APPROVE",
+        "FINDINGS"
+      ],
+      [
+        "6110ae5b132f5689569509124947c692ddd484df",
+        "CHANGES",
+        "FINDINGS"
+      ]
+    ],
+    "116": [
+      [
+        "001bac6f61551624351c8942e1169e7d99effb65",
+        "CHANGES",
+        "FINDINGS"
+      ],
+      [
+        "b09382090cf4a55f9929f2beebf6043ede9d6454",
+        "NEEDS_EVIDENCE",
+        "CLEAR"
+      ]
+    ],
+    "117": [
+      [
+        "5ecd0587494fcd2cf204c8b7aabe2b34d790ca31",
+        "CHANGES",
+        "FINDINGS"
+      ],
+      [
+        "19c98622a87d8e8dcd9ca3b28b2fea79f38efd87",
+        "CHANGES",
+        "FINDINGS"
+      ]
+    ]
   }
 }

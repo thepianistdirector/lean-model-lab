@@ -1,12 +1,9 @@
-"""Consume owner attestations on the trusted default branch. Never import PR code."""
+"""Shared checks and historical dispatch contract. Only review_comments.py is deployed."""
 from __future__ import annotations
 
-import argparse
 import hashlib
 import json
-import os
 import re
-import sys
 import urllib.request
 from pathlib import Path
 from urllib.parse import quote
@@ -271,33 +268,3 @@ def github(token=None):
         with opener.open(urllib.request.Request(url, body, headers), timeout=15) as response:
             return json.load(response)
     return request
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("preflight").add_argument("plan", type=Path)
-    commands.add_parser("verify").add_argument("receipt", type=Path)
-    commands.add_parser("consume")
-    args = parser.parse_args()
-    models = json.loads((ROOT / ".github/review-models.json").read_text())["models"]
-    if args.command == "verify":
-        verify(github(), json.loads(args.receipt.read_text()), models)
-        print("Review receipt matches. Check ordinary CI and all integration gates separately.")
-    elif args.command == "preflight":
-        preflight(github(), json.loads(args.plan.read_text()), models)
-        print("Preflight passed for the recorded plan. No approval granted.")
-    else:
-        require(os.environ["GITHUB_EVENT_NAME"] == "repository_dispatch"
-                and os.environ["GITHUB_REPOSITORY"] == REPO
-                and os.environ["GITHUB_REF"] == f"refs/heads/{DEFAULT}")
-        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-        print(dispatch(github(os.environ["GH_TOKEN"]), event, os.environ["GITHUB_SHA"],
-                       int(os.environ["GITHUB_RUN_ID"]), models))
-
-
-if __name__ == "__main__":
-    try:
-        main()
-    except (KeyError, TypeError, ValueError, OSError):
-        sys.exit("Review blocked. Check the trusted workflow, live revision and owner receipt.")

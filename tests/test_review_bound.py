@@ -108,14 +108,19 @@ class ReviewBoundTests(unittest.TestCase):
 
     def test_workflow_boundary(self):
         yaml = (ROOT / ".github/workflows/review-bound.yml").read_text()
-        self.assertIn("repository_dispatch:", yaml)
+        self.assertIn("issue_comment:", yaml)
+        self.assertIn("workflow_run:", yaml)
+        self.assertNotIn("repository_dispatch:", yaml)
+        metadata = (ROOT / ".github/workflows/review-metadata.yml").read_text()
+        self.assertIn("permissions: {}", metadata)
+        self.assertNotRegex(metadata, "checkout|script:|write")
         self.assertIn("ref: ${{ github.sha }}", yaml)
         self.assertIn("persist-credentials: false", yaml)
-        self.assertNotIn("pull_request", yaml)
+        self.assertNotRegex(yaml, "pull_request_target|head_sha|head_ref|download-artifact")
         self.assertNotIn("client_payload", yaml)
         self.assertEqual(yaml.count(": write"), 1)
         self.assertIn("statuses: write", yaml)
-        self.assertIn("python3 -I tools/review_bound.py", yaml)
+        self.assertIn("python3 -I tools/review_comments.py consume", yaml)
         self.assertIn("preflight", (ROOT / "AGENTS.md").read_text())
 
     def test_only_owner_dispatch_and_default_revision(self):
