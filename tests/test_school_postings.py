@@ -24,7 +24,10 @@ class PostingsTests(unittest.TestCase):
 
     def test_count_scored_references_and_keep_both_prior_attempts_in_replay(self):
         record = study(school.profile(256), [1, 2], 'postings')
-        self.assertEqual(record['version'], 'school-study-v2')
+        self.assertEqual(record['version'], 'school-study-v3')
+        legacy = dict(record, version='school-study-v2')
+        legacy['digest'] = digest({k: v for k, v in legacy.items() if k != 'digest'})
+        self.assertEqual(verify(legacy), verify(record))
         self.assertEqual(record['plan']['methods'], ['first', 'indexed', 'postings'])
         self.assertEqual(len(record['trials']), 6)
         self.assertEqual(verify(record)['attempt_ns'], sum(r['total_ns'] for r in record['trials']))
@@ -74,3 +77,23 @@ class PostingsTests(unittest.TestCase):
             self.assertEqual(proc.returncode, 3, proc.stderr)
             self.assertEqual(json.loads(proc.stdout)['new_workload'], 'NOT_FRESH')
             self.assertEqual(json.loads(new.read_bytes())['new_workload']['status'], 'NOT_FRESH')
+
+    def test_development_examples_do_not_hide_failed_or_unmeasured_trials(self):
+        from unittest.mock import patch
+        from lean_model_lab.school_decision import decide
+        from lean_model_lab.school_exchange import review
+
+        def worker(method, seed):
+            if method == 'first' and seed == 1:
+                return dict(method=method, error='interrupted', wall_ns=1)
+            row = school._run(method, seed)
+            return dict(row, peak_bytes=None, wall_ns=row['setup_ns'] + row['predict_ns'])
+
+        with patch.object(school, 'measure', side_effect=worker):
+            record = study(school.profile(), [1, 2], 'postings')
+        result = decide(record, dict(review(record), candidate='postings'), 1000)
+        self.assertEqual(result['decision'], 'UNRESOLVED')
+        self.assertIsNone(result['projection'])
+        self.assertIsNone(result['recovery'])
+        self.assertEqual(set(result['issues']), {'NOT_FRESH', 'FAILED_TRIAL',
+                                                'REFERENCE_UNKNOWN', 'CANDIDATE_PEAK_UNKNOWN'})

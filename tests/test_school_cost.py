@@ -103,3 +103,59 @@ class AccountingTests(unittest.TestCase):
         self.assertEqual(arm['failed_seeds'], [3])
         self.assertEqual(arm['quality_delta']['result'], 'INSUFFICIENT')
         self.assertIsNone(arm['projected_break_even_batches'])
+        for metric in ('quality_delta', 'worker_wall_delta_ns'):
+            self.assertEqual(arm[metric], {'result': 'INSUFFICIENT', 'pairs': 5})
+        # Old interrupted reports discarded the count but retained the trials.
+        report['version'] = 'school-study-v1'
+        for metric in ('quality_delta', 'worker_wall_delta_ns'):
+            report['summary']['arms']['indexed'][metric]['pairs'] = 0
+        report['digest'] = digest({k: v for k, v in report.items() if k != 'digest'})
+        self.assertEqual(verify(report)['arms']['indexed']['quality_delta']['pairs'], 5)
+
+    def test_legacy_control_projection_is_verified_but_never_recommended(self):
+        times = iter([20, 10] * 10)
+
+        def measured(method, seed):
+            row = school._run(method, seed)
+            # The second full scan on odd seeds takes 10 ns less.
+            ns = next(times)
+            return dict(row, peak_bytes=1024, predict_ns=ns, wall_ns=row['setup_ns'] + ns)
+
+        with patch.object(school, 'measure', side_effect=measured):
+            old = study(school.profile(), [1, 3, 5, 7, 9], 'full')
+        full = old['summary']['arms']['full']
+        key = 'projected_break_even_batches'
+        full[key] = crossover(old['summary']['attempt_ns'], 10)
+        old['digest'] = digest({k: v for k, v in old.items() if k != 'digest'})
+        with self.assertRaisesRegex(ContractError, 'summary'):
+            verify(old)
+        old['version'] = 'school-study-v1'
+        old['digest'] = digest({k: v for k, v in old.items() if k != 'digest'})
+        saved = copy.deepcopy(old)
+        self.assertIsNone(verify(old)['arms']['full'][key])
+        self.assertEqual(old, saved)
+        full[key] += 1
+        old['digest'] = digest({k: v for k, v in old.items() if k != 'digest'})
+        with self.assertRaisesRegex(ContractError, 'summary'):
+            verify(old)
+
+    def test_legacy_reasons_cannot_be_substituted_in_new_records(self):
+        record = copy.deepcopy(self.record)
+        row = record['trials'][0]
+        row['reasons'] = [r.removeprefix('candidate ') for r in row['reasons']]
+        record['digest'] = digest({k: v for k, v in record.items() if k != 'digest'})
+        with self.assertRaisesRegex(ContractError, 'trial verdict'):
+            verify(record)
+        record['version'] = 'school-study-v1'
+        record['digest'] = digest({k: v for k, v in record.items() if k != 'digest'})
+        verify(record)
+
+    def test_a_full_scan_cannot_claim_one_comparison(self):
+        record = copy.deepcopy(self.record)
+        arm = record['trials'][0]['baseline']
+        item = next(p for p in arm['predictions'] if p['id'].startswith('es'))
+        arm['comparisons'] -= item['comparisons'] - 1
+        item['comparisons'] = 1
+        record['digest'] = digest({k: v for k, v in record.items() if k != 'digest'})
+        with self.assertRaisesRegex(ContractError, 'comparison'):
+            verify(record)
