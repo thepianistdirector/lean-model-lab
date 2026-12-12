@@ -86,7 +86,7 @@ Use the same source revision or zipapp and a reviewed copy of the **complete syn
 PYTHONPATH=src python3 -m lean_model_lab school replay --input "$out/study.json" --output "$out/replay.json"
 ```
 
-1. Check the old plan, every cost and the input hashes before launching any worker. Rerun all arms with the same seeds. A prediction mismatch challenges repeatability.
+1. Check the old plan, every cost and the input hashes before launching any worker. Rerun all arms with the same seeds. A prediction mismatch challenges repeatability. A local reconstruction difference is retained in `reconstruction_mismatches` even if another worker fails. Invalid inputs or accounting still stop replay.
 2. Compare the corrected method's fit, including the matched reference. A valid second run outside the original memory or quality gate refutes fit across both devices. Missing telemetry or a blocked worker leaves the question open. The small study makes no speed claim.
 3. Challenge the correction on four different synthetic examples. A request about applying for lunch aid starts with a meal word. The index can exclude the aid office before scoring. A counterexample here challenges generalization even when the original predictions agree.
 
