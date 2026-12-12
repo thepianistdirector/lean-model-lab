@@ -1,5 +1,6 @@
 import copy
 import json
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -159,3 +160,35 @@ class AccountingTests(unittest.TestCase):
         record['digest'] = digest({k: v for k, v in record.items() if k != 'digest'})
         with self.assertRaisesRegex(ContractError, 'comparison'):
             verify(record)
+
+    def test_early_two_method_study_and_wrong_version(self):
+        # Produced by c9cb74b3, full control, odd seeds 1..9. Synthetic 100 ns
+        # clock ticks, 1 MiB peaks, 200 ns workers, 100/50 ns predictions.
+        path = Path(__file__).parent / 'fixtures' / 'school-study-v1.json'
+        old = json.loads(path.read_text())
+        self.assertEqual(old['version'], 'school-study-v1')
+        self.assertIn('pt: below floor', old['trials'][0]['reasons'])
+        field = 'projected_break_even_batches'
+        self.assertGreater(old['summary']['arms']['full'][field], 0)
+        self.assertIsNone(verify(old)['arms']['full'][field])
+        old['version'] = 'school-study-v2'
+        old['digest'] = digest({k: v for k, v in old.items() if k != 'digest'})
+        with self.assertRaisesRegex(ContractError, 'study version'):
+            verify(old)
+
+    def test_exploratory_cost_uses_trial_time(self):
+        from lean_model_lab.school_cost import _summary
+        rows = copy.deepcopy(self.record['trials'])
+        for row in rows:
+            row['total_ns'] = 10_000_000
+            row['baseline']['predict_ns'] = 2_000_000
+            row['candidate']['predict_ns'] = 1_000_000
+            if row['candidate']['method'] == 'indexed':
+                row['status'] = 'ELIGIBLE'
+        result = _summary(self.record['plan'], rows)['arms']['indexed']
+        self.assertEqual(result['projected_break_even_batches'], 100)
+        guide = (Path(__file__).parents[1] / 'docs/SCHOOL-CPU.md').read_text()
+        line = next(s for s in guide.splitlines() if 'break-even count' in s)
+        self.assertIn('`attempt_ns`', line)
+        self.assertIn('100 batches', line)
+        self.assertNotIn('complete experiment', line)
