@@ -38,6 +38,8 @@ class ReaderTests(unittest.TestCase):
                        base={"ref": "topic", "sha": BASE, "repo": {"full_name": REPO}})
         self.rows = [vote(OPUS), vote(NEON)]
         self.archive = {}
+        self.bodies = {"7": {str(i): hashlib.sha256(BODY.encode()).hexdigest()
+                             for i in range(1, 4)}}
         self.ci = dict(id=45, path=".github/workflows/ci.yml", event="pull_request",
                        head_sha=HEAD, conclusion="success", status="completed",
                        repository={"full_name": REPO}, head_repository={"full_name": REPO},
@@ -90,11 +92,102 @@ class ReaderTests(unittest.TestCase):
         event = {"issue": {"number": 7, "pull_request": {}}, "action": "created"}
         if opts.get("run"):
             event = {"workflow_run": {"event": "pull_request", "head_sha": HEAD}}
+        event = opts.get("event", event)
         with patch.object(rc, "archive", return_value=self.archive), patch.object(
-                rc, "policy", return_value={"priorRounds":{"7":[[FIRST,"CHANGES","FINDINGS"],
+                rc, "policy", return_value={"reviewedBodies": self.bodies, "priorRounds":{"7":[[FIRST,"CHANGES","FINDINGS"],
                                                                [SECOND,"CHANGES","FINDINGS"]]}}):
             rc.consume(self.api, event, TIP, 15)
         self.assertEqual([w["state"] for w in self.writes], [] if not expected else [expected])
+
+    def remember(self):
+        self.statuses.insert(0, dict(self.writes[0], creator={"login": "github-actions[bot]"}))
+
+    def test_deleted_objection_does_not_restore_approval(self):
+        self.rows.append(vote(OPUS, "CHANGES", effort=None))
+        self.check("failure")
+        self.remember()
+        self.rows.pop()
+        self.check("failure", run=True)
+
+    def test_marker_removal_does_not_restore_approval(self):
+        self.rows.append(vote(OPUS, "CHANGES"))
+        self.check("failure")
+        self.remember()
+        self.modify = lambda c: c[2].update(body="withdrawn", updated_at="later")
+        self.check("failure", run=True)
+
+    def test_removal_event_persists_without_a_prior_reader_run(self):
+        for action in ("deleted", "edited"):
+            with self.subTest(action=action):
+                self.statuses.clear()
+                old = comment(30, vote(OPUS, "CHANGES"))
+                event = {"issue": {"number": 7, "pull_request": {}},
+                         "action": action, "comment": old}
+                if action == "edited":
+                    event.update(comment=dict(old, body="plain"), changes={"body":{"from":old["body"]}})
+                self.check("failure", event=event)
+                self.remember()
+                self.check("failure", run=True)
+
+    def test_replacing_objection_with_equal_count_is_detected(self):
+        self.rows.append(vote(OPUS, "CHANGES"))
+        self.check("failure")
+        self.remember()
+        self.rows[-1] = vote(OPUS)
+        self.modify = lambda c: c[2].update(id=40)
+        self.check("failure", run=True)
+
+    def test_unrelated_deletion_cannot_revoke_reviews(self):
+        event = {"issue":{"number":7, "pull_request":{}}, "action":"deleted",
+                 "comment":dict(comment(30, vote(OPUS)), user=dict(OWNER, id=99))}
+        self.check("success", event=event)
+
+    def test_verify_rechecks_prior_objections_beyond_latest_status(self):
+        self.rows.append(vote(OPUS, "CHANGES"))
+        self.check("failure")
+        objection = dict(self.writes[0], creator={"login":"github-actions[bot]"})
+        self.rows.pop()
+        self.check("success")
+        self.remember()
+        self.statuses.append(objection)
+        self.run["conclusion"] = "success"
+        roles = [ASTRA+"@high",OPUS+"@high",NEON+"@high"]
+        with self.assertRaises(ValueError):
+            rc.preflight(self.api,7,roles,10,verify=True)
+
+    def test_intact_objection_permits_new_independent_vote(self):
+        self.rows.append(vote(OPUS, "CHANGES"))
+        self.check("failure")
+        self.remember()
+        self.rows.append(vote(OPUS))
+        self.check("success")
+
+    def test_matched_forged_description_pair_fails_each_round(self):
+        self.group(True)
+        for i in range(3):
+            with self.subTest(round=i+1), patch.dict(self.rows[2*i], pr_body_sha256="1"*64), \
+                    patch.dict(self.rows[2*i+1], pr_body_sha256="1"*64):
+                self.check("failure")
+
+    def test_missing_reviewed_description_cannot_be_inferred(self):
+        self.group(True)
+        self.bodies.clear()
+        self.check("failure")
+
+    def test_archived_descriptions_can_differ_by_round(self):
+        self.group(True)
+        for i in range(3):
+            body = hashlib.sha256(f"reviewed draft {i}".encode()).hexdigest()
+            self.bodies["7"][str(i+1)] = body
+            self.rows[2*i]["pr_body_sha256"] = self.rows[2*i+1]["pr_body_sha256"] = body
+        self.check("success")
+
+    def test_truncated_observation_digest_is_not_proof(self):
+        self.group(True)
+        for side in ("before", "after"):
+            proof = self.rows[-1]["fixes"][0][side]
+            with self.subTest(side=side), patch.dict(proof, evidence=proof["evidence"][:16]):
+                self.check("failure")
 
     def test_ordinary_and_subsequent_objection(self):
         self.check("success", run=True)

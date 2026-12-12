@@ -24,7 +24,7 @@ def plan():
 
 
 def review(model, verdict, evidence):
-    return {**identity(model), "verdict": verdict, "evidence": evidence * 16}
+    return {**identity(model), "verdict": verdict, "evidence": evidence * 64}
 
 
 def approvals():
@@ -46,8 +46,8 @@ def correction():
             "fixes": {"F1": {"finding": "Missing peak treated as eligible",
                              "correction": "Keep missing peak unverified",
                              "test": "test_missing_peak",
-                             "before": {"head": OLD, "result": "FAIL", "evidence": "9" * 16},
-                             "after": {"head": HEAD, "result": "PASS", "evidence": "a" * 16}}}}
+                             "before": {"head": OLD, "result": "FAIL", "evidence": "9" * 64},
+                             "after": {"head": HEAD, "result": "PASS", "evidence": "a" * 64}}}}
 
 
 class FakeGitHub:
@@ -196,7 +196,7 @@ class ReviewBoundTests(unittest.TestCase):
     def test_stale_mismatched_partial_and_self_approval(self):
         for changes in [{"head": OLD}, {"merge_base": TIP}, {"model": ASTRA}, {"effort": "medium"},
                         {"model": GEMINI}, {"model": "unknown"}, {"verdict": "CHANGES"},
-                        {"evidence": "2"*16}, {"evidence": None}, {"extra": "approve"}]:
+                        {"evidence": "2"*64}, {"evidence": None}, {"extra": "approve"}]:
             self.ready()
             data = self.receipt()
             data["approvals"][0].update(changes)
@@ -228,7 +228,7 @@ class ReviewBoundTests(unittest.TestCase):
         self.dispatch(receipt)
         rb.verify(self.api, receipt, self.models)
         changed = self.receipt()
-        changed["approvals"][1]["evidence"] = "b" * 16
+        changed["approvals"][1]["evidence"] = "b" * 64
         with self.assertRaises(ValueError):
             rb.verify(self.api, changed, self.models)
         self.api.base = OLD
@@ -302,7 +302,7 @@ class ReviewBoundTests(unittest.TestCase):
             yield lambda p: p["fixes"]["F1"]["before"].update(result="PASS")
             yield lambda p: p["fixes"]["F1"]["before"].update(head=HEAD)
             yield lambda p: p["fixes"]["F1"]["after"].update(head=OLD)
-            yield lambda p: p["fixes"]["F1"]["after"].update(evidence="9"*16)
+            yield lambda p: p["fixes"]["F1"]["after"].update(evidence="9"*64)
             yield lambda p: p.update(approvals=approvals()[:1])
         for mutate in cases():
             self.ready()
