@@ -1,5 +1,6 @@
 """Keep the contributor view tied to the published task identities."""
 import json
+import re
 from pathlib import Path
 import unittest
 
@@ -48,7 +49,14 @@ class DemoPlanTests(unittest.TestCase):
 
     def test_review_guidance_depends_on_the_builder(self):
         guide = (ROOT / 'CONTRIBUTING.md').read_text()
-        self.assertIn('.github/review-models.json', guide)
+        model_file = '.github/review-models.json'
+        models = json.loads((ROOT / model_file).read_text())['models']
+        self.assertIn('](' + model_file + ')', guide)
+        rule = next(line for line in guide.splitlines() if model_file in line)
+        examples = re.findall(r'`((?:gpt-|claude-|gemini-)[^`]+)`', rule)
+        self.assertEqual(len(examples), 2)
+        self.assertEqual({models[name] for name in examples}, {'anthropic', 'google'})
+        self.assertNotIn('/pull/', rule)
         self.assertIn('two independent', guide)
         self.assertIn('builder’s family', guide)
         self.assertIn('current head SHA', guide)
