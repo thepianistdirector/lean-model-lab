@@ -6,6 +6,12 @@ A school routes questions to the right office. Start with a synthetic developmen
 
 Consider a shortcut that makes fewer comparisons but sends one of the two Portuguese requests to the wrong office. Its pooled 91.7% hides a 50% slice. Keep the error, reject the shortcut and try a corrected method on the same inputs. Treat a tie as a null outcome. Twelve synthetic cases cannot establish language coverage or school readiness.
 
+## Try the pilot under review
+
+Use the [versioned guide](https://github.com/thepianistdirector/lean-model-lab/blob/5ecd0587494fcd2cf204c8b7aabe2b34d790ca31/docs/SCHOOL-CPU.md) in a separate checkout at `5ecd0587494fcd2cf204c8b7aabe2b34d790ca31`. The local assistant is a deterministic heuristic. It can propose a shortcut, compare it against the full scan and expose a failing example. You can challenge the correction, preview an edit or recover a previous review without an account. The lab writes a private report and a separate selective ZIP. The all-word candidate was informed by the extra examples, so its next challenge must be different.
+
+For the main branch, start with [the small training comparison](CPU-EXAMPLE.md). The pilot measures CPU routing on synthetic examples. It provides no evidence about LLM quality or real school use.
+
 ## The proposed workflow
 
 1. A person specifies a device, task, quality floors and anticipated usage. A local assistant proposes candidates and explains its assumptions. A missing resource measurement leaves fit unresolved.

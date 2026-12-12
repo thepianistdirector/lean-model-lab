@@ -2,7 +2,9 @@
 
 **How much useful AI fits on the hardware you own?** A school has one CPU and a 32 MiB process budget for routing questions. It needs at least 90% accuracy in **each** language. A shortcut gets 11 of 12 right, yet misses one of two Portuguese questions. Reject it.
 
-That is the [design exercise](docs/SCHOOL-LAB.md). Today, start with a synthetic character predictor on your laptop. Change one training rule and check what the cheaper rule costs in errors.
+An independent researcher can test a cheaper training rule on a laptop today. Compare two tiny character predictors below. Keep the failures and count the work.
+
+**School pilot under review** · [Run the bilingual CPU experiment](https://github.com/thepianistdirector/lean-model-lab/blob/5ecd0587494fcd2cf204c8b7aabe2b34d790ca31/docs/SCHOOL-CPU.md) on its [draft revision](https://github.com/thepianistdirector/lean-model-lab/tree/5ecd0587494fcd2cf204c8b7aabe2b34d790ca31). Inspect the Portuguese regression, challenge the correction in Spanish and read a local report with every attempt. The [design brief](docs/SCHOOL-LAB.md) separates this synthetic exercise from the long-term target.
 
 [Work through the comparison](docs/CPU-EXAMPLE.md) · [Find a quest](https://tanduna.com/projects/lean-model-lab) · [Check the evidence](PROGRESS.md)
 

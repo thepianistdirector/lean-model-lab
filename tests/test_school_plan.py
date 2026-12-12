@@ -27,3 +27,12 @@ class SchoolPlanTests(unittest.TestCase):
             for k in ('first_test', 'scope', 'excludes', 'command', 'agent', 'acceptance'):
                 self.assertTrue(pilot[k])
             self.assertIn(pilot['acceptance'], (ROOT / 'ROADMAP.md').read_text())
+
+    def test_pilot_is_linked_separately_from_main_and_public_status(self):
+        readme = (ROOT / 'README.md').read_text()
+        self.assertRegex(readme, r'/blob/[a-f0-9]{40}/docs/SCHOOL-CPU\.md')
+        self.assertIn('under review', readme)
+        progress = (ROOT / 'PROGRESS.md').read_text()
+        for quest in ('Q-075', 'Q-076', 'Q-089', 'Q-092'):
+            self.assertIn(quest, progress)
+        self.assertIn('30 available', progress)
