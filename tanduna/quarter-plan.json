@@ -153,7 +153,7 @@
         "first_test": "Swap one input while keeping its identifier.",
         "scope": "Reference replay and a manifest",
         "excludes": "Weight downloads or live services",
-        "command": "PYTHONPATH=src python3 -m unittest tests/test_school.py -v",
+        "command": "PYTHONPATH=src python3 -m unittest tests.test_school.SchoolTests.test_same_identifier_with_changed_input_breaks_work_identity -v",
         "related": [
           "Q-020",
           "Q-065",
@@ -226,7 +226,7 @@
         "first_test": "Alter a seed or remove an evaluation.",
         "scope": "Paired development ledgers",
         "excludes": "Comparisons across unequal work",
-        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_cost.py -v",
+        "command": "PYTHONPATH=src python3 -m unittest tests.test_school_cost.AccountingTests.test_seed_and_telemetry_cannot_be_hidden -v",
         "related": [
           "Q-007",
           "Q-011",
@@ -294,7 +294,7 @@
         "first_test": "Supply tied loss differences and one incomplete pair.",
         "scope": "Interpretation and portable review",
         "excludes": "Moving a threshold after seeing results",
-        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_exchange.py -v",
+        "command": "PYTHONPATH=src python3 -m unittest tests/test_school_cost.py tests/test_school_exchange.py -v",
         "related": [
           "Q-075",
           "Q-076"

@@ -1,6 +1,6 @@
 # Does a simpler update rule cost accuracy?
 
-Run the [quickstart](../README.md) first. Keep the same shell. The baseline uses AdamW, which tracks two moving statistics per parameter. SGD avoids that state. The hypothesis is that SGD can simplify each update while reaching the same held-out loss. Decide before running to reject that hypothesis for this fixture if final loss increases. Treat missing work or a failed run as inconclusive.
+Run the [quickstart](../README.md) first. Keep the same shell. The baseline uses AdamW, which tracks two moving statistics per parameter. SGD avoids that state. The hypothesis is that SGD can simplify each update while reaching the same held-out loss. Decide before running to reject that hypothesis for this fixture if final loss increases. Treat missing work or a failed run as inconclusive. If AdamW improves and SGD completes the same work without improvement, record a loss for SGD.
 
 ## Change one thing
 
@@ -29,7 +29,7 @@ a, b = [json.loads((pathlib.Path(sys.argv[1]) / (name + "-run.json")).read_text(
 for run in (a, b):
     cost = run["accounting"]
     print(run["status"], run["recipe_digest"], cost, run["final_validation_loss"])
-    if (run["status"] != "COMPLETED" or cost["tokens_trained"] != 960
+    if (run["status"] not in ("COMPLETED", "NONCONVERGENT") or cost["tokens_trained"] != 960
             or cost["steps_completed"] != 120
             or [e["step"] for e in run["evaluations"]] != [0, 30, 60, 90, 120]
             or cost["total_ns"] > 60_000_000_000):
@@ -37,6 +37,10 @@ for run in (a, b):
 for field in ("data", "seed", "model", "budget"):
     if a["recipe"][field] != b["recipe"][field]:
         raise SystemExit("Unmatched " + field)
+if a["status"] != "COMPLETED":
+    raise SystemExit("Inconclusive. The reference did not improve.")
+if b["status"] == "NONCONVERGENT":
+    print("SGD lost. It completed the matched work without improving.")
 print("SGD minus AdamW", b["final_validation_loss"] - a["final_validation_loss"])
 PY
 ```

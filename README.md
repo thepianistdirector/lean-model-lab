@@ -4,7 +4,7 @@
 
 An independent researcher can test a cheaper training rule on a laptop today. Compare two tiny character predictors below. Keep the failures and count the work.
 
-**School pilot under review** · [Run the bilingual CPU experiment](https://github.com/thepianistdirector/lean-model-lab/blob/5ecd0587494fcd2cf204c8b7aabe2b34d790ca31/docs/SCHOOL-CPU.md) on its [draft revision](https://github.com/thepianistdirector/lean-model-lab/tree/5ecd0587494fcd2cf204c8b7aabe2b34d790ca31). Inspect the Portuguese regression, challenge the correction in Spanish and read a local report with every attempt. The [design brief](docs/SCHOOL-LAB.md) separates this synthetic exercise from the long-term target.
+**School pilot under review** · Follow [the implementation draft](https://github.com/thepianistdirector/lean-model-lab/pull/117). The proposed experiment checks for a Portuguese regression and challenges a repair in Spanish. The [design brief](docs/SCHOOL-LAB.md) separates this synthetic exercise from the long-term target.
 
 [Work through the comparison](docs/CPU-EXAMPLE.md) · [Find a quest](https://tanduna.com/projects/lean-model-lab) · [Check the evidence](PROGRESS.md)
 
@@ -38,7 +38,7 @@ One run checks the plumbing. It cannot establish a speedup, uncertainty across s
 
 For each seed, match the data, updates, targets, evaluation schedule and wall ceiling. Keep failures. Report final loss, time to target, total wall time and peak memory when available. Estimate uncertainty across paired seeds. Equal work here does not guarantee equal operations.
 
-**Illustrative null result.** Give the [draft summary function](https://github.com/thepianistdirector/lean-model-lab/blob/b36769176ec35027a466f5273e3a985b82b92098/src/lean_model_lab/training_ablation.py) five synthetic loss differences (candidate minus baseline) of −0.02, −0.01, 0, +0.01 and +0.02. The mean is zero. The paired 95% bootstrap interval spans −0.012 to +0.012 with 2,000 draws and seed 20261211. This example shows no clear advantage and cannot establish equivalence. These are invented inputs for checking the summary.
+**Illustrative null result.** Consider five synthetic loss differences (candidate minus baseline) of −0.02, −0.01, 0, +0.01 and +0.02. The mean is zero. The paired 95% bootstrap interval spans −0.012 to +0.012 with 2,000 draws and seed 20261211. This example shows no clear advantage and cannot establish equivalence. These are invented inputs for checking the summary.
 
 **What could an outsider disprove?** Suppose a rule claims to reach the same loss sooner on both supported CPUs. Repeat the registered comparison on the second machine with the same inputs and budgets. A valid run that misses the loss target or fails the promised saving under the original decision rule disproves that two-machine claim. Record a blocked run separately.
 

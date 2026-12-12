@@ -8,7 +8,7 @@ Consider a shortcut that makes fewer comparisons but sends one of the two Portug
 
 ## Try the pilot under review
 
-Use the [versioned guide](https://github.com/thepianistdirector/lean-model-lab/blob/5ecd0587494fcd2cf204c8b7aabe2b34d790ca31/docs/SCHOOL-CPU.md) in a separate checkout at `5ecd0587494fcd2cf204c8b7aabe2b34d790ca31`. The local assistant is a deterministic heuristic. It can propose a shortcut, compare it against the full scan and expose a failing example. You can challenge the correction, preview an edit or recover a previous review without an account. The lab writes a private report and a separate selective ZIP. The all-word candidate was informed by the extra examples, so its next challenge must be different.
+The [experimental implementation](https://github.com/thepianistdirector/lean-model-lab/pull/117) is still under review. The local assistant is a deterministic heuristic. It can propose a shortcut, compare it against the full scan and expose a failing example. You can challenge the correction, preview an edit or recover a previous review without an account. The lab writes a private report and a separate selective ZIP. The all-word candidate was informed by the extra examples, so its next challenge must be different.
 
 For the main branch, start with [the small training comparison](CPU-EXAMPLE.md). The pilot measures CPU routing on synthetic examples. It provides no evidence about LLM quality or real school use.
 

@@ -7,6 +7,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DemoPlanTests(unittest.TestCase):
+    def check_dependencies(self, q, quests):
+        for dependency in q['depends_on']:
+            self.assertIn(dependency, quests)
+            self.assertIn(quests[dependency]['status'], ('OPEN', 'DONE'))
+
+    def test_completed_prerequisite_still_satisfies_an_open_study(self):
+        edge = {'depends_on': ['Q-008']}
+        self.check_dependencies(edge, {'Q-008': {'status': 'DONE'}})
+        for invalid in [{}, {'Q-008': {'status': 'SUPERSEDED'}}]:
+            with self.assertRaises(AssertionError):
+                self.check_dependencies(edge, invalid)
+
     def test_every_demo_has_a_stop_rule_and_reviewable_quests(self):
         waves = json.loads((ROOT / 'tanduna/quarter-plan.json').read_text())['waves']
         catalog = json.loads((ROOT / 'tanduna/quests.json').read_text())['quests']
@@ -22,8 +34,7 @@ class DemoPlanTests(unittest.TestCase):
                 self.assertTrue(q['excludes'])
                 self.assertGreater(q['max_changed_lines'], 0)
                 self.assertTrue(q['work_steps'])
-                for dependency in q['depends_on']:
-                    self.assertEqual(quests[dependency]['status'], 'OPEN')
+                self.check_dependencies(q, quests)
                 for step in q['work_steps']:
                     for old in catalog:
                         if old['status'] == 'SUPERSEDED':

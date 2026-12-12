@@ -28,11 +28,18 @@ class SchoolPlanTests(unittest.TestCase):
                 self.assertTrue(pilot[k])
             self.assertIn(pilot['acceptance'], (ROOT / 'ROADMAP.md').read_text())
 
-    def test_pilot_is_linked_separately_from_main_and_public_status(self):
+    def test_pilot_is_separate_from_the_main_quickstart(self):
         readme = (ROOT / 'README.md').read_text()
-        self.assertRegex(readme, r'/blob/[a-f0-9]{40}/docs/SCHOOL-CPU\.md')
         self.assertIn('under review', readme)
-        progress = (ROOT / 'PROGRESS.md').read_text()
-        for quest in ('Q-075', 'Q-076', 'Q-089', 'Q-092'):
-            self.assertIn(quest, progress)
-        self.assertIn('30 available', progress)
+        self.assertIn('docs/CPU-EXAMPLE.md', readme)
+        for name in ('README.md', 'PROGRESS.md', 'docs/SCHOOL-LAB.md'):
+            self.assertNotRegex((ROOT / name).read_text(), r'/(?:tree|blob)/[a-f0-9]{40}/?')
+
+    def test_pilot_commands_name_the_relevant_controls(self):
+        waves = json.loads((ROOT / 'tanduna/quarter-plan.json').read_text())['waves']
+        commands = [wave['pilot']['command'] for wave in waves]
+        for command, control in zip(commands, (
+                'test_school.py', 'test_school_cost.py', 'test_same_identifier_with_changed_input',
+                'test_seed_and_telemetry', 'test_school_cost.py', 'test_school_replay.py'), strict=True):
+            self.assertIn(control, command)
+        self.assertIn('test_school_exchange.py', commands[4])
