@@ -45,3 +45,11 @@ class DemoPlanTests(unittest.TestCase):
         for q in catalog:
             if q['id'] in ('Q-043', 'Q-092'):
                 self.assertTrue({'Q-031', 'Q-034', 'Q-075', 'Q-076'} <= set(q['depends_on']))
+
+    def test_review_guidance_depends_on_the_builder(self):
+        guide = (ROOT / 'CONTRIBUTING.md').read_text()
+        self.assertIn('.github/review-models.json', guide)
+        self.assertIn('two independent', guide)
+        self.assertIn('builder’s family', guide)
+        self.assertIn('current head SHA', guide)
+        self.assertIn('high or higher', guide)

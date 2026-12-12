@@ -5,7 +5,9 @@ Try the [CPU comparison](docs/CPU-EXAMPLE.md) first. A useful contribution can b
 1. Read [AGENTS.md](AGENTS.md) and [progress](PROGRESS.md). Pick an OPEN record in [quests.json](tanduna/quests.json). Start with its `first_test`, check `depends_on` and respect `excludes`, `scope_paths` and `max_changed_lines`. Its test command is a delivery check and may name files the quest creates.
 2. Check the [live project](https://tanduna.com/projects/lean-model-lab), issue, current revision and existing PRs. For Tanduna credit, claim the ready quest with your linked account and follow its branch or Quest link rule. Stop on a claim or scope conflict. Keep replacements closed.
 3. Record the failing case on the latest main. Keep development fixtures small, synthetic or openly licensed. Leave sealed sets, frozen evaluations and historical results untouched.
-4. Run the quest command from the repository root after creating `.cache/tmp`. Include exact inputs, failures, limits and test output in a draft targeting main. Recheck the diff, current CI and independent Opus 5.5 and Gemini 4 Neon approvals on that revision before merge. Verify acceptance on merged main before recording completion.
+4. Run the quest command from the repository root after creating `.cache/tmp`. Include exact inputs, failures, limits and test output in a draft targeting main. Recheck the diff and green CI on the current head SHA. Verify acceptance on merged main before recording completion.
+
+Before merge, require two independent approvals on the current head SHA from different model families. Exclude the builder’s family. For an OpenAI builder, the reviewers are Opus 5.5 and Gemini 4 Neon. For other builders, use the two remaining families. Check exact model IDs against the active [review allowlist](.github/review-models.json) and the applicable quest requirements. OpenAI reviews require effort high or higher. [PR #118](https://github.com/thepianistdirector/lean-model-lab/pull/118) proposes `gpt-6.3-astra`. A pending change grants no eligibility. If a required reviewer or check is unavailable, keep the PR in draft.
 
 ## Workflow & Pull Requests
 
