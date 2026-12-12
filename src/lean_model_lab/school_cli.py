@@ -1,5 +1,6 @@
 """Command line for a synthetic local device study."""
 import json
+import sys
 from pathlib import Path
 
 from . import school
@@ -11,7 +12,7 @@ EXCHANGE = ('review', 'export', 'preview', 'apply', 'restore')
 
 
 def configure(parser):
-    parser.add_argument('operation', choices=['profile', 'suggest', 'compare', 'study', 'verify', 'replay', *EXCHANGE])
+    parser.add_argument('operation', choices=['profile', 'suggest', 'compare', 'study', 'verify', 'replay', 'call', 'mcp', *EXCHANGE])
     parser.add_argument('--memory-mib', type=int, default=32)
     parser.add_argument('--floor', type=int, default=90, help='minimum percent correct in each language')
     parser.add_argument('--candidate', choices=school.METHODS, help='override the local suggestion')
@@ -26,6 +27,15 @@ def configure(parser):
 
 
 def execute(args):
+    if args.operation in ('call', 'mcp'):
+        from .school_operations import once, serve
+        if any((args.input, args.output, args.review, args.proposal, args.approve, args.include)):
+            raise ContractError('agent operations do not accept files or write approvals')
+        if args.operation == 'call':
+            print(json.dumps(once(sys.stdin.buffer)))
+        else:
+            serve(sys.stdin.buffer, sys.stdout)
+        return 0
     if args.output and (args.output.exists() or args.output.is_symlink()):
         raise ContractError('choose a fresh output path')
     if args.operation in EXCHANGE:
